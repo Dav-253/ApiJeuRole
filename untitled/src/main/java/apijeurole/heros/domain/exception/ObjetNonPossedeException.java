@@ -1,7 +1,9 @@
 package apijeurole.heros.domain.exception;
 
-public class ObjetNonPossedeException extends RuntimeException {
-    public ObjetNonPossedeException(String message) {
-        super(message);
+import apijeurole.commun.domain.CategorieErreur;
+
+public class ObjetNonPossedeException extends HerosException {
+    public ObjetNonPossedeException(String equipementId) {
+        super("ITEM_NOT_IN_INVENTORY", CategorieErreur.CONFLIT, "Le héros ne possède pas cet équipement : " + equipementId);
     }
 }

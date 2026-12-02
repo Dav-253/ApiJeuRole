@@ -1,69 +1,75 @@
 package apijeurole.heros.domain.classe;
 
-import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
-import apijeurole.heros.domain.inventaire.TypeArme;
-import apijeurole.heros.domain.inventaire.TypeArmure;
+import apijeurole.heros.domain.equipement.Equipement;
+import apijeurole.heros.domain.equipement.IdsEquipement;
 
-import java.util.EnumSet;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 
+/** Classes jouables : Guerrier et Rôdeur (le client a retiré le Mage et le Clerc de cette version). */
 public enum ClasseHeros {
 
-    GUERRIER("Guerrier", 12, 0, TypeCaracteristique.FORCE,
-            EnumSet.of(TypeArme.EPEE_LONGUE, TypeArme.HACHE, TypeArme.MASSE, TypeArme.DAGUE, TypeArme.BATON),
-            EnumSet.of(TypeArmure.CUIR, TypeArmure.MAILLES)),
+    GUERRIER("Guerrier", "WARRIOR", 12,
+            IdsEquipement.EPEE_LONGUE, IdsEquipement.ARMURE_DE_MAILLES,
+            Set.of(IdsEquipement.EPEE_LONGUE, IdsEquipement.HACHE, IdsEquipement.MASSE, IdsEquipement.DAGUE,
+                    IdsEquipement.BATON, IdsEquipement.ARMURE_DE_CUIR, IdsEquipement.ARMURE_DE_MAILLES)),
 
-    RODEUR("Rôdeur", 10, 0, TypeCaracteristique.DEXTERITE,
-            EnumSet.of(TypeArme.ARC, TypeArme.DAGUE, TypeArme.EPEE_LONGUE),
-            EnumSet.of(TypeArmure.CUIR)),
-
-    MAGE("Mage", 6, 10, TypeCaracteristique.INTELLIGENCE,
-            EnumSet.of(TypeArme.BATON, TypeArme.DAGUE),
-            EnumSet.noneOf(TypeArmure.class)),
-
-    CLERC("Clerc", 10, 8, TypeCaracteristique.SAGESSE,
-            EnumSet.of(TypeArme.MASSE, TypeArme.BATON),
-            EnumSet.of(TypeArmure.CUIR, TypeArmure.MAILLES));
+    RODEUR("Rôdeur", "RANGER", 10,
+            IdsEquipement.ARC, IdsEquipement.ARMURE_DE_CUIR,
+            Set.of(IdsEquipement.ARC, IdsEquipement.DAGUE, IdsEquipement.EPEE_LONGUE,
+                    IdsEquipement.ARMURE_DE_CUIR));
 
     private final String nom;
+    private final String code;
     private final int pvDeBase;
-    private final int magieDeBase;
-    private final TypeCaracteristique aptitudeDominante;
-    private final Set<TypeArme> armesAutorisees;
-    private final Set<TypeArmure> armuresAutorisees;
+    private final String armeDeDepartId;
+    private final String armureDeDepartId;
+    private final Set<String> equipementsPermis;
 
-    ClasseHeros(String nom, int pvDeBase, int magieDeBase, TypeCaracteristique aptitudeDominante,
-                Set<TypeArme> armesAutorisees, Set<TypeArmure> armuresAutorisees) {
+    ClasseHeros(String nom, String code, int pvDeBase, String armeDeDepartId, String armureDeDepartId,
+                Set<String> equipementsPermis) {
         this.nom = nom;
+        this.code = code;
         this.pvDeBase = pvDeBase;
-        this.magieDeBase = magieDeBase;
-        this.aptitudeDominante = aptitudeDominante;
-        this.armesAutorisees = armesAutorisees;
-        this.armuresAutorisees = armuresAutorisees;
+        this.armeDeDepartId = armeDeDepartId;
+        this.armureDeDepartId = armureDeDepartId;
+        this.equipementsPermis = equipementsPermis;
     }
 
     public String getNom() {
         return nom;
     }
 
+    /** Code utilisé dans l'API : WARRIOR, RANGER. */
+    public String code() {
+        return code;
+    }
+
     public int getPvDeBase() {
         return pvDeBase;
     }
 
-    public int getMagieDeBase() {
-        return magieDeBase;
+    public String armeDeDepartId() {
+        return armeDeDepartId;
     }
 
-    public TypeCaracteristique getAptitudeDominante() {
-        return aptitudeDominante;
+    public String armureDeDepartId() {
+        return armureDeDepartId;
     }
 
-    public boolean peutUtiliser(TypeArme arme) {
-        return armesAutorisees.contains(arme);
+    /** Armes et armures que la classe peut équiper (selon le tableau de la story H7). */
+    public boolean peutUtiliser(Equipement equipement) {
+        return equipementsPermis.contains(equipement.id());
     }
 
-    public boolean peutPorter(TypeArmure armure) {
-        return armuresAutorisees.contains(armure);
+    /** @return la classe portant ce code, ou vide si le code est inconnu */
+    public static Optional<ClasseHeros> depuisCode(String code) {
+        if (code == null) {
+            return Optional.empty();
+        }
+        String recherche = code.trim().toUpperCase(Locale.ROOT);
+        return Arrays.stream(values()).filter(c -> c.code.equals(recherche)).findFirst();
     }
-
 }

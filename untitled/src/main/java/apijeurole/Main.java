@@ -1,8 +1,6 @@
 package apijeurole;
 import apijeurole.commun.api.ErreurMetierMapper;
 import apijeurole.heros.HerosInstaller;
-import apijeurole.heros.api.HerosResource;
-import apijeurole.heros.application.HerosService;
 import apijeurole.heros.domain.HerosRepository;
 import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;
 import apijeurole.heros.infrastructure.InMemoryHerosRepository;
@@ -20,6 +18,8 @@ import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import java.net.URI;
+
+
 public class Main {
 
     private static final int PORT_PAR_DEFAUT = 8080;
@@ -33,7 +33,6 @@ public class Main {
         System.out.println("Serveur démarré sur http://localhost:" + port);
         System.out.println("Ctrl+C pour arrêter.");
     }
-
     public static HttpServer demarrer(int port) {
         ResourceConfig config = new ResourceConfig();
         JoueurRepository joueurRepository = new InMemoryJoueurRepository();
@@ -42,8 +41,7 @@ public class Main {
         config.register(new ErreurMetierMapper());
         // Installers des modules
         new JoueurInstaller(joueurRepository, new Argon2PasswordHasher(), new InMemoryGestionJetons()).install(config);
-        config.register(new HerosResource(new HerosService(herosRepository)));
-        new HerosInstaller(new InMemoryCatalogueEquipement()).install(config);
+        new HerosInstaller(herosRepository, new InMemoryCatalogueEquipement()).install(config);
         new LobbyInstaller(joueurRepository, herosRepository, partieRepository).install(config);
         new PartieInstaller(partieRepository).install(config);
         return GrizzlyHttpServerFactory.createHttpServer(URI.create("http://localhost:" + port + "/"), config);

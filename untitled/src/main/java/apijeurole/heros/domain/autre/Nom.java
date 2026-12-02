@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 public class Nom {
 
-    private static final Pattern pattern = Pattern.compile("^[a-zA-ZÀ-ÿ]+(?: [a-zA-ZÀ-ÿ]+)*$");
+    private static final Pattern pattern = Pattern.compile("^\\p{L}+(?: \\p{L}+)*$");
 
     private String nom;
 
