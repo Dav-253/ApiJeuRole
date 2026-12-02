@@ -9,6 +9,7 @@ import apijeurole.heros.domain.equipement.CatalogueEquipement;
 import apijeurole.heros.domain.espece.EspecesEnum;
 import apijeurole.commun.domain.RequeteInvalideException;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -33,5 +34,10 @@ public class HerosService {
         Heros heros = herosFactory.creer(joueurId, nom, especeChoisie, classeChoisie, caracteristiques);
         herosRepository.sauvegarder(heros);
         return heros;
+    }
+
+    /** H2 : seulement les héros du joueur connecté, du plus ancien au plus récent ; liste vide sans héros. */
+    public List<Heros> listerHeros(UUID joueurId) {
+        return herosRepository.trouverParProprietaire(joueurId);
     }
 }

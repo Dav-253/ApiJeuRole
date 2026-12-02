@@ -5,7 +5,10 @@ import apijeurole.heros.domain.HerosRepository;
 import apijeurole.heros.domain.autre.Nom;
 import apijeurole.heros.domain.exception.NomDejaUtiliseException;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
@@ -14,7 +17,9 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class InMemoryHerosRepository implements HerosRepository {
 
-    private final ConcurrentHashMap<UUID, Heros> herosParId = new ConcurrentHashMap<>();
+    // Ordre d'insertion conservé : la liste d'un joueur va du plus ancien au plus récent héros (H2).
+    // Un nouvel enregistrement d'un héros déjà présent ne change pas sa position.
+    private final Map<UUID, Heros> herosParId = Collections.synchronizedMap(new LinkedHashMap<>());
     // Index des noms (en minuscules) -> id du héros ; sert à garantir l'unicité
     private final ConcurrentHashMap<String, UUID> idParNom = new ConcurrentHashMap<>();
 
@@ -37,9 +42,11 @@ public class InMemoryHerosRepository implements HerosRepository {
 
     @Override
     public List<Heros> trouverParProprietaire(UUID proprietaireId) {
-        return herosParId.values().stream()
-                .filter(h -> h.getProprietaireId().equals(proprietaireId))
-                .toList();
+        synchronized (herosParId) {
+            return herosParId.values().stream()
+                    .filter(h -> h.getProprietaireId().equals(proprietaireId))
+                    .toList();
+        }
     }
 
     @Override
