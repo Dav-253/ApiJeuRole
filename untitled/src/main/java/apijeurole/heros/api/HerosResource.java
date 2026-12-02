@@ -1,46 +1,69 @@
 package apijeurole.heros.api;
+
 import apijeurole.commun.api.Authentification;
+import apijeurole.commun.domain.RequeteInvalideException;
 import apijeurole.heros.application.HerosService;
 import apijeurole.heros.domain.Heros;
+import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.SecurityContext;
+
 import java.net.URI;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.UUID;
-@Path("/joueurs/{joueurId}/heros")
+
+/** Routes des héros. L'identifiant du joueur vient du jeton, jamais du corps de la requête. */
+@Path("/heroes")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 public class HerosResource {
+
     private final HerosService herosService;
+
     public HerosResource(HerosService herosService) {
         this.herosService = herosService;
     }
+
+    /** H1 : 201 + Location: /heroes/{id} + la fiche. */
     @POST
-    public Response creer(@PathParam("joueurId") UUID joueurId, CreerHerosRequest requete,
-                          @Context SecurityContext contexte) {
-        Authentification.exigerMemeJoueur(contexte, joueurId);
+    public Response creer(CreerHerosRequest requete, @Context SecurityContext contexte) {
+        UUID joueurId = Authentification.joueurId(contexte);
         if (requete == null) {
-            throw new IllegalArgumentException("Le corps de la requête est obligatoire.");
+            throw new RequeteInvalideException("Le corps de la requête est obligatoire.");
         }
-        exiger(requete.nom, "Le nom est obligatoire.");
-        exiger(requete.espece, "L'espèce est obligatoire.");
-        exiger(requete.classe, "La classe est obligatoire.");
-        exiger(requete.caracteristiques, "Les six caractéristiques sont obligatoires.");
-        Heros heros = herosService.creerHeros(joueurId, requete.nom, requete.espece,
-                requete.classe, requete.caracteristiques);
-        return Response.created(URI.create("/heros/" + heros.getId()))
-                .entity(HerosResponse.de(heros))
+        exiger(requete.name, "Le nom est obligatoire.");
+        exiger(requete.species, "L'espèce est obligatoire.");
+        exiger(requete.heroClass, "La classe est obligatoire.");
+        exiger(requete.abilities, "Les six caractéristiques sont obligatoires.");
+        Heros heros = herosService.creerHeros(joueurId, requete.name, requete.species, requete.heroClass,
+                caracteristiques(requete.abilities));
+        return Response.created(URI.create("/heroes/" + heros.getId()))
+                .entity(HeroSheetResponse.de(heros))
                 .build();
     }
-    private static void exiger(Object valeur, String message) {
+
+    private static Map<TypeCaracteristique, Integer> caracteristiques(CreerHerosRequest.AbilitiesRequest a) {
+        Map<TypeCaracteristique, Integer> valeurs = new EnumMap<>(TypeCaracteristique.class);
+        valeurs.put(TypeCaracteristique.FORCE, exiger(a.strength, "strength"));
+        valeurs.put(TypeCaracteristique.DEXTERITE, exiger(a.dexterity, "dexterity"));
+        valeurs.put(TypeCaracteristique.CONSTITUTION, exiger(a.constitution, "constitution"));
+        valeurs.put(TypeCaracteristique.INTELLIGENCE, exiger(a.intelligence, "intelligence"));
+        valeurs.put(TypeCaracteristique.SAGESSE, exiger(a.wisdom, "wisdom"));
+        valeurs.put(TypeCaracteristique.CHARISME, exiger(a.charisma, "charisma"));
+        return valeurs;
+    }
+
+    private static <T> T exiger(T valeur, String champ) {
         if (valeur == null) {
-            throw new IllegalArgumentException(message);
+            throw new RequeteInvalideException(champ.contains(" ") ? champ : "Champ obligatoire : " + champ);
         }
+        return valeur;
     }
 }

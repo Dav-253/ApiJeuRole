@@ -1,7 +1,9 @@
 package apijeurole.heros.domain.exception;
 
-public class InventairePleinException extends RuntimeException {
-    public InventairePleinException(String message) {
-        super(message);
+import apijeurole.commun.domain.CategorieErreur;
+
+public class InventairePleinException extends HerosException {
+    public InventairePleinException() {
+        super("INVENTORY_FULL", CategorieErreur.CONFLIT, "L'inventaire contient déjà 10 objets.");
     }
 }

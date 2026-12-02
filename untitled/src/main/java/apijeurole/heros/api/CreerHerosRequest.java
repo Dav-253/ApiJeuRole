@@ -1,12 +1,20 @@
 package apijeurole.heros.api;
 
-import java.util.Map;
-
-/** Corps JSON de la création d'un héros (champs publics pour la liaison JSON-B). */
+/** Corps JSON de POST /heroes (champs publics pour la liaison JSON-B). */
 public class CreerHerosRequest {
-    public String nom;
-    public String espece;
-    public String classe;
-    /** Clés : force, dexterite, constitution, intelligence, sagesse, charisme (insensible à la casse). */
-    public Map<String, Integer> caracteristiques;
+    public String name;
+    /** HUMAN, ELF, DWARF ou ORC. */
+    public String species;
+    /** WARRIOR ou RANGER. */
+    public String heroClass;
+    public AbilitiesRequest abilities;
+
+    public static class AbilitiesRequest {
+        public Integer strength;
+        public Integer dexterity;
+        public Integer constitution;
+        public Integer intelligence;
+        public Integer wisdom;
+        public Integer charisma;
+    }
 }
