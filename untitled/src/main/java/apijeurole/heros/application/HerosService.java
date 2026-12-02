@@ -8,7 +8,7 @@ import apijeurole.heros.domain.classe.ClasseHeros;
 import apijeurole.heros.domain.espece.Espece;
 import apijeurole.heros.domain.espece.EspecesEnum;
 import apijeurole.heros.domain.exception.EspeceInconnueException;
-import apijeurole.heros.domain.equipement.Arme;
+import apijeurole.heros.domain.inventaire.Arme;
 import apijeurole.heros.domain.inventaire.TypeArme;
 
 import java.util.EnumMap;
