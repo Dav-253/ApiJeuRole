@@ -11,6 +11,9 @@ import apijeurole.heros.domain.espece.Espece;
 import apijeurole.heros.domain.inventaire.*;
 import apijeurole.heros.domain.exception.EquipementInvalideException;
 import apijeurole.heros.domain.exception.ObjetNonPossedeException;
+import apijeurole.heros.domain.equipement.Arme;
+import apijeurole.heros.domain.equipement.Armure;
+import apijeurole.heros.domain.equipement.PotionSoin;
 
 import java.util.Objects;
 import java.util.UUID;
@@ -131,14 +134,14 @@ public class Heros {
             return armureEquipee.calculerClasseArmure(modDex);
         }
 
-        public int utiliserPotion(Potion potion) {
-            Objects.requireNonNull(potion, "La potion est obligatoire.");
+        public int utiliserPotion(PotionSoin potionSoin) {
+            Objects.requireNonNull(potionSoin, "La potion est obligatoire.");
 
-            if (!inventaire.possedeObjet(potion)) {
+            if (!inventaire.possedeObjet(potionSoin)) {
                 throw new ObjetNonPossedeException("Le héros ne possède pas cette potion.");
             }
-            int montantSoigne = potion.soigner(pvHeros);
-            inventaire.retirerItem(potion);
+            int montantSoigne = potionSoin.soigner(pvHeros);
+            inventaire.retirerItem(potionSoin);
             return montantSoigne;
         }
 

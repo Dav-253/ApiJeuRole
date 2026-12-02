@@ -10,7 +10,7 @@ import apijeurole.heros.domain.caracteristique.ValeurCaracteristique;
 import apijeurole.heros.domain.classe.ClasseHeros;
 import apijeurole.heros.domain.exception.NomDejaUtiliseException;
 import apijeurole.heros.domain.espece.Espece;
-import apijeurole.heros.domain.inventaire.Arme;
+import apijeurole.heros.domain.equipement.Arme;
 
 import java.util.EnumMap;
 import java.util.Map;
