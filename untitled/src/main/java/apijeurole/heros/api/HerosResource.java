@@ -9,6 +9,7 @@ import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
@@ -57,6 +58,13 @@ public class HerosResource {
         return herosService.listerHeros(Authentification.joueurId(contexte)).stream()
                 .map(HeroSummaryResponse::de)
                 .toList();
+    }
+
+    /** H3 : la fiche d'un de ses héros (403 FORBIDDEN pour celui d'un autre joueur, 404 HERO_NOT_FOUND). */
+    @GET
+    @Path("{heroId}")
+    public HeroSheetResponse consulter(@PathParam("heroId") UUID heroId, @Context SecurityContext contexte) {
+        return HeroSheetResponse.de(herosService.consulterHeros(Authentification.joueurId(contexte), heroId));
     }
 
     private static Map<TypeCaracteristique, Integer> caracteristiques(CreerHerosRequest.AbilitiesRequest a) {
