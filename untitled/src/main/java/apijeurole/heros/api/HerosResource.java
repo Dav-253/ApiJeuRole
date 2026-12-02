@@ -6,6 +6,7 @@ import apijeurole.heros.application.HerosService;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -16,6 +17,7 @@ import jakarta.ws.rs.core.SecurityContext;
 
 import java.net.URI;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -47,6 +49,14 @@ public class HerosResource {
         return Response.created(URI.create("/heroes/" + heros.getId()))
                 .entity(HeroSheetResponse.de(heros))
                 .build();
+    }
+
+    /** H2 : les héros du joueur connecté, du plus ancien au plus récent. */
+    @GET
+    public List<HeroSummaryResponse> lister(@Context SecurityContext contexte) {
+        return herosService.listerHeros(Authentification.joueurId(contexte)).stream()
+                .map(HeroSummaryResponse::de)
+                .toList();
     }
 
     private static Map<TypeCaracteristique, Integer> caracteristiques(CreerHerosRequest.AbilitiesRequest a) {
