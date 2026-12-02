@@ -1,8 +1,10 @@
 package apijeurole;
 import apijeurole.commun.api.ErreurMetierMapper;
+import apijeurole.heros.HerosInstaller;
 import apijeurole.heros.api.HerosResource;
 import apijeurole.heros.application.HerosService;
 import apijeurole.heros.domain.HerosRepository;
+import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;
 import apijeurole.heros.infrastructure.InMemoryHerosRepository;
 import apijeurole.joueur.JoueurInstaller;
 import apijeurole.joueur.domain.JoueurRepository;
@@ -31,6 +33,7 @@ public class Main {
         System.out.println("Serveur démarré sur http://localhost:" + port);
         System.out.println("Ctrl+C pour arrêter.");
     }
+
     public static HttpServer demarrer(int port) {
         ResourceConfig config = new ResourceConfig();
         JoueurRepository joueurRepository = new InMemoryJoueurRepository();
@@ -40,6 +43,7 @@ public class Main {
         // Installers des modules
         new JoueurInstaller(joueurRepository, new Argon2PasswordHasher(), new InMemoryGestionJetons()).install(config);
         config.register(new HerosResource(new HerosService(herosRepository)));
+        new HerosInstaller(new InMemoryCatalogueEquipement()).install(config);
         new LobbyInstaller(joueurRepository, herosRepository, partieRepository).install(config);
         new PartieInstaller(partieRepository).install(config);
         return GrizzlyHttpServerFactory.createHttpServer(URI.create("http://localhost:" + port + "/"), config);
