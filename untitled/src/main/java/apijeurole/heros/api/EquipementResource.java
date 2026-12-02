@@ -24,4 +24,11 @@ public class EquipementResource {
     public List<EquipementResponse> consulterCatalogue() {
         return equipementService.consulterCatalogue().stream().map(EquipementResponse::de).toList();
     }
+
+    /** Un identifiant absent du catalogue donne 404 EQUIPMENT_NOT_FOUND. */
+    @GET
+    @Path("{equipmentId}")
+    public EquipementResponse consulter(@PathParam("equipmentId") String equipmentId) {
+        return EquipementResponse.de(equipementService.consulter(equipmentId));
+    }
 }
