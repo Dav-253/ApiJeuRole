@@ -7,7 +7,9 @@ import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.domain.classe.ClasseHeros;
 import apijeurole.heros.domain.equipement.CatalogueEquipement;
 import apijeurole.heros.domain.espece.EspecesEnum;
+import apijeurole.commun.domain.ActionInterditeException;
 import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.heros.domain.exception.HerosIntrouvableException;
 
 import java.util.List;
 import java.util.Map;
@@ -33,6 +35,20 @@ public class HerosService {
 
         Heros heros = herosFactory.creer(joueurId, nom, especeChoisie, classeChoisie, caracteristiques);
         herosRepository.sauvegarder(heros);
+        return heros;
+    }
+
+    /** H3 : la fiche complète, réservée au propriétaire. */
+    public Heros consulterHeros(UUID joueurId, UUID herosId) {
+        return trouverDuJoueur(joueurId, herosId);
+    }
+
+    /** HERO_NOT_FOUND (404) si le héros n'existe pas, FORBIDDEN (403) s'il appartient à un autre joueur. */
+    Heros trouverDuJoueur(UUID joueurId, UUID herosId) {
+        Heros heros = herosRepository.trouverParId(herosId).orElseThrow(() -> new HerosIntrouvableException(herosId));
+        if (!heros.getProprietaireId().equals(joueurId)) {
+            throw new ActionInterditeException("Ce héros appartient à un autre joueur.");
+        }
         return heros;
     }
 
