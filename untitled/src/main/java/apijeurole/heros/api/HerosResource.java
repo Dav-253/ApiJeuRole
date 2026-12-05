@@ -8,6 +8,7 @@ import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -75,6 +76,24 @@ public class HerosResource {
         UUID joueurId = Authentification.joueurId(contexte);
         Heros heros = herosService.ajouterALInventaire(joueurId, heroId, equipementId(requete));
         return Response.status(201).entity(HeroSheetResponse.de(heros)).build();
+    }
+
+    /** H7 : 200 + la fiche avec l'arme à jour. */
+    @PUT
+    @Path("{heroId}/weapon")
+    public HeroSheetResponse equiperArme(@PathParam("heroId") UUID heroId, EquipementRequest requete,
+                                         @Context SecurityContext contexte) {
+        return HeroSheetResponse.de(herosService.equiperArme(
+                Authentification.joueurId(contexte), heroId, equipementId(requete)));
+    }
+
+    /** H7 : 200 + la fiche avec l'armure à jour. */
+    @PUT
+    @Path("{heroId}/armor")
+    public HeroSheetResponse equiperArmure(@PathParam("heroId") UUID heroId, EquipementRequest requete,
+                                           @Context SecurityContext contexte) {
+        return HeroSheetResponse.de(herosService.equiperArmure(
+                Authentification.joueurId(contexte), heroId, equipementId(requete)));
     }
 
     /** L'identifiant d'équipement est obligatoire : sinon 400 INVALID_REQUEST. */

@@ -62,11 +62,29 @@ public class HerosService {
      */
     public Heros ajouterALInventaire(UUID joueurId, UUID herosId, String equipementId) {
         Heros heros = trouverDuJoueur(joueurId, herosId);
-        Equipement equipement = catalogue.trouver(equipementId)
-                .orElseThrow(() -> new EquipementIntrouvableException(equipementId));
-        heros.ajouterALInventaire(equipement);
+        heros.ajouterALInventaire(equipementDuCatalogue(equipementId));
         herosRepository.sauvegarder(heros);
         return heros;
+    }
+
+    /** H7 : équipe une arme de l'inventaire (remplace l'arme portée, qui reste dans l'inventaire). */
+    public Heros equiperArme(UUID joueurId, UUID herosId, String equipementId) {
+        Heros heros = trouverDuJoueur(joueurId, herosId);
+        heros.equiperArme(equipementDuCatalogue(equipementId));
+        herosRepository.sauvegarder(heros);
+        return heros;
+    }
+
+    /** H7 : équipe une armure de l'inventaire. */
+    public Heros equiperArmure(UUID joueurId, UUID herosId, String equipementId) {
+        Heros heros = trouverDuJoueur(joueurId, herosId);
+        heros.equiperArmure(equipementDuCatalogue(equipementId));
+        herosRepository.sauvegarder(heros);
+        return heros;
+    }
+
+    private Equipement equipementDuCatalogue(String equipementId) {
+        return catalogue.trouver(equipementId).orElseThrow(() -> new EquipementIntrouvableException(equipementId));
     }
 
     /** H2 : seulement les héros du joueur connecté, du plus ancien au plus récent ; liste vide sans héros. */
