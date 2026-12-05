@@ -6,6 +6,8 @@ import apijeurole.heros.domain.HerosRepository;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.domain.classe.ClasseHeros;
 import apijeurole.heros.domain.equipement.CatalogueEquipement;
+import apijeurole.heros.domain.equipement.Equipement;
+import apijeurole.heros.domain.exception.EquipementIntrouvableException;
 import apijeurole.heros.domain.espece.EspecesEnum;
 import apijeurole.commun.domain.ActionInterditeException;
 import apijeurole.commun.domain.RequeteInvalideException;
@@ -19,9 +21,11 @@ public class HerosService {
 
     private final HerosRepository herosRepository;
     private final HerosFactory herosFactory;
+    private final CatalogueEquipement catalogue;
 
     public HerosService(HerosRepository herosRepository, CatalogueEquipement catalogue) {
         this.herosRepository = herosRepository;
+        this.catalogue = catalogue;
         this.herosFactory = new HerosFactory(herosRepository, catalogue);
     }
 
@@ -49,6 +53,19 @@ public class HerosService {
         if (!heros.getProprietaireId().equals(joueurId)) {
             throw new ActionInterditeException("Ce héros appartient à un autre joueur.");
         }
+        return heros;
+    }
+
+    /**
+     * H10 : ajoute un exemplaire d'un équipement du catalogue à l'inventaire, à tout moment (même en partie).
+     * Le héros peut posséder un équipement que sa classe ne peut pas utiliser.
+     */
+    public Heros ajouterALInventaire(UUID joueurId, UUID herosId, String equipementId) {
+        Heros heros = trouverDuJoueur(joueurId, herosId);
+        Equipement equipement = catalogue.trouver(equipementId)
+                .orElseThrow(() -> new EquipementIntrouvableException(equipementId));
+        heros.ajouterALInventaire(equipement);
+        herosRepository.sauvegarder(heros);
         return heros;
     }
 

@@ -67,6 +67,24 @@ public class HerosResource {
         return HeroSheetResponse.de(herosService.consulterHeros(Authentification.joueurId(contexte), heroId));
     }
 
+    /** H10 : 201 + la fiche avec l'objet dans l'inventaire (non équipé). */
+    @POST
+    @Path("{heroId}/inventory")
+    public Response ajouterALInventaire(@PathParam("heroId") UUID heroId, EquipementRequest requete,
+                                        @Context SecurityContext contexte) {
+        UUID joueurId = Authentification.joueurId(contexte);
+        Heros heros = herosService.ajouterALInventaire(joueurId, heroId, equipementId(requete));
+        return Response.status(201).entity(HeroSheetResponse.de(heros)).build();
+    }
+
+    /** L'identifiant d'équipement est obligatoire : sinon 400 INVALID_REQUEST. */
+    private static String equipementId(EquipementRequest requete) {
+        if (requete == null || requete.equipmentId == null || requete.equipmentId.isBlank()) {
+            throw new RequeteInvalideException("Le champ equipmentId est obligatoire.");
+        }
+        return requete.equipmentId;
+    }
+
     private static Map<TypeCaracteristique, Integer> caracteristiques(CreerHerosRequest.AbilitiesRequest a) {
         Map<TypeCaracteristique, Integer> valeurs = new EnumMap<>(TypeCaracteristique.class);
         valeurs.put(TypeCaracteristique.FORCE, exiger(a.strength, "strength"));

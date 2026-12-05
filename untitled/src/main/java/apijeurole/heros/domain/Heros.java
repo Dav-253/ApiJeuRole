@@ -54,6 +54,11 @@ public class Heros {
         this.armureEquipee = armure;
     }
 
+    /** H10 : l'objet n'est pas équipé automatiquement. INVENTORY_FULL (409) à 10 objets. */
+    public void ajouterALInventaire(Equipement equipement) {
+        inventaire.ajouter(equipement);
+    }
+
     public UUID getId() { return id; }
 
     public UUID getProprietaireId() { return proprietaireId; }
