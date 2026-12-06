@@ -11,6 +11,8 @@ import apijeurole.heros.domain.equipement.Armure;
 import apijeurole.heros.domain.equipement.Equipement;
 import apijeurole.heros.domain.equipement.Inventaire;
 import apijeurole.heros.domain.espece.Espece;
+import apijeurole.heros.domain.exception.EquipementNonPermisException;
+import apijeurole.heros.domain.exception.ObjetNonPossedeException;
 
 import java.util.List;
 import java.util.Objects;
@@ -57,6 +59,43 @@ public class Heros {
     /** H10 : l'objet n'est pas équipé automatiquement. INVENTORY_FULL (409) à 10 objets. */
     public void ajouterALInventaire(Equipement equipement) {
         inventaire.ajouter(equipement);
+    }
+
+    /**
+     * H7 : le héros doit posséder l'objet, c'est une arme, et sa classe doit pouvoir l'utiliser. L'objet remplacé
+     * reste dans l'inventaire ; équiper l'objet déjà porté ne change rien.
+     */
+    public void equiperArme(Equipement equipement) {
+        if (!(equipement instanceof Arme arme)) {
+            verifierPossede(equipement);
+            throw new EquipementNonPermisException("Cet équipement n'est pas une arme : " + equipement.id());
+        }
+        verifierPeutEquiper(arme);
+        this.armeEquipee = arme;
+    }
+
+    /** H7 : même règles que {@link #equiperArme} pour une armure. */
+    public void equiperArmure(Equipement equipement) {
+        if (!(equipement instanceof Armure armure)) {
+            verifierPossede(equipement);
+            throw new EquipementNonPermisException("Cet équipement n'est pas une armure : " + equipement.id());
+        }
+        verifierPeutEquiper(armure);
+        this.armureEquipee = armure;
+    }
+
+    private void verifierPeutEquiper(Equipement equipement) {
+        verifierPossede(equipement);
+        if (!classeHeros.peutUtiliser(equipement)) {
+            throw new EquipementNonPermisException("La classe " + classeHeros.getNom()
+                    + " ne peut pas utiliser : " + equipement.nom());
+        }
+    }
+
+    private void verifierPossede(Equipement equipement) {
+        if (!inventaire.contient(equipement.id())) {
+            throw new ObjetNonPossedeException(equipement.id());
+        }
     }
 
     public UUID getId() { return id; }
