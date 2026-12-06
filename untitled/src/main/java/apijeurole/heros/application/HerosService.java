@@ -83,6 +83,22 @@ public class HerosService {
         return heros;
     }
 
+    /** H8 : retire l'arme portée (elle reste dans l'inventaire). */
+    public Heros retirerArme(UUID joueurId, UUID herosId) {
+        Heros heros = trouverDuJoueur(joueurId, herosId);
+        heros.retirerArme();
+        herosRepository.sauvegarder(heros);
+        return heros;
+    }
+
+    /** H8 : retire l'armure portée (elle reste dans l'inventaire). */
+    public Heros retirerArmure(UUID joueurId, UUID herosId) {
+        Heros heros = trouverDuJoueur(joueurId, herosId);
+        heros.retirerArmure();
+        herosRepository.sauvegarder(heros);
+        return heros;
+    }
+
     private Equipement equipementDuCatalogue(String equipementId) {
         return catalogue.trouver(equipementId).orElseThrow(() -> new EquipementIntrouvableException(equipementId));
     }
