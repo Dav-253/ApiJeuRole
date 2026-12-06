@@ -6,6 +6,7 @@ import apijeurole.heros.application.HerosService;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
@@ -94,6 +95,20 @@ public class HerosResource {
                                            @Context SecurityContext contexte) {
         return HeroSheetResponse.de(herosService.equiperArmure(
                 Authentification.joueurId(contexte), heroId, equipementId(requete)));
+    }
+
+    /** H8 : 200 + la fiche sans arme (weapon vaut null). */
+    @DELETE
+    @Path("{heroId}/weapon")
+    public HeroSheetResponse retirerArme(@PathParam("heroId") UUID heroId, @Context SecurityContext contexte) {
+        return HeroSheetResponse.de(herosService.retirerArme(Authentification.joueurId(contexte), heroId));
+    }
+
+    /** H8 : 200 + la fiche sans armure (armor vaut null). */
+    @DELETE
+    @Path("{heroId}/armor")
+    public HeroSheetResponse retirerArmure(@PathParam("heroId") UUID heroId, @Context SecurityContext contexte) {
+        return HeroSheetResponse.de(herosService.retirerArmure(Authentification.joueurId(contexte), heroId));
     }
 
     /** L'identifiant d'équipement est obligatoire : sinon 400 INVALID_REQUEST. */

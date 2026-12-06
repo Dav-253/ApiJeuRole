@@ -84,6 +84,16 @@ public class Heros {
         this.armureEquipee = armure;
     }
 
+    /** H8 : l'arme retirée reste dans l'inventaire ; sans arme, le héros se bat avec ses poings. Sans effet si rien n'est porté. */
+    public void retirerArme() {
+        this.armeEquipee = null;
+    }
+
+    /** H8 : sans armure, la classe d'armure est 10 + modificateur de Dextérité. Sans effet si rien n'est porté. */
+    public void retirerArmure() {
+        this.armureEquipee = null;
+    }
+
     private void verifierPeutEquiper(Equipement equipement) {
         verifierPossede(equipement);
         if (!classeHeros.peutUtiliser(equipement)) {
