@@ -18,8 +18,6 @@ import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import java.net.URI;
-
-
 public class Main {
 
     private static final int PORT_PAR_DEFAUT = 8080;
@@ -43,7 +41,7 @@ public class Main {
         new JoueurInstaller(joueurRepository, new Argon2PasswordHasher(), new InMemoryGestionJetons()).install(config);
         new HerosInstaller(herosRepository, new InMemoryCatalogueEquipement()).install(config);
         new LobbyInstaller(joueurRepository, herosRepository, partieRepository).install(config);
-        new PartieInstaller(partieRepository).install(config);
+        new PartieInstaller(partieRepository, herosRepository).install(config);
         return GrizzlyHttpServerFactory.createHttpServer(URI.create("http://localhost:" + port + "/"), config);
     }
     private static int lirePort() {

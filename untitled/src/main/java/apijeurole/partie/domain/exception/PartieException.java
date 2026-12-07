@@ -1,8 +1,11 @@
 package apijeurole.partie.domain.exception;
 
-/** Racine des erreurs de règle du module apijeurole.partie (HTTP 422, sauf PartieIntrouvable → 404). */
-public abstract class PartieException extends RuntimeException {
-    protected PartieException(String message) {
-        super(message);
+import apijeurole.commun.domain.CategorieErreur;
+import apijeurole.commun.domain.ErreurMetier;
+
+/** Racine des erreurs du module partie. */
+public abstract class PartieException extends ErreurMetier {
+    protected PartieException(String code, CategorieErreur categorie, String description) {
+        super(code, categorie, description);
     }
 }

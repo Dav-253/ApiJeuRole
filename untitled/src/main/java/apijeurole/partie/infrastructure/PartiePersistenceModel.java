@@ -7,15 +7,12 @@ public record PartiePersistenceModel(
         String lobbyId,
         List<MembreModel> groupe,
         String etat,
-        String combatActifId,
-        String rencontreEnCours,
-        List<String> rencontresRemportees
+        String gagnantHerosId
 ) {
 
     public record MembreModel(String joueurId, String herosId) {}
 
     public PartiePersistenceModel {
         groupe = List.copyOf(groupe);
-        rencontresRemportees = List.copyOf(rencontresRemportees);
     }
 }
