@@ -3,6 +3,7 @@ import apijeurole.lobby.domain.exception.DejaDansUnLobbyException;
 import apijeurole.lobby.domain.exception.JoueurAbsentException;
 import apijeurole.lobby.domain.exception.JoueurDejaPresentException;
 import apijeurole.lobby.domain.exception.JoueursPasPretsException;
+import apijeurole.lobby.domain.exception.PasAssezDeJoueursException;
 import apijeurole.lobby.domain.exception.PasHoteException;
 import apijeurole.lobby.domain.exception.LobbyIntrouvableException;
 import apijeurole.lobby.domain.exception.LobbyPleinException;
@@ -20,6 +21,8 @@ import java.util.UUID;
  */
 public class Lobby {
     public static final int MAX_JOUEURS = 4;
+    /** Une partie est un affrontement chacun pour soi : au moins deux joueurs (P3). */
+    public static final int MIN_JOUEURS_POUR_LANCER = 2;
     private final UUID id;
     private UUID hostId;
     private EtatLobby etat = EtatLobby.OPEN;
@@ -124,13 +127,17 @@ public class Lobby {
     }
     /**
      * Ordre des vérifications : seul l'hôte lance (NOT_HOST), la partie ne doit pas être déjà lancée
-     * (GAME_ALREADY_STARTED), chaque membre doit avoir sélectionné un héros (PLAYERS_NOT_READY).
+     * (GAME_ALREADY_STARTED), il faut au moins 2 joueurs (NOT_ENOUGH_PLAYERS), chaque membre doit avoir
+     * sélectionné un héros (PLAYERS_NOT_READY). Un refus ne change pas l'état du lobby.
      */
     public synchronized void verifierPeutLancer(UUID demandeurId) {
         if (!hostId.equals(demandeurId)) {
             throw new PasHoteException();
         }
         verifierOuvert();
+        if (herosParJoueur.size() < MIN_JOUEURS_POUR_LANCER) {
+            throw new PasAssezDeJoueursException();
+        }
         if (herosParJoueur.containsValue(null)) {
             throw new JoueursPasPretsException();
         }
