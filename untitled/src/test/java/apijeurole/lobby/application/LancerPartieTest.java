@@ -45,12 +45,38 @@ class LancerPartieTest extends LobbyServiceTestBase {
         assertEquals(lobbyId, enregistree.getLobbyId());
     }
     @Test
-    void une_partie_peut_etre_lancee_avec_un_seul_joueur() {
+    void un_hote_seul_ne_peut_pas_lancer_la_partie_et_le_lobby_reste_ouvert() {
         Joueur dax = nouveauJoueur("Dax");
         UUID lobbyDax = service.creerLobby(dax.getId()).id();
         service.choisirHeros(lobbyDax, dax.getId(), nouveauHeros(dax, "Gimli"));
-        PartieLancee partie = service.lancerPartie(lobbyDax, dax.getId());
-        assertEquals(1, partie.heros().size());
+        ErreurMetier erreur = assertThrows(ErreurMetier.class, () -> service.lancerPartie(lobbyDax, dax.getId()));
+        assertEquals("NOT_ENOUGH_PLAYERS", erreur.getCode());
+        assertEquals("OPEN", service.consulterLobby(lobbyDax).etat().name());
+        // d'autres joueurs peuvent encore rejoindre, puis la partie se lance
+        Joueur eve = nouveauJoueur("Eve");
+        service.rejoindreLobby(lobbyDax, eve.getId());
+        service.choisirHeros(lobbyDax, eve.getId(), nouveauHeros(eve, "Eowyn"));
+        assertEquals(2, service.lancerPartie(lobbyDax, dax.getId()).heros().size());
+    }
+
+    @Test
+    void une_partie_se_lance_de_2_a_4_joueurs() {
+        Joueur cora = nouveauJoueur("Cora");
+        Joueur dax = nouveauJoueur("Dax");
+        service.rejoindreLobby(lobbyId, cora.getId());
+        service.rejoindreLobby(lobbyId, dax.getId());
+        tousChoisissent();
+        service.choisirHeros(lobbyId, cora.getId(), nouveauHeros(cora, "Cassian"));
+        service.choisirHeros(lobbyId, dax.getId(), nouveauHeros(dax, "Dorian"));
+        assertEquals(4, service.lancerPartie(lobbyId, aria.getId()).heros().size());
+    }
+
+    @Test
+    void le_refus_pour_manque_de_joueurs_passe_avant_le_refus_heros_manquant() {
+        Joueur dax = nouveauJoueur("Dax");
+        UUID lobbyDax = service.creerLobby(dax.getId()).id();
+        ErreurMetier erreur = assertThrows(ErreurMetier.class, () -> service.lancerPartie(lobbyDax, dax.getId()));
+        assertEquals("NOT_ENOUGH_PLAYERS", erreur.getCode());
     }
     @Test
     void seul_l_hote_peut_lancer() {
@@ -97,7 +123,7 @@ class LancerPartieTest extends LobbyServiceTestBase {
         tousChoisissent();
         // Thorin a été engagé entre-temps dans une autre partie
         parties.save(new Partie(UUID.randomUUID(), UUID.randomUUID(),
-                List.of(new MembreGroupe(aria.getId(), thorin))));
+                List.of(new MembreGroupe(aria.getId(), thorin), new MembreGroupe(UUID.randomUUID(), UUID.randomUUID()))));
         ErreurMetier erreur = assertThrows(ErreurMetier.class, () -> service.lancerPartie(lobbyId, aria.getId()));
         assertEquals("HERO_IN_GAME", erreur.getCode());
         assertEquals("OPEN", service.consulterLobby(lobbyId).etat().name());

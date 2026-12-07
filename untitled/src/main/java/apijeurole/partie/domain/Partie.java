@@ -7,6 +7,7 @@ import java.util.*;
 
 public class Partie {
 
+    public static final int TAILLE_GROUPE_MIN = 2;
     public static final int TAILLE_GROUPE_MAX = 4;
 
     private final UUID id;
@@ -23,7 +24,7 @@ public class Partie {
 
     public Partie(UUID id, UUID lobbyId, List<MembreGroupe> groupe, EtatPartie etat,
                   UUID combatActifId, String rencontreEnCours, Collection<String> rencontresRemportees) {
-        this.id = Objects.requireNonNull(id, "L'identifiant de la apijeurole.partie est obligatoire.");
+        this.id = Objects.requireNonNull(id, "L'identifiant de la partie est obligatoire.");
         this.lobbyId = Objects.requireNonNull(lobbyId, "Le apijeurole.lobby est obligatoire.");
         this.groupe = List.copyOf(verifierGroupe(groupe));
         this.etat = Objects.requireNonNull(etat, "L'état est obligatoire.");
@@ -34,12 +35,12 @@ public class Partie {
         boolean enCombat = etat == EtatPartie.EN_COMBAT;
         if (enCombat != (combatActifId != null) || enCombat != (rencontreEnCours != null)) {
             throw new IllegalArgumentException(
-                    "Un combat actif et sa rencontre existent si et seulement si la apijeurole.partie est EN_COMBAT.");
+                    "Un combat actif et sa rencontre existent si et seulement si la partie est EN_COMBAT.");
         }
     }
 
     private static List<MembreGroupe> verifierGroupe(List<MembreGroupe> groupe) {
-        if (groupe == null || groupe.isEmpty() || groupe.size() > TAILLE_GROUPE_MAX) {
+        if (groupe == null || groupe.size() < TAILLE_GROUPE_MIN || groupe.size() > TAILLE_GROUPE_MAX) {
             throw new GroupeInvalideException("Taille reçue : " + (groupe == null ? 0 : groupe.size()) + ".");
         }
         Set<UUID> joueurs = new HashSet<>();

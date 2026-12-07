@@ -71,7 +71,7 @@ class ChoisirHerosTest extends LobbyServiceTestBase {
     void un_heros_deja_dans_une_partie_en_cours_est_refuse() {
         UUID thorin = nouveauHeros(aria, "Thorin");
         parties.save(new Partie(UUID.randomUUID(), UUID.randomUUID(),
-                List.of(new MembreGroupe(aria.getId(), thorin))));
+                List.of(new MembreGroupe(aria.getId(), thorin), new MembreGroupe(UUID.randomUUID(), UUID.randomUUID()))));
         ErreurMetier erreur = assertThrows(ErreurMetier.class,
                 () -> service.choisirHeros(lobbyId, aria.getId(), thorin));
         assertEquals("HERO_IN_GAME", erreur.getCode());
