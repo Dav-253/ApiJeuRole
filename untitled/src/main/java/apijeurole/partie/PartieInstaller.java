@@ -1,23 +1,33 @@
 package apijeurole.partie;
-import apijeurole.partie.api.PartieExceptionMapper;
-import apijeurole.partie.api.PartieNotFoundExceptionMapper;
+
+import apijeurole.heros.domain.HerosRepository;
 import apijeurole.partie.api.PartieResponseMapper;
 import apijeurole.partie.api.PartieRessource;
 import apijeurole.partie.application.ConsulterPartieUseCase;
-import apijeurole.partie.application.PartieOutputMapper;
 import apijeurole.partie.domain.PartieRepository;
+import apijeurole.partie.infrastructure.HerosGatewayAdapter;
 import org.glassfish.jersey.server.ResourceConfig;
-/** DÉMARRAGE — installer du module partie : GET /games/{id} et ses mappers d'erreurs. */
+
+/** DÉMARRAGE — installer du module partie : GET /games/{id}. */
 public class PartieInstaller {
-    private final PartieRessource ressource;
-    public PartieInstaller(PartieRepository partieRepository) {
-        this.ressource = new PartieRessource(
-                new ConsulterPartieUseCase(partieRepository, new PartieOutputMapper()),
-                new PartieResponseMapper());
+
+    private final ConsulterPartieUseCase consulterPartieUseCase;
+    private final PartieResponseMapper responseMapper = new PartieResponseMapper();
+
+    public PartieInstaller(PartieRepository partieRepository, HerosRepository herosRepository) {
+        this.consulterPartieUseCase = new ConsulterPartieUseCase(
+                partieRepository, new HerosGatewayAdapter(herosRepository));
     }
+
+    public ConsulterPartieUseCase consulterPartieUseCase() {
+        return consulterPartieUseCase;
+    }
+
+    public PartieResponseMapper responseMapper() {
+        return responseMapper;
+    }
+
     public void install(ResourceConfig resourceConfig) {
-        resourceConfig.register(ressource);
-        resourceConfig.register(new PartieExceptionMapper());
-        resourceConfig.register(new PartieNotFoundExceptionMapper());
+        resourceConfig.register(new PartieRessource(consulterPartieUseCase, responseMapper));
     }
 }

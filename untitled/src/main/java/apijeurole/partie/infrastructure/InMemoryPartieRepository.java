@@ -45,4 +45,16 @@ public class InMemoryPartieRepository implements PartieRepository {
         }
         return trouves;
     }
+
+    @Override
+    public Optional<Partie> trouverPartieEnCoursDuHeros(UUID herosId) {
+        String recherche = herosId.toString();
+        for (PartiePersistenceModel model : parties.values()) {
+            if (EtatPartie.TERMINEE.name().equals(model.etat())) continue;
+            if (model.groupe().stream().anyMatch(m -> m.herosId().equals(recherche))) {
+                return Optional.of(persistenceMapper.toDomain(model));
+            }
+        }
+        return Optional.empty();
+    }
 }

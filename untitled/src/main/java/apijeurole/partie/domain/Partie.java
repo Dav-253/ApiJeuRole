@@ -1,10 +1,19 @@
 package apijeurole.partie.domain;
 
-import apijeurole.partie.domain.exception.*;
+import apijeurole.partie.domain.exception.GroupeInvalideException;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 
-
+/**
+ * Une partie « chacun pour soi » : de 2 à 4 héros, un par joueur, sans équipes ni tours. Elle se termine dès
+ * qu'il ne reste qu'un héros debout, qui en est le gagnant.
+ */
 public class Partie {
 
     public static final int TAILLE_GROUPE_MIN = 2;
@@ -14,28 +23,25 @@ public class Partie {
     private final UUID lobbyId;
     private final List<MembreGroupe> groupe;
     private EtatPartie etat;
-    private UUID combatActifId;
-    private String rencontreEnCours;
-    private final Set<String> rencontresRemportees;
+    private UUID gagnantHerosId;
 
+    /** Nouvelle partie, en cours. */
     public Partie(UUID id, UUID lobbyId, List<MembreGroupe> groupe) {
-        this(id, lobbyId, groupe, EtatPartie.EXPLORATION, null, null, Set.of());
+        this(id, lobbyId, groupe, EtatPartie.EN_COURS, null);
     }
 
-    public Partie(UUID id, UUID lobbyId, List<MembreGroupe> groupe, EtatPartie etat,
-                  UUID combatActifId, String rencontreEnCours, Collection<String> rencontresRemportees) {
+    /** Reconstitution depuis la persistance. */
+    public Partie(UUID id, UUID lobbyId, List<MembreGroupe> groupe, EtatPartie etat, UUID gagnantHerosId) {
         this.id = Objects.requireNonNull(id, "L'identifiant de la partie est obligatoire.");
-        this.lobbyId = Objects.requireNonNull(lobbyId, "Le apijeurole.lobby est obligatoire.");
+        this.lobbyId = Objects.requireNonNull(lobbyId, "Le lobby est obligatoire.");
         this.groupe = List.copyOf(verifierGroupe(groupe));
         this.etat = Objects.requireNonNull(etat, "L'état est obligatoire.");
-        this.combatActifId = combatActifId;
-        this.rencontreEnCours = rencontreEnCours;
-        this.rencontresRemportees = new LinkedHashSet<>(rencontresRemportees);
-
-        boolean enCombat = etat == EtatPartie.EN_COMBAT;
-        if (enCombat != (combatActifId != null) || enCombat != (rencontreEnCours != null)) {
-            throw new IllegalArgumentException(
-                    "Un combat actif et sa rencontre existent si et seulement si la partie est EN_COMBAT.");
+        this.gagnantHerosId = gagnantHerosId;
+        if ((etat == EtatPartie.TERMINEE) != (gagnantHerosId != null)) {
+            throw new IllegalArgumentException("Une partie a un gagnant si et seulement si elle est terminée.");
+        }
+        if (gagnantHerosId != null && !contientHeros(gagnantHerosId)) {
+            throw new IllegalArgumentException("Le gagnant doit faire partie de la partie.");
         }
     }
 
@@ -47,7 +53,7 @@ public class Partie {
         Set<UUID> heros = new HashSet<>();
         for (MembreGroupe membre : groupe) {
             if (!joueurs.add(membre.joueurId()) || !heros.add(membre.herosId())) {
-                throw new GroupeInvalideException("Un apijeurole.joueur ou un héros apparaît deux fois.");
+                throw new GroupeInvalideException("Un joueur ou un héros apparaît deux fois.");
             }
         }
         return new ArrayList<>(groupe);
@@ -61,43 +67,29 @@ public class Partie {
 
     public EtatPartie getEtat() { return etat; }
 
-    public UUID getCombatActifId() { return combatActifId; }
-
-    public Set<String> getRencontresRemportees() { return Collections.unmodifiableSet(rencontresRemportees); }
-
     public boolean estTerminee() { return etat == EtatPartie.TERMINEE; }
 
+    public Optional<UUID> getGagnantHerosId() { return Optional.ofNullable(gagnantHerosId); }
 
-    public void commencerCombat(UUID combatId, String rencontre) {
-        Objects.requireNonNull(combatId, "Le combat est obligatoire.");
-        verifierQuUnCombatPeutCommencer(rencontre);
-
-        this.etat = EtatPartie.EN_COMBAT;
-        this.combatActifId = combatId;
-        this.rencontreEnCours = rencontre;
+    public boolean contientHeros(UUID herosId) {
+        return groupe.stream().anyMatch(m -> m.herosId().equals(herosId));
     }
 
-    public void verifierQuUnCombatPeutCommencer(String rencontre) {
-        Objects.requireNonNull(rencontre, "La rencontre est obligatoire.");
-
-        if (etat == EtatPartie.TERMINEE) throw new PartieTermineeException();
-        if (etat == EtatPartie.EN_COMBAT) throw new CombatDejaActifException();
-        if (rencontresRemportees.contains(rencontre)) throw new RencontreDejaRemporteeException(rencontre);
+    /** Vrai si le joueur a un héros dans cette partie. */
+    public boolean contientJoueur(UUID joueurId) {
+        return groupe.stream().anyMatch(m -> m.joueurId().equals(joueurId));
     }
 
-    public void terminerCombat(boolean victoireDesHeros) {
-        if (etat != EtatPartie.EN_COMBAT) throw new AucunCombatActifException();
+    public List<UUID> getHerosIds() {
+        return groupe.stream().map(MembreGroupe::herosId).toList();
+    }
 
-        if (victoireDesHeros) {
-            rencontresRemportees.add(rencontreEnCours);
-            this.etat = EtatPartie.EXPLORATION;
-        } else {
-            this.etat = EtatPartie.TERMINEE;
+    /** Termine la partie : le héros donné en est le gagnant. */
+    public void terminer(UUID gagnantHerosId) {
+        if (!contientHeros(Objects.requireNonNull(gagnantHerosId, "Le gagnant est obligatoire."))) {
+            throw new IllegalArgumentException("Le gagnant doit faire partie de la partie.");
         }
-        this.combatActifId = null;
-        this.rencontreEnCours = null;
+        this.etat = EtatPartie.TERMINEE;
+        this.gagnantHerosId = gagnantHerosId;
     }
-
-    public String getRencontreEnCours() { return rencontreEnCours; }
-
 }
