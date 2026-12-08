@@ -4,6 +4,9 @@ import apijeurole.commun.domain.RequeteInvalideException;
 import apijeurole.lobby.application.LobbyService;
 import apijeurole.lobby.application.LobbyVue;
 import apijeurole.lobby.application.PartieLancee;
+import apijeurole.partie.api.PartieResponseMapper;
+import apijeurole.partie.application.ConsulterPartieQuery;
+import apijeurole.partie.application.ConsulterPartieUseCase;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
@@ -23,8 +26,14 @@ import java.util.UUID;
 @Produces(MediaType.APPLICATION_JSON)
 public class LobbyResource {
     private final LobbyService lobbyService;
-    public LobbyResource(LobbyService lobbyService) {
+    private final ConsulterPartieUseCase consulterPartieUseCase;
+    private final PartieResponseMapper partieResponseMapper;
+
+    public LobbyResource(LobbyService lobbyService, ConsulterPartieUseCase consulterPartieUseCase,
+                         PartieResponseMapper partieResponseMapper) {
         this.lobbyService = lobbyService;
+        this.consulterPartieUseCase = consulterPartieUseCase;
+        this.partieResponseMapper = partieResponseMapper;
     }
     @POST
     public Response creer(@Context SecurityContext contexte) {
@@ -79,13 +88,18 @@ public class LobbyResource {
             throw new RequeteInvalideException("Le champ heroId n'est pas un identifiant valide.");
         }
     }
-    /** Seul l'hôte peut lancer la partie. */
+    /**
+     * P1 : seul l'hôte peut lancer la partie. 201 + {@code Location: /games/{id}} + la partie, avec la même
+     * représentation que GET /games/{id} (P2).
+     */
     @POST
     @Path("{lobbyId}/game")
     public Response lancerPartie(@PathParam("lobbyId") UUID lobbyId, @Context SecurityContext contexte) {
-        PartieLancee partie = lobbyService.lancerPartie(lobbyId, Authentification.joueurId(contexte));
+        UUID hoteId = Authentification.joueurId(contexte);
+        PartieLancee partie = lobbyService.lancerPartie(lobbyId, hoteId);
         return Response.created(URI.create("/games/" + partie.id()))
-                .entity(PartieLanceeResponse.de(partie))
+                .entity(partieResponseMapper.toResponse(
+                        consulterPartieUseCase.execute(new ConsulterPartieQuery(partie.id(), hoteId))))
                 .build();
     }
 }

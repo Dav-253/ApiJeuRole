@@ -40,8 +40,10 @@ public class Main {
         // Installers des modules
         new JoueurInstaller(joueurRepository, new Argon2PasswordHasher(), new InMemoryGestionJetons()).install(config);
         new HerosInstaller(herosRepository, new InMemoryCatalogueEquipement()).install(config);
-        new LobbyInstaller(joueurRepository, herosRepository, partieRepository).install(config);
-        new PartieInstaller(partieRepository, herosRepository).install(config);
+        PartieInstaller partieInstaller = new PartieInstaller(partieRepository, herosRepository);
+        new LobbyInstaller(joueurRepository, herosRepository, partieRepository,
+                partieInstaller.consulterPartieUseCase(), partieInstaller.responseMapper()).install(config);
+        partieInstaller.install(config);
         return GrizzlyHttpServerFactory.createHttpServer(URI.create("http://localhost:" + port + "/"), config);
     }
     private static int lirePort() {
