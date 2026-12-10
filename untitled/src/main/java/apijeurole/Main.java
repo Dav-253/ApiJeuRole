@@ -1,5 +1,7 @@
 package apijeurole;
+import apijeurole.combat.CombatInstaller;
 import apijeurole.commun.api.ErreurMetierMapper;
+import apijeurole.commun.util.DesAleatoires;
 import apijeurole.heros.HerosInstaller;
 import apijeurole.heros.domain.HerosRepository;
 import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;
@@ -18,7 +20,6 @@ import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import java.net.URI;
-
 public class Main {
 
     private static final int PORT_PAR_DEFAUT = 8080;
@@ -36,15 +37,17 @@ public class Main {
         ResourceConfig config = new ResourceConfig();
         JoueurRepository joueurRepository = new InMemoryJoueurRepository();
         HerosRepository herosRepository = new InMemoryHerosRepository();
+        InMemoryCatalogueEquipement catalogue = new InMemoryCatalogueEquipement();
         PartieRepository partieRepository = new InMemoryPartieRepository(new PartiePersistenceMapper());
         config.register(new ErreurMetierMapper());
         // Installers des modules
         new JoueurInstaller(joueurRepository, new Argon2PasswordHasher(), new InMemoryGestionJetons()).install(config);
-        new HerosInstaller(herosRepository, new InMemoryCatalogueEquipement()).install(config);
+        new HerosInstaller(herosRepository, catalogue).install(config);
         PartieInstaller partieInstaller = new PartieInstaller(partieRepository, herosRepository);
         new LobbyInstaller(joueurRepository, herosRepository, partieRepository,
                 partieInstaller.consulterPartieUseCase(), partieInstaller.responseMapper()).install(config);
         partieInstaller.install(config);
+        new CombatInstaller(herosRepository, partieRepository, catalogue, new DesAleatoires()).install(config);
         return GrizzlyHttpServerFactory.createHttpServer(URI.create("http://localhost:" + port + "/"), config);
     }
     private static int lirePort() {
