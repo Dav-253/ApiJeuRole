@@ -145,6 +145,24 @@ public class Heros {
 
     public Optional<Armure> getArmureEquipee() { return Optional.ofNullable(armureEquipee); }
 
+    /** L'arme portée, ou les poings sans arme (H8, H9). */
+    public Arme getArmeDeCombat() {
+        return armeEquipee != null ? armeEquipee : Arme.POINGS;
+    }
+
+    /**
+     * H9 : ajoute l'objet à l'inventaire s'il reste de la place.
+     *
+     * @return false (et rien n'est ajouté) si l'inventaire contient déjà 10 objets
+     */
+    public boolean recevoirSiPlace(Equipement equipement) {
+        if (inventaire.estPlein()) {
+            return false;
+        }
+        inventaire.ajouter(equipement);
+        return true;
+    }
+
     /**
      * H4 : ajoute de l'expérience. À chaque niveau gagné, les points de vie maximum (et actuels) augmentent de la
      * moitié des points de vie de base de la classe plus le modificateur de Constitution, minimum 1.
