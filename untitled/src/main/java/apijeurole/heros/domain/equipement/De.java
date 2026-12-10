@@ -1,6 +1,6 @@
 package apijeurole.heros.domain.equipement;
 
-import apijeurole.commun.util.LanceurDes;
+import apijeurole.commun.domain.LanceurDes;
 
 public record De(int nombre, int faces) {
     public De {

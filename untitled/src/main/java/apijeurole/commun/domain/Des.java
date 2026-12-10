@@ -1,4 +1,4 @@
-package apijeurole.commun.util;
+package apijeurole.commun.domain;
 
 import java.util.Random;
 

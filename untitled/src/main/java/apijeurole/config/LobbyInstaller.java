@@ -1,4 +1,4 @@
-package apijeurole.lobby;
+package apijeurole.config;
 
 import apijeurole.heros.domain.HerosRepository;
 import apijeurole.joueur.domain.JoueurRepository;

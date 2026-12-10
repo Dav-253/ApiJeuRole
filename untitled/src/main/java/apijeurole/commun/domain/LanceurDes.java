@@ -1,4 +1,4 @@
-package apijeurole.commun.util;
+package apijeurole.commun.domain;
 
 @FunctionalInterface
 public interface LanceurDes {

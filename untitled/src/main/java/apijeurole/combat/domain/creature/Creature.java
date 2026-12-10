@@ -3,8 +3,8 @@ package apijeurole.combat.domain.creature;
 import apijeurole.heros.domain.Heros;
 import java.util.List;
 import java.util.Objects;
-import apijeurole.heros.domain.autre.Nom;
-import apijeurole.heros.domain.autre.PointVie;
+import apijeurole.heros.domain.valeur.Nom;
+import apijeurole.heros.domain.valeur.PointVie;
 import apijeurole.combat.domain.exception.CreatureInvalideException;
 
 public class Creature {

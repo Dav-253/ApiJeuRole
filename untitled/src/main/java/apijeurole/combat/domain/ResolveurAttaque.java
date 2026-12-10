@@ -1,6 +1,6 @@
 package apijeurole.combat.domain;
 
-import apijeurole.commun.util.LanceurDes;
+import apijeurole.commun.domain.LanceurDes;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.equipement.Arme;
 import apijeurole.heros.domain.equipement.De;

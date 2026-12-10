@@ -1,5 +1,6 @@
 package apijeurole.heros.application;
 
+import apijeurole.commun.infrastructure.DesAleatoires;
 import apijeurole.heros.api.HeroSummaryResponse;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
@@ -24,7 +25,7 @@ class ListerHerosTest {
     @BeforeEach
     void preparer() {
         depot = new InMemoryHerosRepository();
-        service = new HerosService(depot, new InMemoryCatalogueEquipement());
+        service = new HerosService(depot, new InMemoryCatalogueEquipement(), new DesAleatoires());
     }
 
     private Heros creer(UUID joueur, String nom, String espece, String classe) {

@@ -11,8 +11,7 @@ import apijeurole.heros.domain.exception.EquipementIntrouvableException;
 import apijeurole.heros.domain.espece.EspecesEnum;
 import apijeurole.commun.domain.ActionInterditeException;
 import apijeurole.commun.domain.RequeteInvalideException;
-import apijeurole.commun.util.DesAleatoires;
-import apijeurole.commun.util.LanceurDes;
+import apijeurole.commun.domain.LanceurDes;
 import apijeurole.heros.domain.exception.HerosIntrouvableException;
 
 import java.util.List;
@@ -24,10 +23,6 @@ public class HerosService {
     private final HerosFactory herosFactory;
     private final CatalogueEquipement catalogue;
     private final LanceurDes lanceur;
-
-    public HerosService(HerosRepository herosRepository, CatalogueEquipement catalogue) {
-        this(herosRepository, catalogue, new DesAleatoires());
-    }
 
     public HerosService(HerosRepository herosRepository, CatalogueEquipement catalogue, LanceurDes lanceur) {
         this.herosRepository = herosRepository;

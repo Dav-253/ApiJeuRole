@@ -1,6 +1,6 @@
 package apijeurole.combat.domain.creature;
 
-import apijeurole.commun.util.DesAleatoires;
+import apijeurole.commun.infrastructure.DesAleatoires;
 
 public final class CreatureFactory {
     private CreatureFactory() {}

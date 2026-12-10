@@ -8,7 +8,7 @@ import apijeurole.combat.domain.exception.CibleIntrouvableException;
 import apijeurole.combat.domain.exception.CibleInvalideException;
 import apijeurole.combat.domain.exception.HerosPasEnPartieException;
 import apijeurole.commun.domain.ActionInterditeException;
-import apijeurole.commun.util.LanceurDes;
+import apijeurole.commun.domain.LanceurDes;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.HerosRepository;
 import apijeurole.heros.domain.equipement.CatalogueEquipement;
