@@ -21,16 +21,19 @@ public class Niveau {
 
     public boolean estNiveauMax() { return NIVEAU_MAX == this.niveauActuel; }
 
-    public void ajoutXp(int quantite) {
+    /** @return le nombre de niveaux gagnés grâce à cette expérience (0 si aucun) */
+    public int ajoutXp(int quantite) {
         if (quantite < 0) {
             throw new IllegalArgumentException("L'expérience gagnée ne peut pas être négative");
         }
 
+        int niveauAvant = niveauActuel;
         this.xpTotal += quantite;
 
+        // Au niveau 5 (maximum), l'expérience continue de s'accumuler sans autre effet.
         while (!estNiveauMax() && xpTotal >= XP_NIVEAUX[niveauActuel]) {
             niveauActuel++;
         }
-        return;
+        return niveauActuel - niveauAvant;
     }
 }

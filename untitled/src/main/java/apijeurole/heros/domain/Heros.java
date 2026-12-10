@@ -23,6 +23,8 @@ public class Heros {
 
     /** Classe d'armure sans armure : 10 + modificateur de Dextérité. */
     public static final int CLASSE_ARMURE_SANS_ARMURE = 10;
+    /** Expérience reçue pour avoir fait tomber un autre héros à 0 point de vie. */
+    public static final int EXPERIENCE_PAR_ELIMINATION = 300;
 
     private final UUID id;
     private final UUID proprietaireId;
@@ -142,6 +144,31 @@ public class Heros {
     public Optional<Arme> getArmeEquipee() { return Optional.ofNullable(armeEquipee); }
 
     public Optional<Armure> getArmureEquipee() { return Optional.ofNullable(armureEquipee); }
+
+    /**
+     * H4 : ajoute de l'expérience. À chaque niveau gagné, les points de vie maximum (et actuels) augmentent de la
+     * moitié des points de vie de base de la classe plus le modificateur de Constitution, minimum 1.
+     *
+     * @return le nombre de niveaux gagnés
+     */
+    public int gagnerExperience(int quantite) {
+        int niveauxGagnes = niveau.ajoutXp(quantite);
+        for (int i = 0; i < niveauxGagnes; i++) {
+            pvHeros.augmenterMax(Math.max(1,
+                    classeHeros.getPvDeBase() / 2 + getModificateur(TypeCaracteristique.CONSTITUTION)));
+        }
+        return niveauxGagnes;
+    }
+
+    /** H9 : les points de vie ne descendent jamais sous 0. */
+    public void subirDegats(int quantite) {
+        pvHeros.subirDegat(quantite);
+    }
+
+    /** P2 : à la fin d'une partie, tous les héros récupèrent tous leurs points de vie. */
+    public void recupererTousSesPv() {
+        pvHeros.restaurerTout();
+    }
 
     /** 10 + modificateur de Dextérité sans armure ; sinon celle de l'armure portée. */
     public int getClasseArmure() {

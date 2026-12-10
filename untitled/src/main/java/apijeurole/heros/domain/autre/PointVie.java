@@ -6,7 +6,7 @@ import apijeurole.heros.domain.exception.PvInvalidException;
 public class PointVie {
 
     private int pvActuel;
-    private final int pvMax;
+    private int pvMax;
 
     public PointVie(int pvActuel, int pvMax) {
         if (pvMax <= 0) {
@@ -49,9 +49,24 @@ public class PointVie {
         pvActuel = Math.max(0, pvActuel - quantite);
     }
 
-    public void guerrir(int quantite) {
-        if (quantite <= 0) return;
+    /** @return les points de vie réellement récupérés : le surplus au-delà du maximum est perdu */
+    public int guerrir(int quantite) {
+        if (quantite <= 0) return 0;
+        int avant = pvActuel;
         pvActuel = Math.min(pvMax, pvActuel + quantite);
+        return pvActuel - avant;
+    }
+
+    /** Montée de niveau : le maximum et les points de vie actuels augmentent du même montant. */
+    public void augmenterMax(int quantite) {
+        if (quantite <= 0) return;
+        pvMax += quantite;
+        pvActuel += quantite;
+    }
+
+    /** Fin de partie : le héros récupère tous ses points de vie. */
+    public void restaurerTout() {
+        pvActuel = pvMax;
     }
 
 }
