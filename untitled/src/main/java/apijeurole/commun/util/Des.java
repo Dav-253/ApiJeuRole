@@ -3,7 +3,6 @@ package apijeurole.commun.util;
 import java.util.Random;
 
 public class Des {
-
     private static final Random rand = new Random();
 
     private Des() {}
@@ -19,6 +18,4 @@ public class Des {
         }
         return total;
     }
-
-
 }

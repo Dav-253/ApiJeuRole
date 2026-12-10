@@ -19,9 +19,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-/** P1 : le lancement renvoie 201, l'en-tête Location et la même représentation que GET /games/{id}. */
 class LancerPartieReponseTest extends LobbyServiceTestBase {
-
     private LobbyResource ressource;
     private Joueur aria;
     private Joueur bram;

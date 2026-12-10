@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class DeTest {
-
     @Test
     void un_de_s_affiche_au_format_NdF() {
         assertEquals("1d8", new De(1, 8).toString());

@@ -15,9 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Catalogue rempli au démarrage : six armes, deux armures, une potion. Aucune route ne le modifie. */
 public class InMemoryCatalogueEquipement implements CatalogueEquipement {
-
     private final Map<String, Equipement> parId = new LinkedHashMap<>();
 
     public InMemoryCatalogueEquipement() {

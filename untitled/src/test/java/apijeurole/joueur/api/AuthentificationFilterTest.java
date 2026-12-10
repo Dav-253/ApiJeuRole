@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class AuthentificationFilterTest {
-
     @Test
     void seules_les_routes_post_players_et_post_sessions_sont_publiques() {
         assertEquals(true, AuthentificationFilter.estRoutePublique("POST", "players"));

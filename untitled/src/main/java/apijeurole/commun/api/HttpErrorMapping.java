@@ -10,7 +10,6 @@ public enum HttpErrorMapping {
     CONFLIT(409),
     REGLE_REFUSEE(422);
 
-
     private final int status;
 
     HttpErrorMapping(int status) {

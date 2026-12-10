@@ -6,9 +6,7 @@ import apijeurole.lobby.domain.HerosGateway;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Adaptateur : répond au port du lobby avec le dépôt du module heros. */
 public class HerosGatewayAdapter implements HerosGateway {
-
     private final HerosRepository herosRepository;
 
     public HerosGatewayAdapter(HerosRepository herosRepository) {

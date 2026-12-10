@@ -12,7 +12,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class InMemoryJoueurRepository implements JoueurRepository {
-
     private final Map<UUID, Joueur> parId = new HashMap<>();
     private final Map<String, UUID> idParPseudonyme = new HashMap<>();
     private final Map<String, UUID> idParCourriel = new HashMap<>();
@@ -45,7 +44,4 @@ public class InMemoryJoueurRepository implements JoueurRepository {
     private static String cle(String valeur) {
         return valeur.toLowerCase(Locale.ROOT);
     }
-
-
-
 }

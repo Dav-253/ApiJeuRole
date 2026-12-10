@@ -17,7 +17,6 @@ import java.util.UUID;
 @Path("/games")
 @Produces(MediaType.APPLICATION_JSON)
 public class PartieRessource {
-
     private final ConsulterPartieUseCase consulterPartieUseCase;
     private final PartieResponseMapper responseMapper;
 
@@ -26,7 +25,6 @@ public class PartieRessource {
         this.responseMapper = responseMapper;
     }
 
-    /** P2 : 200 + la partie ; 403 FORBIDDEN sans héros dans la partie ; 404 GAME_NOT_FOUND. */
     @GET
     @Path("{gameId}")
     public Response consulterPartie(@PathParam("gameId") UUID gameId, @Context SecurityContext contexte) {

@@ -9,9 +9,7 @@ import apijeurole.heros.domain.HerosRepository;
 import apijeurole.heros.domain.equipement.CatalogueEquipement;
 import org.glassfish.jersey.server.ResourceConfig;
 
-/** DÉMARRAGE — installer du module héros. */
 public class HerosInstaller {
-
     private final EquipementService equipementService;
     private final HerosService herosService;
 

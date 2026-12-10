@@ -18,6 +18,5 @@ public enum TypeCaracteristique {
 
     public String getCaracteristique() { return caracteristique; }
 
-    /** Code utilisé dans l'API (STRENGTH, DEXTERITY, ...). */
     public String code() { return code; }
 }

@@ -22,9 +22,7 @@ import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import java.net.URI;
 
-
 public class Main {
-
     private static final int PORT_PAR_DEFAUT = 8080;
     public static void main(String[] args) {
         int port = lirePort();
@@ -37,7 +35,6 @@ public class Main {
         System.out.println("Ctrl+C pour arrêter.");
     }
 
-
     public static HttpServer demarrer(int port) {
         ResourceConfig config = new ResourceConfig();
         JoueurRepository joueurRepository = new InMemoryJoueurRepository();
@@ -45,7 +42,7 @@ public class Main {
         InMemoryCatalogueEquipement catalogue = new InMemoryCatalogueEquipement();
         PartieRepository partieRepository = new InMemoryPartieRepository(new PartiePersistenceMapper());
         config.register(new ErreurMetierMapper());
-        // Installers des modules
+
         new JoueurInstaller(joueurRepository, new Argon2PasswordHasher(), new InMemoryGestionJetons()).install(config);
         LanceurDes des = new DesAleatoires();
         new HerosInstaller(herosRepository, catalogue, des).install(config);

@@ -1,6 +1,5 @@
 package apijeurole.joueur.api;
 
-
 import apijeurole.commun.domain.RequeteInvalideException;
 import apijeurole.joueur.application.JoueurService;
 import apijeurole.joueur.application.SessionOuverte;
@@ -15,7 +14,6 @@ import jakarta.ws.rs.core.Response;
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 public class SessionResource {
-
     private final JoueurService joueurService;
 
     public SessionResource(JoueurService joueurService) {
@@ -34,5 +32,4 @@ public class SessionResource {
                 .entity(new SessionResponse(session.joueurId().toString(), session.jeton()))
                 .build();
     }
-
 }

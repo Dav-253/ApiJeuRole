@@ -1,6 +1,5 @@
 package apijeurole.lobby.infrastructure;
 
-
 import apijeurole.lobby.domain.Lobby;
 import apijeurole.lobby.domain.LobbyRepository;
 import apijeurole.lobby.domain.exception.LobbyIntrouvableException;
@@ -11,9 +10,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** TODO : stocker un modèle de persistance + mapper plutôt que l'objet du domaine directement. */
 public class InMemoryLobbyRepository implements LobbyRepository {
-
     private final Map<UUID, Lobby> lobbys = new ConcurrentHashMap<>();
 
     @Override

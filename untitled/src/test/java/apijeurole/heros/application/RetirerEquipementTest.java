@@ -19,7 +19,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RetirerEquipementTest {
-
     private HerosService service;
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
@@ -49,7 +48,7 @@ class RetirerEquipementTest {
         Heros heros = service.retirerArmure(aria, thorin.getId());
         assertTrue(heros.getArmureEquipee().isEmpty());
         assertEquals(2, heros.getInventaire().size());
-        // humain : 14 + 1 = 15 -> +2
+
         assertEquals(12, heros.getClasseArmure());
         assertNull(HeroSheetResponse.de(heros).armor());
     }
@@ -82,4 +81,3 @@ class RetirerEquipementTest {
         assertTrue(thorin.getArmeEquipee().isPresent());
     }
 }
-

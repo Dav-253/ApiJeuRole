@@ -8,9 +8,7 @@ import apijeurole.partie.domain.PartieRepository;
 import apijeurole.partie.infrastructure.HerosGatewayAdapter;
 import org.glassfish.jersey.server.ResourceConfig;
 
-/** DÉMARRAGE — installer du module partie : GET /games/{id}. */
 public class PartieInstaller {
-
     private final ConsulterPartieUseCase consulterPartieUseCase;
     private final PartieResponseMapper responseMapper = new PartieResponseMapper();
 

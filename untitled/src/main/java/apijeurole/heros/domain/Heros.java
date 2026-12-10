@@ -24,10 +24,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class Heros {
-
-    /** Classe d'armure sans armure : 10 + modificateur de Dextérité. */
     public static final int CLASSE_ARMURE_SANS_ARMURE = 10;
-    /** Expérience reçue pour avoir fait tomber un autre héros à 0 point de vie. */
+
     public static final int EXPERIENCE_PAR_ELIMINATION = 300;
 
     private final UUID id;
@@ -54,7 +52,6 @@ public class Heros {
         this.pvHeros = Objects.requireNonNull(pvHeros, "Les PV sont obligatoires.");
     }
 
-    /** Équipement initial de la classe : rangé dans l'inventaire (il compte parmi les 10 objets) et déjà équipé. */
     public void recevoirEquipementDeDepart(Arme arme, Armure armure) {
         inventaire.ajouter(arme);
         inventaire.ajouter(armure);
@@ -62,15 +59,10 @@ public class Heros {
         this.armureEquipee = armure;
     }
 
-    /** H10 : l'objet n'est pas équipé automatiquement. INVENTORY_FULL (409) à 10 objets. */
     public void ajouterALInventaire(Equipement equipement) {
         inventaire.ajouter(equipement);
     }
 
-    /**
-     * H7 : le héros doit posséder l'objet, c'est une arme, et sa classe doit pouvoir l'utiliser. L'objet remplacé
-     * reste dans l'inventaire ; équiper l'objet déjà porté ne change rien.
-     */
     public void equiperArme(Equipement equipement) {
         if (!(equipement instanceof Arme arme)) {
             verifierPossede(equipement);
@@ -80,7 +72,6 @@ public class Heros {
         this.armeEquipee = arme;
     }
 
-    /** H7 : même règles que {@link #equiperArme} pour une armure. */
     public void equiperArmure(Equipement equipement) {
         if (!(equipement instanceof Armure armure)) {
             verifierPossede(equipement);
@@ -90,12 +81,10 @@ public class Heros {
         this.armureEquipee = armure;
     }
 
-    /** H8 : l'arme retirée reste dans l'inventaire ; sans arme, le héros se bat avec ses poings. Sans effet si rien n'est porté. */
     public void retirerArme() {
         this.armeEquipee = null;
     }
 
-    /** H8 : sans armure, la classe d'armure est 10 + modificateur de Dextérité. Sans effet si rien n'est porté. */
     public void retirerArmure() {
         this.armureEquipee = null;
     }
@@ -142,19 +131,12 @@ public class Heros {
 
     public boolean estHorsCombat() { return pvHeros.estHorsCombat(); }
 
-    /** Équipements possédés, un par exemplaire. */
     public List<Equipement> getInventaire() { return inventaire.objets(); }
 
     public Optional<Arme> getArmeEquipee() { return Optional.ofNullable(armeEquipee); }
 
     public Optional<Armure> getArmureEquipee() { return Optional.ofNullable(armureEquipee); }
 
-    /**
-     * H6 : utilise un équipement. Seule la potion de soin s'utilise ; une arme ou une armure ne s'utilise pas.
-     * Un héros éliminé (0 point de vie, donc dans une partie en cours) ne peut rien utiliser.
-     *
-     * @return les points de vie réellement récupérés
-     */
     public int utiliser(Equipement equipement, LanceurDes lanceur) {
         if (estHorsCombat()) {
             throw new HerosHorsCombatException();
@@ -166,13 +148,6 @@ public class Heros {
         return boire(potion, lanceur);
     }
 
-    /**
-     * H6 : boit une potion de soin de l'inventaire. Le soin ne dépasse jamais les points de vie maximum (le surplus
-     * est perdu) et la potion disparaît de l'inventaire dans tous les cas.
-     *
-     * @return les points de vie réellement récupérés
-     * @throws ObjetNonPossedeException ITEM_NOT_IN_INVENTORY si le héros ne possède pas la potion
-     */
     public int boire(PotionSoin potion, LanceurDes lanceur) {
         verifierPossede(potion);
         int soin = potion.lancerSoin(lanceur);
@@ -180,16 +155,10 @@ public class Heros {
         return pvHeros.guerrir(soin);
     }
 
-    /** L'arme portée, ou les poings sans arme (H8, H9). */
     public Arme getArmeDeCombat() {
         return armeEquipee != null ? armeEquipee : Arme.POINGS;
     }
 
-    /**
-     * H9 : ajoute l'objet à l'inventaire s'il reste de la place.
-     *
-     * @return false (et rien n'est ajouté) si l'inventaire contient déjà 10 objets
-     */
     public boolean recevoirSiPlace(Equipement equipement) {
         if (inventaire.estPlein()) {
             return false;
@@ -198,12 +167,6 @@ public class Heros {
         return true;
     }
 
-    /**
-     * H4 : ajoute de l'expérience. À chaque niveau gagné, les points de vie maximum (et actuels) augmentent de la
-     * moitié des points de vie de base de la classe plus le modificateur de Constitution, minimum 1.
-     *
-     * @return le nombre de niveaux gagnés
-     */
     public int gagnerExperience(int quantite) {
         int niveauxGagnes = niveau.ajoutXp(quantite);
         for (int i = 0; i < niveauxGagnes; i++) {
@@ -213,17 +176,14 @@ public class Heros {
         return niveauxGagnes;
     }
 
-    /** H9 : les points de vie ne descendent jamais sous 0. */
     public void subirDegats(int quantite) {
         pvHeros.subirDegat(quantite);
     }
 
-    /** P2 : à la fin d'une partie, tous les héros récupèrent tous leurs points de vie. */
     public void recupererTousSesPv() {
         pvHeros.restaurerTout();
     }
 
-    /** 10 + modificateur de Dextérité sans armure ; sinon celle de l'armure portée. */
     public int getClasseArmure() {
         if (armureEquipee == null) {
             return CLASSE_ARMURE_SANS_ARMURE + getModificateur(TypeCaracteristique.DEXTERITE);

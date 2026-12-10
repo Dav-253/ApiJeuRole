@@ -20,18 +20,15 @@ import java.util.Map;
 import java.util.UUID;
 
 public class HerosService {
-
     private final HerosRepository herosRepository;
     private final HerosFactory herosFactory;
     private final CatalogueEquipement catalogue;
     private final LanceurDes lanceur;
 
-    /** Dés aléatoires (production). */
     public HerosService(HerosRepository herosRepository, CatalogueEquipement catalogue) {
         this(herosRepository, catalogue, new DesAleatoires());
     }
 
-    /** Les dés passent par un port : les tests y branchent un dé dont le résultat est connu. */
     public HerosService(HerosRepository herosRepository, CatalogueEquipement catalogue, LanceurDes lanceur) {
         this.herosRepository = herosRepository;
         this.catalogue = catalogue;
@@ -39,7 +36,6 @@ public class HerosService {
         this.herosFactory = new HerosFactory(herosRepository, catalogue);
     }
 
-    /** H1 : le héros appartient au joueur connecté ; une création refusée ne crée rien. */
     public Heros creerHeros(UUID joueurId, String nom, String espece, String classe,
                             Map<TypeCaracteristique, Integer> caracteristiques) {
         EspecesEnum especeChoisie = EspecesEnum.depuisCode(espece)
@@ -52,12 +48,10 @@ public class HerosService {
         return heros;
     }
 
-    /** H3 : la fiche complète, réservée au propriétaire. */
     public Heros consulterHeros(UUID joueurId, UUID herosId) {
         return trouverDuJoueur(joueurId, herosId);
     }
 
-    /** HERO_NOT_FOUND (404) si le héros n'existe pas, FORBIDDEN (403) s'il appartient à un autre joueur. */
     Heros trouverDuJoueur(UUID joueurId, UUID herosId) {
         Heros heros = herosRepository.trouverParId(herosId).orElseThrow(() -> new HerosIntrouvableException(herosId));
         if (!heros.getProprietaireId().equals(joueurId)) {
@@ -66,10 +60,6 @@ public class HerosService {
         return heros;
     }
 
-    /**
-     * H10 : ajoute un exemplaire d'un équipement du catalogue à l'inventaire, à tout moment (même en partie).
-     * Le héros peut posséder un équipement que sa classe ne peut pas utiliser.
-     */
     public Heros ajouterALInventaire(UUID joueurId, UUID herosId, String equipementId) {
         Heros heros = trouverDuJoueur(joueurId, herosId);
         heros.ajouterALInventaire(equipementDuCatalogue(equipementId));
@@ -77,11 +67,6 @@ public class HerosService {
         return heros;
     }
 
-    /**
-     * H6 : le héros boit une potion de soin (2d4 + 2) de son inventaire. Même en pleine partie s'il est debout.
-     *
-     * @return le résultat : les points de vie récupérés et l'état du héros
-     */
     public UtilisationObjet utiliserObjet(UUID joueurId, UUID herosId, String equipementId) {
         Heros heros = trouverDuJoueur(joueurId, herosId);
         Equipement equipement = equipementDuCatalogue(equipementId);
@@ -90,10 +75,8 @@ public class HerosService {
         return new UtilisationObjet(equipement.id(), soigne, heros.getPvActuel(), heros.getPvMax());
     }
 
-    /** Résultat de H6 : {@code soigne} est la quantité réellement récupérée, surplus exclu. */
     public record UtilisationObjet(String equipementId, int soigne, int pvActuel, int pvMax) {}
 
-    /** H7 : équipe une arme de l'inventaire (remplace l'arme portée, qui reste dans l'inventaire). */
     public Heros equiperArme(UUID joueurId, UUID herosId, String equipementId) {
         Heros heros = trouverDuJoueur(joueurId, herosId);
         heros.equiperArme(equipementDuCatalogue(equipementId));
@@ -101,7 +84,6 @@ public class HerosService {
         return heros;
     }
 
-    /** H7 : équipe une armure de l'inventaire. */
     public Heros equiperArmure(UUID joueurId, UUID herosId, String equipementId) {
         Heros heros = trouverDuJoueur(joueurId, herosId);
         heros.equiperArmure(equipementDuCatalogue(equipementId));
@@ -109,7 +91,6 @@ public class HerosService {
         return heros;
     }
 
-    /** H8 : retire l'arme portée (elle reste dans l'inventaire). */
     public Heros retirerArme(UUID joueurId, UUID herosId) {
         Heros heros = trouverDuJoueur(joueurId, herosId);
         heros.retirerArme();
@@ -117,7 +98,6 @@ public class HerosService {
         return heros;
     }
 
-    /** H8 : retire l'armure portée (elle reste dans l'inventaire). */
     public Heros retirerArmure(UUID joueurId, UUID herosId) {
         Heros heros = trouverDuJoueur(joueurId, herosId);
         heros.retirerArmure();
@@ -129,7 +109,6 @@ public class HerosService {
         return catalogue.trouver(equipementId).orElseThrow(() -> new EquipementIntrouvableException(equipementId));
     }
 
-    /** H2 : seulement les héros du joueur connecté, du plus ancien au plus récent ; liste vide sans héros. */
     public List<Heros> listerHeros(UUID joueurId) {
         return herosRepository.trouverParProprietaire(joueurId);
     }

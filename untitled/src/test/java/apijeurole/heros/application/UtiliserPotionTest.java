@@ -19,15 +19,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class UtiliserPotionTest {
-
-    /** Dé truqué : chaque dé lancé vaut {@code valeurParDe}. 2d4 -> 2 x valeur. */
     private int valeurParDe = 2;
     private final LanceurDes de = (nombre, faces) -> nombre * valeurParDe;
 
     private HerosService service;
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
-    private Heros thorin; // 15 PV
+    private Heros thorin;
 
     @BeforeEach
     void preparer() {
@@ -49,8 +47,8 @@ class UtiliserPotionTest {
 
     @Test
     void la_potion_rend_2d4_plus_2_et_l_exemple_de_la_story_donne_6_soignes() {
-        thorin.subirDegats(8); // 7 / 15
-        valeurParDe = 2;       // 2d4 = 4, + 2 = 6
+        thorin.subirDegats(8);
+        valeurParDe = 2;
         ItemUseResponse r = ItemUseResponse.de(service.utiliserObjet(aria, thorin.getId(), "healing-potion"));
         assertEquals("healing-potion", r.equipmentId());
         assertEquals(6, r.healed());
@@ -60,19 +58,19 @@ class UtiliserPotionTest {
 
     @Test
     void le_soin_va_de_4_a_10() {
-        thorin.subirDegats(14); // 1 / 15
-        valeurParDe = 1;        // minimum : 2 + 2 = 4
+        thorin.subirDegats(14);
+        valeurParDe = 1;
         assertEquals(4, service.utiliserObjet(aria, thorin.getId(), "healing-potion").soigne());
         service.ajouterALInventaire(aria, thorin.getId(), "healing-potion");
-        thorin.subirDegats(4); // 5 -> 1 PV
-        valeurParDe = 4;        // maximum : 8 + 2 = 10
+        thorin.subirDegats(4);
+        valeurParDe = 4;
         assertEquals(10, service.utiliserObjet(aria, thorin.getId(), "healing-potion").soigne());
     }
 
     @Test
     void le_soin_ne_depasse_jamais_le_maximum_et_le_joueur_voit_ce_qui_a_vraiment_ete_recupere() {
-        thorin.subirDegats(3); // 12 / 15
-        valeurParDe = 4;       // 10 de soin, mais 3 seulement possibles
+        thorin.subirDegats(3);
+        valeurParDe = 4;
         ItemUseResponse r = ItemUseResponse.de(service.utiliserObjet(aria, thorin.getId(), "healing-potion"));
         assertEquals(3, r.healed());
         assertEquals(15, r.hitPoints().current());
@@ -80,7 +78,7 @@ class UtiliserPotionTest {
 
     @Test
     void la_potion_disparait_meme_si_une_partie_du_soin_est_perdue() {
-        service.utiliserObjet(aria, thorin.getId(), "healing-potion"); // héros en pleine forme : 0 récupéré
+        service.utiliserObjet(aria, thorin.getId(), "healing-potion");
         assertEquals(2, thorin.getInventaire().size());
         assertEquals(0, thorin.getInventaire().stream().filter(e -> e.id().equals("healing-potion")).count());
     }
@@ -121,7 +119,7 @@ class UtiliserPotionTest {
 
     @Test
     void un_heros_blesse_mais_debout_peut_boire_en_pleine_partie() {
-        thorin.subirDegats(14); // 1 PV : encore debout
+        thorin.subirDegats(14);
         valeurParDe = 2;
         assertEquals(6, service.utiliserObjet(aria, thorin.getId(), "healing-potion").soigne());
     }

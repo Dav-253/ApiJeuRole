@@ -19,7 +19,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class CreerHerosTest {
-
     private InMemoryHerosRepository repository;
     private HerosService service;
     private final UUID joueur = UUID.randomUUID();
@@ -84,9 +83,9 @@ class CreerHerosTest {
         assertEquals("bow", rodeur.getArmeEquipee().orElseThrow().id());
         assertEquals("leather-armor", rodeur.getArmureEquipee().orElseThrow().id());
         assertEquals(2, rodeur.getInventaire().size());
-        // Rôdeur : 10 de base + modificateur de Constitution (12 + 1 d'humain = 13 -> +1)
+
         assertEquals(11, rodeur.getPvMax());
-        // Cuir : 11 + modificateur de Dextérité (14 + 1 = 15 -> +2)
+
         assertEquals(13, rodeur.getClasseArmure());
     }
 
@@ -161,18 +160,17 @@ class CreerHerosTest {
     @Test
     void les_modificateurs_arrondissent_vers_le_bas() {
         Heros h = service.creerHeros(joueur, "Nora", "HUMAN", "WARRIOR", scores(15, 8, 3, 10, 10, 10));
-        // Humain : +1 partout -> 16, 9, 4, 11, 11, 11
-        assertEquals(3, h.getModificateur(TypeCaracteristique.FORCE));          // 16 -> +3
-        assertEquals(-1, h.getModificateur(TypeCaracteristique.DEXTERITE));     // 9 -> -1
-        assertEquals(-3, h.getModificateur(TypeCaracteristique.CONSTITUTION));  // 4 -> -3
-        assertEquals(0, h.getModificateur(TypeCaracteristique.INTELLIGENCE));   // 11 -> 0
+
+        assertEquals(3, h.getModificateur(TypeCaracteristique.FORCE));
+        assertEquals(-1, h.getModificateur(TypeCaracteristique.DEXTERITE));
+        assertEquals(-3, h.getModificateur(TypeCaracteristique.CONSTITUTION));
+        assertEquals(0, h.getModificateur(TypeCaracteristique.INTELLIGENCE));
         Heros orc = service.creerHeros(joueur, "Urka", "ORC", "WARRIOR", scores(10, 10, 10, 3, 10, 10));
-        assertEquals(-4, orc.getModificateur(TypeCaracteristique.INTELLIGENCE)); // 2 -> -4
+        assertEquals(-4, orc.getModificateur(TypeCaracteristique.INTELLIGENCE));
     }
 
     @Test
     void les_pv_maximum_ne_descendent_jamais_sous_1() {
-        // Rôdeur : 10 de base ; avec 3 en Constitution + 0 d'espèce (elfe : aucun bonus de Constitution) -> mod -4 -> 6
         Heros elfe = service.creerHeros(joueur, "Faible", "ELF", "RANGER", scores(10, 10, 3, 10, 10, 10));
         assertEquals(6, elfe.getPvMax());
         assertEquals(elfe.getPvMax(), elfe.getPvActuel());
@@ -180,7 +178,6 @@ class CreerHerosTest {
 
     @Test
     void le_modificateur_de_constitution_est_calcule_apres_le_bonus_d_espece() {
-        // Nain : 14 + 2 = 16 -> +3 ; PV = 12 + 3 = 15 (et non 12 + 2 = 14 avec 14 -> +2)
         assertEquals(15, thorin().getPvMax());
     }
 

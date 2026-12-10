@@ -8,9 +8,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
-/** Classes jouables : Guerrier et Rôdeur (le client a retiré le Mage et le Clerc de cette version). */
 public enum ClasseHeros {
-
     GUERRIER("Guerrier", "WARRIOR", 12,
             IdsEquipement.EPEE_LONGUE, IdsEquipement.ARMURE_DE_MAILLES,
             Set.of(IdsEquipement.EPEE_LONGUE, IdsEquipement.HACHE, IdsEquipement.MASSE, IdsEquipement.DAGUE,
@@ -42,7 +40,6 @@ public enum ClasseHeros {
         return nom;
     }
 
-    /** Code utilisé dans l'API : WARRIOR, RANGER. */
     public String code() {
         return code;
     }
@@ -59,12 +56,10 @@ public enum ClasseHeros {
         return armureDeDepartId;
     }
 
-    /** Armes et armures que la classe peut équiper (selon le tableau de la story H7). */
     public boolean peutUtiliser(Equipement equipement) {
         return equipementsPermis.contains(equipement.id());
     }
 
-    /** @return la classe portant ce code, ou vide si le code est inconnu */
     public static Optional<ClasseHeros> depuisCode(String code) {
         if (code == null) {
             return Optional.empty();

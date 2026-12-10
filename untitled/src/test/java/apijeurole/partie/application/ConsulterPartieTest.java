@@ -25,7 +25,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ConsulterPartieTest {
-
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
     private final UUID intrus = UUID.randomUUID();
@@ -73,7 +72,7 @@ class ConsulterPartieTest {
         assertEquals(24, t.hitPoints().current());
         assertEquals(24, t.hitPoints().max());
         PartieResponse.HeroResponse e = r.heroes().get(1);
-        assertEquals(0, e.hitPoints().current()); // éliminé : 0 point de vie
+        assertEquals(0, e.hitPoints().current());
         assertEquals(10, e.hitPoints().max());
     }
 

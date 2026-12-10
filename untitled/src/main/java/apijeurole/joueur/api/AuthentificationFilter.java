@@ -1,6 +1,5 @@
 package apijeurole.joueur.api;
 
-
 import apijeurole.commun.domain.NonAuthentifieException;
 import apijeurole.joueur.application.GestionJetons;
 import jakarta.annotation.Priority;
@@ -18,7 +17,6 @@ import java.util.UUID;
 @Provider
 @Priority(Priorities.AUTHENTICATION)
 public class AuthentificationFilter implements ContainerRequestFilter {
-
     private static final String PREFIXE = "Bearer ";
 
     private final GestionJetons gestionJetons;

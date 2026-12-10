@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-/** Outils partagés par les tests du lobby : vrais dépôts en mémoire, faux gateway de héros. */
+
 abstract class LobbyServiceTestBase {
     protected final InMemoryJoueurRepository joueurs = new InMemoryJoueurRepository();
     protected final Map<UUID, HerosGateway.HerosResume> herosConnus = new HashMap<>();

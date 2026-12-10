@@ -17,12 +17,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class EquiperHerosTest {
-
     private HerosService service;
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
-    private Heros thorin; // Guerrier
-    private Heros eldrin; // Rôdeur
+    private Heros thorin;
+    private Heros eldrin;
 
     @BeforeEach
     void preparer() {
@@ -53,7 +52,7 @@ class EquiperHerosTest {
         service.ajouterALInventaire(aria, thorin.getId(), "leather-armor");
         assertEquals(16, thorin.getClasseArmure());
         service.equiperArmure(aria, thorin.getId(), "leather-armor");
-        // cuir : 11 + modificateur de Dextérité (12 -> +1)
+
         assertEquals(12, thorin.getClasseArmure());
     }
 

@@ -3,10 +3,6 @@ package apijeurole.combat.api;
 import apijeurole.combat.application.AttaqueVue;
 import jakarta.json.bind.annotation.JsonbNillable;
 
-/**
- * Résultat d'une attaque (H9). {@code itemGained} vaut null sans potion gagnée (aussi quand l'inventaire est plein) ;
- * une attaque ratée a {@code damage} à 0.
- */
 @JsonbNillable
 public record AttackResponse(
         String attackerId,
@@ -21,7 +17,6 @@ public record AttackResponse(
         int experienceGained,
         Item itemGained,
         String gameState) {
-
     public record HitPoints(int current, int max) {}
 
     public record Item(String id, String name) {}

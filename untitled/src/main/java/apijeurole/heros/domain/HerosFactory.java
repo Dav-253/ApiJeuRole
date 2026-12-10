@@ -19,8 +19,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class HerosFactory {
-
-    /** Sert à vérifier l'unicité du nom dans tout le jeu (sans tenir compte des majuscules). */
     public interface NomRepository {
         boolean nomExiste(Nom nom);
     }
@@ -35,7 +33,6 @@ public class HerosFactory {
 
     public Heros creer(UUID proprietaireId, String nomSaisi, Espece espece, ClasseHeros classe,
                        Map<TypeCaracteristique, Integer> saisies) {
-
         Nom nom = new Nom(nomSaisi);
         if (repository.nomExiste(nom)) {
             throw new NomDejaUtiliseException("Ce nom est déjà utilisé.");
@@ -50,10 +47,8 @@ public class HerosFactory {
             valeurs.put(type, new ValeurCaracteristique(saisie));
         }
 
-        // Le bonus d'espèce s'ajoute aux valeurs choisies, puis le plafond de 20 s'applique.
         Caracteristiques caracteristiques = new Caracteristiques(valeurs).appliquerBonusEspece(espece);
 
-        // PV max = PV de base de la classe + modificateur de Constitution (après bonus d'espèce), minimum 1.
         int modCon = caracteristiques.getModificateur(TypeCaracteristique.CONSTITUTION);
         PointVie pv = PointVie.initial(classe, modCon);
 

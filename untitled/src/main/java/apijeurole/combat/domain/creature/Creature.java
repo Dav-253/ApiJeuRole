@@ -8,7 +8,6 @@ import apijeurole.heros.domain.autre.PointVie;
 import apijeurole.combat.domain.exception.CreatureInvalideException;
 
 public class Creature {
-
     private final Nom nom;
     private final PointVie pointVie;
     private final int classeArmure;
@@ -24,7 +23,6 @@ public class Creature {
     public Creature(String nomBrut, int pvMax, int classeArmure, int bonusInitiative, int xp,
         int attaqueBonus, int nbDesDegats, int nbFacesDegats, int degatsFixe,
             ComportementCiblage comportementCiblage) {
-
         this.nom = new Nom(nomBrut);
         this.pointVie = new PointVie(pvMax, pvMax);
 

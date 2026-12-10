@@ -60,7 +60,7 @@ public class LobbyResource {
                 .entity(LobbyResponse.de(lobby))
                 .build();
     }
-    /** Un joueur ne peut retirer que lui-même : sinon 403 FORBIDDEN. */
+
     @DELETE
     @Path("{lobbyId}/players/{playerId}")
     public Response quitter(@PathParam("lobbyId") UUID lobbyId, @PathParam("playerId") UUID playerId,
@@ -69,7 +69,7 @@ public class LobbyResource {
         lobbyService.quitterLobby(lobbyId, playerId);
         return Response.noContent().build();
     }
-    /** Un joueur ne choisit que pour lui-même : sinon 403 FORBIDDEN. */
+
     @PUT
     @Path("{lobbyId}/players/{playerId}/hero")
     @Consumes(MediaType.APPLICATION_JSON)
@@ -88,10 +88,7 @@ public class LobbyResource {
             throw new RequeteInvalideException("Le champ heroId n'est pas un identifiant valide.");
         }
     }
-    /**
-     * P1 : seul l'hôte peut lancer la partie. 201 + {@code Location: /games/{id}} + la partie, avec la même
-     * représentation que GET /games/{id} (P2).
-     */
+
     @POST
     @Path("{lobbyId}/game")
     public Response lancerPartie(@PathParam("lobbyId") UUID lobbyId, @Context SecurityContext contexte) {

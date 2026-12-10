@@ -10,7 +10,6 @@ import java.util.Map;
 import java.util.Optional;
 
 public enum EspecesEnum implements Espece {
-
     HUMAIN("Humain", "HUMAN", Map.of(
             TypeCaracteristique.FORCE, 1,
             TypeCaracteristique.DEXTERITE, 1,
@@ -57,7 +56,6 @@ public enum EspecesEnum implements Espece {
         return code;
     }
 
-    /** @return l'espèce portant ce code, ou vide si le code est inconnu */
     public static Optional<EspecesEnum> depuisCode(String code) {
         if (code == null) {
             return Optional.empty();
@@ -70,5 +68,4 @@ public enum EspecesEnum implements Espece {
     public Map<TypeCaracteristique, Integer> getModificateursEspece() {
         return Collections.unmodifiableMap(modificateurs);
     }
-
 }

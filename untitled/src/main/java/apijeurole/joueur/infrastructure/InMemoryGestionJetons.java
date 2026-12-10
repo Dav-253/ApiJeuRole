@@ -10,7 +10,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class InMemoryGestionJetons implements GestionJetons {
-
     private final SecureRandom aleatoire = new SecureRandom();
     private final Map<String, UUID> joueurParJeton = new ConcurrentHashMap<>();
 

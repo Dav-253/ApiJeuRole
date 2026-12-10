@@ -16,7 +16,6 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ListerHerosTest {
-
     private InMemoryHerosRepository depot;
     private HerosService service;
     private final UUID aria = UUID.randomUUID();
@@ -57,7 +56,7 @@ class ListerHerosTest {
     void l_ordre_reste_le_meme_apres_un_nouvel_enregistrement() {
         Heros premier = creer(aria, "Thorin", "DWARF", "WARRIOR");
         creer(aria, "Eldrin", "ELF", "RANGER");
-        // le dépôt est réutilisé quand un héros change (blessure, potion...) : sa position ne change pas
+
         depot.sauvegarder(premier);
         assertEquals("Thorin", service.listerHeros(aria).get(0).getNom());
         assertEquals(premier.getId(), service.listerHeros(aria).get(0).getId());

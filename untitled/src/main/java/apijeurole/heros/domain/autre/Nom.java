@@ -5,7 +5,6 @@ import apijeurole.heros.domain.exception.NomPersonnageInvalideException;
 import java.util.regex.Pattern;
 
 public class Nom {
-
     private static final Pattern pattern = Pattern.compile("^\\p{L}+(?: \\p{L}+)*$");
 
     private String nom;
@@ -29,5 +28,4 @@ public class Nom {
     public String getValue() {
         return nom;
     }
-
 }

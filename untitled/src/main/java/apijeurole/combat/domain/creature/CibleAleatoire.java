@@ -7,7 +7,6 @@ import java.util.Objects;
 import apijeurole.commun.util.LanceurDes;
 
 public class CibleAleatoire implements ComportementCiblage {
-
     private final LanceurDes des;
 
     public CibleAleatoire(LanceurDes des) {
