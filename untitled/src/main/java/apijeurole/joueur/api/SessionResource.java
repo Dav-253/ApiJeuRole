@@ -1,6 +1,6 @@
 package apijeurole.joueur.api;
 
-import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.commun.api.Requetes;
 import apijeurole.joueur.api.dto.ConnexionRequest;
 import apijeurole.joueur.api.dto.SessionResponse;
 import apijeurole.joueur.application.JoueurService;
@@ -24,12 +24,8 @@ public class SessionResource {
 
     @POST
     public Response seConnecter(ConnexionRequest requete) {
-        if (requete == null) {
-            throw new RequeteInvalideException("Le corps de la requête est obligatoire.");
-        }
-
-        SessionOuverte session = joueurService.connecter(requete.email, requete.password);
-
+        ConnexionRequest connexion = Requetes.corps(requete);
+        SessionOuverte session = joueurService.connecter(connexion.email, connexion.password);
         return Response.status(201)
                 .entity(new SessionResponse(session.joueurId().toString(), session.jeton()))
                 .build();

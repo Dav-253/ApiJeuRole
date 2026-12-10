@@ -1,7 +1,7 @@
 package apijeurole.joueur.api;
 
 import apijeurole.commun.api.Authentification;
-import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.commun.api.Requetes;
 import apijeurole.joueur.api.dto.InscriptionRequest;
 import apijeurole.joueur.api.dto.JoueurResponse;
 import apijeurole.joueur.application.JoueurService;
@@ -32,10 +32,8 @@ public class JoueurResource {
 
     @POST
     public Response creerCompte(InscriptionRequest requete) {
-        if (requete == null) {
-            throw new RequeteInvalideException("Le corps de la requête est obligatoire.");
-        }
-        JoueurVue joueur = joueurService.inscrire(requete.pseudonym, requete.email, requete.password);
+        InscriptionRequest inscription = Requetes.corps(requete);
+        JoueurVue joueur = joueurService.inscrire(inscription.pseudonym, inscription.email, inscription.password);
         return Response.created(URI.create("/players/" + joueur.id()))
                 .entity(JoueurResponse.de(joueur))
                 .build();

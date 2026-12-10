@@ -1,6 +1,6 @@
 package apijeurole.lobby.api;
 
-import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.commun.api.Requetes;
 import apijeurole.lobby.api.dto.ChoixHerosRequest;import apijeurole.commun.api.Authentification;
 import apijeurole.lobby.api.dto.LobbyResponse;
 import apijeurole.lobby.api.dto.LobbyResumeResponse;
@@ -80,19 +80,9 @@ public class LobbyResource {
     public LobbyResponse choisirHeros(@PathParam("lobbyId") UUID lobbyId, @PathParam("playerId") UUID playerId,
                                       ChoixHerosRequest requete, @Context SecurityContext contexte) {
         Authentification.exigerMemeJoueur(contexte, playerId);
-        if (requete == null || requete.heroId == null || requete.heroId.isBlank()) {
-            throw new RequeteInvalideException("Le champ heroId est obligatoire.");
-        }
-        return LobbyResponse.de(lobbyService.choisirHeros(lobbyId, playerId, lireUuid(requete.heroId)));
+        UUID herosId = Requetes.uuidObligatoire(requete == null ? null : requete.heroId, "heroId");
+        return LobbyResponse.de(lobbyService.choisirHeros(lobbyId, playerId, herosId));
     }
-    private static UUID lireUuid(String valeur) {
-        try {
-            return UUID.fromString(valeur);
-        } catch (IllegalArgumentException e) {
-            throw new RequeteInvalideException("Le champ heroId n'est pas un identifiant valide.");
-        }
-    }
-
     @POST
     @Path("{lobbyId}/game")
     public Response lancerPartie(@PathParam("lobbyId") UUID lobbyId, @Context SecurityContext contexte) {
