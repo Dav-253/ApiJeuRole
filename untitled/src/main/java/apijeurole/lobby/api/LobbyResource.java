@@ -1,17 +1,20 @@
 package apijeurole.lobby.api;
-import apijeurole.commun.api.Authentification;
+
 import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.lobby.api.dto.ChoixHerosRequest;import apijeurole.commun.api.Authentification;
+import apijeurole.lobby.api.dto.LobbyResponse;
+import apijeurole.lobby.api.dto.LobbyResumeResponse;
 import apijeurole.lobby.application.LobbyService;
 import apijeurole.lobby.application.LobbyVue;
 import apijeurole.lobby.application.PartieLancee;
 import apijeurole.partie.api.PartieResponseMapper;
 import apijeurole.partie.application.ConsulterPartieQuery;
 import apijeurole.partie.application.ConsulterPartieUseCase;
+import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
-import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -19,6 +22,7 @@ import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.SecurityContext;
+
 import java.net.URI;
 import java.util.List;
 import java.util.UUID;

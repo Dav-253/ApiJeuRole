@@ -2,6 +2,8 @@ package apijeurole.joueur.api;
 
 import apijeurole.commun.api.Authentification;
 import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.joueur.api.dto.InscriptionRequest;
+import apijeurole.joueur.api.dto.JoueurResponse;
 import apijeurole.joueur.application.JoueurService;
 import apijeurole.joueur.domain.Joueur;
 import jakarta.ws.rs.Consumes;

@@ -3,7 +3,7 @@ package apijeurole.heros.application;
 import apijeurole.commun.domain.CategorieErreur;
 import apijeurole.commun.domain.ErreurMetier;
 import apijeurole.commun.domain.LanceurDes;
-import apijeurole.heros.api.ItemUseResponse;
+import apijeurole.heros.api.dto.ItemUseResponse;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;

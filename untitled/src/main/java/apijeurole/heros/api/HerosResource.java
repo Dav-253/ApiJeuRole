@@ -2,6 +2,11 @@ package apijeurole.heros.api;
 
 import apijeurole.commun.api.Authentification;
 import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.heros.api.dto.CreerHerosRequest;
+import apijeurole.heros.api.dto.EquipementRequest;
+import apijeurole.heros.api.dto.HeroSheetResponse;
+import apijeurole.heros.api.dto.HeroSummaryResponse;
+import apijeurole.heros.api.dto.ItemUseResponse;
 import apijeurole.heros.application.HerosService;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;

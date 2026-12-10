@@ -1,4 +1,4 @@
-package apijeurole.heros.api;
+package apijeurole.heros.api.dto;
 
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;

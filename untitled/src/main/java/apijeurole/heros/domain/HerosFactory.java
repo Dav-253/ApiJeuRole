@@ -1,9 +1,6 @@
 package apijeurole.heros.domain;
 
 import apijeurole.commun.domain.RequeteInvalideException;
-import apijeurole.heros.domain.valeur.Niveau;
-import apijeurole.heros.domain.valeur.Nom;
-import apijeurole.heros.domain.valeur.PointVie;
 import apijeurole.heros.domain.caracteristique.Caracteristiques;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.domain.caracteristique.ValeurCaracteristique;
@@ -13,6 +10,9 @@ import apijeurole.heros.domain.equipement.Armure;
 import apijeurole.heros.domain.equipement.CatalogueEquipement;
 import apijeurole.heros.domain.espece.Espece;
 import apijeurole.heros.domain.exception.NomDejaUtiliseException;
+import apijeurole.heros.domain.valeur.Niveau;
+import apijeurole.heros.domain.valeur.Nom;
+import apijeurole.heros.domain.valeur.PointVie;
 
 import java.util.EnumMap;
 import java.util.Map;

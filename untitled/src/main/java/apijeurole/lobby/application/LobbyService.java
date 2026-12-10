@@ -15,6 +15,7 @@ import apijeurole.lobby.domain.exception.LobbyIntrouvableException;
 import apijeurole.partie.domain.MembreGroupe;
 import apijeurole.partie.domain.Partie;
 import apijeurole.partie.domain.PartieRepository;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

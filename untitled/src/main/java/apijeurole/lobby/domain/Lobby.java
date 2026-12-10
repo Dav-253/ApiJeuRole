@@ -3,11 +3,12 @@ import apijeurole.lobby.domain.exception.DejaDansUnLobbyException;
 import apijeurole.lobby.domain.exception.JoueurAbsentException;
 import apijeurole.lobby.domain.exception.JoueurDejaPresentException;
 import apijeurole.lobby.domain.exception.JoueursPasPretsException;
-import apijeurole.lobby.domain.exception.PasAssezDeJoueursException;
-import apijeurole.lobby.domain.exception.PasHoteException;
 import apijeurole.lobby.domain.exception.LobbyIntrouvableException;
 import apijeurole.lobby.domain.exception.LobbyPleinException;
 import apijeurole.lobby.domain.exception.PartieDejaLanceeException;
+import apijeurole.lobby.domain.exception.PasAssezDeJoueursException;
+import apijeurole.lobby.domain.exception.PasHoteException;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;

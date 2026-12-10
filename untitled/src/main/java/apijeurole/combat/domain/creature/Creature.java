@@ -1,11 +1,12 @@
 package apijeurole.combat.domain.creature;
 
+import apijeurole.combat.domain.exception.CreatureInvalideException;
 import apijeurole.heros.domain.Heros;
-import java.util.List;
-import java.util.Objects;
 import apijeurole.heros.domain.valeur.Nom;
 import apijeurole.heros.domain.valeur.PointVie;
-import apijeurole.combat.domain.exception.CreatureInvalideException;
+
+import java.util.List;
+import java.util.Objects;
 
 public class Creature {
     private final Nom nom;

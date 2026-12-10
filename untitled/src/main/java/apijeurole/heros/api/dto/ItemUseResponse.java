@@ -1,5 +1,6 @@
-package apijeurole.heros.api;
+package apijeurole.heros.api.dto;
 
+import apijeurole.heros.api.dto.HeroSheetResponse;
 import apijeurole.heros.application.HerosService.UtilisationObjet;
 
 public record ItemUseResponse(String equipmentId, int healed, HeroSheetResponse.HitPoints hitPoints) {

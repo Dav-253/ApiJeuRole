@@ -4,8 +4,10 @@ import apijeurole.joueur.domain.Joueur;
 import apijeurole.lobby.infrastructure.InMemoryLobbyRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import java.util.List;
 import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 class ConsulterLobbysTest extends LobbyServiceTestBase {

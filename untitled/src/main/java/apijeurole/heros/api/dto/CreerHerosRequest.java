@@ -1,4 +1,4 @@
-package apijeurole.heros.api;
+package apijeurole.heros.api.dto;
 
 public class CreerHerosRequest {
     public String name;

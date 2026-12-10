@@ -2,14 +2,14 @@ package apijeurole.heros.infrastructure;
 
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.HerosRepository;
-import apijeurole.heros.domain.valeur.Nom;
 import apijeurole.heros.domain.exception.NomDejaUtiliseException;
+import apijeurole.heros.domain.valeur.Nom;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;

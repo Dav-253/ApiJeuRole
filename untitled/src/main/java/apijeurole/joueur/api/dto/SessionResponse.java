@@ -1,3 +1,3 @@
-package apijeurole.joueur.api;
+package apijeurole.joueur.api.dto;
 
 public record SessionResponse(String playerId, String token) {}

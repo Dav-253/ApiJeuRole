@@ -1,6 +1,6 @@
 package apijeurole.combat.application;
 
-import apijeurole.combat.api.AttackResponse;
+import apijeurole.combat.api.dto.AttackResponse;
 import apijeurole.commun.domain.CategorieErreur;
 import apijeurole.commun.domain.ErreurMetier;
 import apijeurole.commun.domain.LanceurDes;

@@ -1,5 +1,6 @@
 package apijeurole.commun.api;
 
+import apijeurole.commun.api.dto.ErreurReponse;
 import apijeurole.commun.domain.CategorieErreur;
 import apijeurole.commun.domain.ErreurMetier;
 import jakarta.ws.rs.core.MediaType;

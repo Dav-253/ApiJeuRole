@@ -2,8 +2,10 @@ package apijeurole.commun.api;
 import apijeurole.commun.domain.ErreurMetier;
 import jakarta.ws.rs.core.SecurityContext;
 import org.junit.jupiter.api.Test;
+
 import java.security.Principal;
 import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 class AuthentificationTest {

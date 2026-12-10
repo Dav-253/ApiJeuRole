@@ -1,4 +1,4 @@
-package apijeurole.joueur.api;
+package apijeurole.joueur.api.dto;
 
 import apijeurole.joueur.domain.Joueur;
 

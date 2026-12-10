@@ -1,4 +1,4 @@
-package apijeurole.combat.api;
+package apijeurole.combat.api.dto;
 
 import apijeurole.combat.application.AttaqueVue;
 import jakarta.json.bind.annotation.JsonbNillable;
