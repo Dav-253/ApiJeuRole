@@ -1,5 +1,6 @@
 package apijeurole.heros;
 
+import apijeurole.commun.util.LanceurDes;
 import apijeurole.heros.api.EquipementResource;
 import apijeurole.heros.api.HerosResource;
 import apijeurole.heros.application.EquipementService;
@@ -14,9 +15,9 @@ public class HerosInstaller {
     private final EquipementService equipementService;
     private final HerosService herosService;
 
-    public HerosInstaller(HerosRepository herosRepository, CatalogueEquipement catalogue) {
+    public HerosInstaller(HerosRepository herosRepository, CatalogueEquipement catalogue, LanceurDes lanceur) {
         this.equipementService = new EquipementService(catalogue);
-        this.herosService = new HerosService(herosRepository, catalogue);
+        this.herosService = new HerosService(herosRepository, catalogue, lanceur);
     }
 
     public void install(ResourceConfig resourceConfig) {

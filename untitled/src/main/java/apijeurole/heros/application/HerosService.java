@@ -11,6 +11,8 @@ import apijeurole.heros.domain.exception.EquipementIntrouvableException;
 import apijeurole.heros.domain.espece.EspecesEnum;
 import apijeurole.commun.domain.ActionInterditeException;
 import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.commun.util.DesAleatoires;
+import apijeurole.commun.util.LanceurDes;
 import apijeurole.heros.domain.exception.HerosIntrouvableException;
 
 import java.util.List;
@@ -22,10 +24,18 @@ public class HerosService {
     private final HerosRepository herosRepository;
     private final HerosFactory herosFactory;
     private final CatalogueEquipement catalogue;
+    private final LanceurDes lanceur;
 
+    /** Dés aléatoires (production). */
     public HerosService(HerosRepository herosRepository, CatalogueEquipement catalogue) {
+        this(herosRepository, catalogue, new DesAleatoires());
+    }
+
+    /** Les dés passent par un port : les tests y branchent un dé dont le résultat est connu. */
+    public HerosService(HerosRepository herosRepository, CatalogueEquipement catalogue, LanceurDes lanceur) {
         this.herosRepository = herosRepository;
         this.catalogue = catalogue;
+        this.lanceur = lanceur;
         this.herosFactory = new HerosFactory(herosRepository, catalogue);
     }
 
@@ -66,6 +76,22 @@ public class HerosService {
         herosRepository.sauvegarder(heros);
         return heros;
     }
+
+    /**
+     * H6 : le héros boit une potion de soin (2d4 + 2) de son inventaire. Même en pleine partie s'il est debout.
+     *
+     * @return le résultat : les points de vie récupérés et l'état du héros
+     */
+    public UtilisationObjet utiliserObjet(UUID joueurId, UUID herosId, String equipementId) {
+        Heros heros = trouverDuJoueur(joueurId, herosId);
+        Equipement equipement = equipementDuCatalogue(equipementId);
+        int soigne = heros.utiliser(equipement, lanceur);
+        herosRepository.sauvegarder(heros);
+        return new UtilisationObjet(equipement.id(), soigne, heros.getPvActuel(), heros.getPvMax());
+    }
+
+    /** Résultat de H6 : {@code soigne} est la quantité réellement récupérée, surplus exclu. */
+    public record UtilisationObjet(String equipementId, int soigne, int pvActuel, int pvMax) {}
 
     /** H7 : équipe une arme de l'inventaire (remplace l'arme portée, qui reste dans l'inventaire). */
     public Heros equiperArme(UUID joueurId, UUID herosId, String equipementId) {

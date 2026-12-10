@@ -79,6 +79,15 @@ public class HerosResource {
         return Response.status(201).entity(HeroSheetResponse.de(heros)).build();
     }
 
+    /** H6 : 200 + { equipmentId, healed, hitPoints }. */
+    @POST
+    @Path("{heroId}/item-uses")
+    public ItemUseResponse utiliserObjet(@PathParam("heroId") UUID heroId, EquipementRequest requete,
+                                         @Context SecurityContext contexte) {
+        return ItemUseResponse.de(herosService.utiliserObjet(
+                Authentification.joueurId(contexte), heroId, equipementId(requete)));
+    }
+
     /** H7 : 200 + la fiche avec l'arme à jour. */
     @PUT
     @Path("{heroId}/weapon")

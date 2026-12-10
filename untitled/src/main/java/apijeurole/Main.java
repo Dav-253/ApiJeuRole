@@ -2,6 +2,7 @@ package apijeurole;
 import apijeurole.combat.CombatInstaller;
 import apijeurole.commun.api.ErreurMetierMapper;
 import apijeurole.commun.util.DesAleatoires;
+import apijeurole.commun.util.LanceurDes;
 import apijeurole.heros.HerosInstaller;
 import apijeurole.heros.domain.HerosRepository;
 import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;
@@ -20,6 +21,8 @@ import org.glassfish.grizzly.http.server.HttpServer;
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
 import java.net.URI;
+
+
 public class Main {
 
     private static final int PORT_PAR_DEFAUT = 8080;
@@ -33,6 +36,8 @@ public class Main {
         System.out.println("Serveur démarré sur http://localhost:" + port);
         System.out.println("Ctrl+C pour arrêter.");
     }
+
+
     public static HttpServer demarrer(int port) {
         ResourceConfig config = new ResourceConfig();
         JoueurRepository joueurRepository = new InMemoryJoueurRepository();
@@ -42,12 +47,13 @@ public class Main {
         config.register(new ErreurMetierMapper());
         // Installers des modules
         new JoueurInstaller(joueurRepository, new Argon2PasswordHasher(), new InMemoryGestionJetons()).install(config);
-        new HerosInstaller(herosRepository, catalogue).install(config);
+        LanceurDes des = new DesAleatoires();
+        new HerosInstaller(herosRepository, catalogue, des).install(config);
         PartieInstaller partieInstaller = new PartieInstaller(partieRepository, herosRepository);
         new LobbyInstaller(joueurRepository, herosRepository, partieRepository,
                 partieInstaller.consulterPartieUseCase(), partieInstaller.responseMapper()).install(config);
         partieInstaller.install(config);
-        new CombatInstaller(herosRepository, partieRepository, catalogue, new DesAleatoires()).install(config);
+        new CombatInstaller(herosRepository, partieRepository, catalogue, des).install(config);
         return GrizzlyHttpServerFactory.createHttpServer(URI.create("http://localhost:" + port + "/"), config);
     }
     private static int lirePort() {
