@@ -1,5 +1,7 @@
 package apijeurole.combat.api;
 
+import apijeurole.combat.api.dto.AttackResponse;
+import apijeurole.combat.api.dto.AttaqueRequest;
 import apijeurole.combat.application.AttaquerService;
 import apijeurole.commun.api.Authentification;
 import apijeurole.commun.domain.RequeteInvalideException;

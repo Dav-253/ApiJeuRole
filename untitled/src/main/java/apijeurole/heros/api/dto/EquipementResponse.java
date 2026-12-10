@@ -1,4 +1,4 @@
-package apijeurole.heros.api;
+package apijeurole.heros.api.dto;
 
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.domain.equipement.Arme;

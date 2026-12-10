@@ -1,9 +1,6 @@
 package apijeurole.heros.domain;
 
 import apijeurole.commun.domain.LanceurDes;
-import apijeurole.heros.domain.valeur.Niveau;
-import apijeurole.heros.domain.valeur.Nom;
-import apijeurole.heros.domain.valeur.PointVie;
 import apijeurole.heros.domain.caracteristique.Caracteristiques;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.domain.classe.ClasseHeros;
@@ -17,6 +14,9 @@ import apijeurole.heros.domain.exception.EquipementNonPermisException;
 import apijeurole.heros.domain.exception.HerosHorsCombatException;
 import apijeurole.heros.domain.exception.ObjetNonPossedeException;
 import apijeurole.heros.domain.exception.ObjetNonUtilisableException;
+import apijeurole.heros.domain.valeur.Niveau;
+import apijeurole.heros.domain.valeur.Nom;
+import apijeurole.heros.domain.valeur.PointVie;
 
 import java.util.List;
 import java.util.Objects;

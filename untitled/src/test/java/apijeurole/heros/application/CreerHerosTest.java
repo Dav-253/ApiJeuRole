@@ -2,7 +2,7 @@ package apijeurole.heros.application;
 
 import apijeurole.commun.domain.ErreurMetier;
 import apijeurole.commun.infrastructure.DesAleatoires;
-import apijeurole.heros.api.HeroSheetResponse;
+import apijeurole.heros.api.dto.HeroSheetResponse;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;

@@ -1,7 +1,7 @@
 package apijeurole.heros.application;
 
 import apijeurole.commun.infrastructure.DesAleatoires;
-import apijeurole.heros.api.HeroSummaryResponse;
+import apijeurole.heros.api.dto.HeroSummaryResponse;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;

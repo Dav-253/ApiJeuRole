@@ -1,6 +1,8 @@
 package apijeurole.joueur.api;
 
 import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.joueur.api.dto.ConnexionRequest;
+import apijeurole.joueur.api.dto.SessionResponse;
 import apijeurole.joueur.application.JoueurService;
 import apijeurole.joueur.application.SessionOuverte;
 import jakarta.ws.rs.Consumes;

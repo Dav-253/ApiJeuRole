@@ -3,7 +3,7 @@ package apijeurole.heros.application;
 import apijeurole.commun.domain.CategorieErreur;
 import apijeurole.commun.domain.ErreurMetier;
 import apijeurole.heros.api.EquipementResource;
-import apijeurole.heros.api.EquipementResponse;
+import apijeurole.heros.api.dto.EquipementResponse;
 import apijeurole.heros.domain.equipement.Equipement;
 import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;
 import org.junit.jupiter.api.BeforeEach;

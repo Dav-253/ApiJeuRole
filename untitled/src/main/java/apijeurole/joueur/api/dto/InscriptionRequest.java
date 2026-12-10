@@ -1,4 +1,4 @@
-package apijeurole.joueur.api;
+package apijeurole.joueur.api.dto;
 
 public class InscriptionRequest {
     public String pseudonym;

@@ -1,7 +1,8 @@
 package apijeurole.combat.domain.creature;
 
-import apijeurole.heros.domain.Heros;
 import apijeurole.combat.domain.exception.AucunHerosCiblableException;
+import apijeurole.heros.domain.Heros;
+
 import java.util.Comparator;
 import java.util.List;
 

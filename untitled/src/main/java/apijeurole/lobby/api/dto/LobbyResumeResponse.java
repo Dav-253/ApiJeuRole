@@ -1,4 +1,4 @@
-package apijeurole.lobby.api;
+package apijeurole.lobby.api.dto;
 
 import apijeurole.lobby.application.LobbyResume;
 
