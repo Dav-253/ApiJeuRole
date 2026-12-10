@@ -64,7 +64,7 @@ public class AttaquerService {
         boolean eliminee = cible.estHorsCombat();
 
         int experience = 0;
-        Equipement objetGagne = null;
+        AttaqueVue.ObjetGagne objetGagne = null;
         boolean terminee = false;
         if (eliminee) {
             experience = Heros.EXPERIENCE_PAR_ELIMINATION;
@@ -72,7 +72,7 @@ public class AttaquerService {
             Equipement potion = catalogue.trouver(IdsEquipement.POTION_DE_SOIN)
                     .orElseThrow(() -> new IllegalStateException("La potion de soin est absente du catalogue."));
             if (attaquant.recevoirSiPlace(potion)) {
-                objetGagne = potion;
+                objetGagne = new AttaqueVue.ObjetGagne(potion.id(), potion.nom());
             }
             terminee = terminerSiUnSeulDebout(partie);
         }

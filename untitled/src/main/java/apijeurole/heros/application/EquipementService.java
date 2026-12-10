@@ -1,23 +1,25 @@
 package apijeurole.heros.application;
 
 import apijeurole.heros.domain.equipement.CatalogueEquipement;
-import apijeurole.heros.domain.equipement.Equipement;
 import apijeurole.heros.domain.exception.EquipementIntrouvableException;
 
 import java.util.List;
 
 public class EquipementService {
+
     private final CatalogueEquipement catalogue;
 
     public EquipementService(CatalogueEquipement catalogue) {
         this.catalogue = catalogue;
     }
 
-    public List<Equipement> consulterCatalogue() {
-        return catalogue.tous();
+    public List<EquipementVue> consulterCatalogue() {
+        return catalogue.tous().stream().map(EquipementVueMapper::versVue).toList();
     }
 
-    public Equipement consulter(String equipementId) {
-        return catalogue.trouver(equipementId).orElseThrow(() -> new EquipementIntrouvableException(equipementId));
+    public EquipementVue consulter(String equipementId) {
+        return catalogue.trouver(equipementId)
+                .map(EquipementVueMapper::versVue)
+                .orElseThrow(() -> new EquipementIntrouvableException(equipementId));
     }
 }

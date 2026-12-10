@@ -21,12 +21,12 @@ class InscriptionTest {
 
     @Test
     void une_inscription_valide_cree_le_joueur_et_conserve_seulement_le_hachage() {
-        Joueur joueur = service.inscrire("Aria", "aria@mail.com", "dragon-2026");
+        JoueurVue joueur = service.inscrire("Aria", "aria@mail.com", "dragon-2026");
+        Joueur enregistre = repository.findById(joueur.id()).orElseThrow();
 
-        assertEquals("Aria", joueur.getPseudonyme());
-        assertEquals("aria@mail.com", joueur.getCourriel());
-        assertEquals(false, joueur.getMotDePasseHache().equals("dragon-2026"));
-        assertEquals(joueur, repository.findById(joueur.getId()).get());
+        assertEquals("Aria", joueur.pseudonyme());
+        assertEquals("aria@mail.com", joueur.courriel());
+        assertEquals(false, enregistre.getMotDePasseHache().equals("dragon-2026"));
     }
 
     @Test

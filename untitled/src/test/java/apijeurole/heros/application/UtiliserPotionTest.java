@@ -22,14 +22,20 @@ class UtiliserPotionTest {
     private int valeurParDe = 2;
     private final LanceurDes de = (nombre, faces) -> nombre * valeurParDe;
 
+    private InMemoryHerosRepository repository;
     private HerosService service;
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
     private Heros thorin;
 
+    private Heros entite(HerosVue vue) {
+        return repository.trouverParId(vue.id()).orElseThrow();
+    }
+
     @BeforeEach
     void preparer() {
-        service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement(), de);
+        repository = new InMemoryHerosRepository();
+        service = new HerosService(repository, new InMemoryCatalogueEquipement(), de);
         Map<TypeCaracteristique, Integer> m = new EnumMap<>(TypeCaracteristique.class);
         m.put(TypeCaracteristique.FORCE, 15);
         m.put(TypeCaracteristique.DEXTERITE, 12);
@@ -37,7 +43,7 @@ class UtiliserPotionTest {
         m.put(TypeCaracteristique.INTELLIGENCE, 8);
         m.put(TypeCaracteristique.SAGESSE, 10);
         m.put(TypeCaracteristique.CHARISME, 10);
-        thorin = service.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", m);
+        thorin = entite(service.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", m));
         service.ajouterALInventaire(aria, thorin.getId(), "healing-potion");
     }
 

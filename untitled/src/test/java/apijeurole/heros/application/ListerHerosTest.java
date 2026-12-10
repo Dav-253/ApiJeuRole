@@ -33,7 +33,7 @@ class ListerHerosTest {
         for (TypeCaracteristique t : TypeCaracteristique.values()) {
             m.put(t, 10);
         }
-        return service.creerHeros(joueur, nom, espece, classe, m);
+        return depot.trouverParId(service.creerHeros(joueur, nom, espece, classe, m).id()).orElseThrow();
     }
 
     @Test
@@ -48,9 +48,9 @@ class ListerHerosTest {
         creer(aria, "Jean Pierre", "HUMAN", "RANGER");
         creer(aria, "Aaron", "ORC", "WARRIOR");
 
-        List<Heros> liste = service.listerHeros(aria);
-        assertEquals(List.of("Thorin", "Jean Pierre", "Aaron"), liste.stream().map(Heros::getNom).toList());
-        assertEquals(List.of("Eldrin"), service.listerHeros(bram).stream().map(Heros::getNom).toList());
+        List<HerosResumeVue> liste = service.listerHeros(aria);
+        assertEquals(List.of("Thorin", "Jean Pierre", "Aaron"), liste.stream().map(HerosResumeVue::nom).toList());
+        assertEquals(List.of("Eldrin"), service.listerHeros(bram).stream().map(HerosResumeVue::nom).toList());
     }
 
     @Test
@@ -59,8 +59,8 @@ class ListerHerosTest {
         creer(aria, "Eldrin", "ELF", "RANGER");
 
         depot.sauvegarder(premier);
-        assertEquals("Thorin", service.listerHeros(aria).get(0).getNom());
-        assertEquals(premier.getId(), service.listerHeros(aria).get(0).getId());
+        assertEquals("Thorin", service.listerHeros(aria).get(0).nom());
+        assertEquals(premier.getId(), service.listerHeros(aria).get(0).id());
     }
 
     @Test

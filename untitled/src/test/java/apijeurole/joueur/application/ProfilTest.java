@@ -14,8 +14,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ProfilTest {
     private JoueurService service;
-    private Joueur aria;
-    private Joueur bram;
+    private JoueurVue aria;
+    private JoueurVue bram;
 
     @BeforeEach
     void preparer() {
@@ -27,16 +27,16 @@ class ProfilTest {
 
     @Test
     void un_joueur_consulte_son_propre_profil() {
-        Joueur profil = service.consulterProfil(aria.getId(), aria.getId());
+        JoueurVue profil = service.consulterProfil(aria.id(), aria.id());
 
-        assertEquals("Aria", profil.getPseudonyme());
-        assertEquals("aria@mail.com", profil.getCourriel());
+        assertEquals("Aria", profil.pseudonyme());
+        assertEquals("aria@mail.com", profil.courriel());
     }
 
     @Test
     void le_profil_d_un_autre_joueur_est_interdit() {
         ErreurMetier erreur = assertThrows(ErreurMetier.class,
-                () -> service.consulterProfil(aria.getId(), bram.getId()));
+                () -> service.consulterProfil(aria.id(), bram.id()));
 
         assertEquals("FORBIDDEN", erreur.getCode());
     }
@@ -44,7 +44,7 @@ class ProfilTest {
     @Test
     void un_joueur_inexistant_donne_404() {
         ErreurMetier erreur = assertThrows(ErreurMetier.class,
-                () -> service.consulterProfil(aria.getId(), UUID.randomUUID()));
+                () -> service.consulterProfil(aria.id(), UUID.randomUUID()));
 
         assertEquals("PLAYER_NOT_FOUND", erreur.getCode());
     }

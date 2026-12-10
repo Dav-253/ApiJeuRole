@@ -8,7 +8,7 @@ import apijeurole.heros.api.dto.HeroSheetResponse;
 import apijeurole.heros.api.dto.HeroSummaryResponse;
 import apijeurole.heros.api.dto.ItemUseResponse;
 import apijeurole.heros.application.HerosService;
-import apijeurole.heros.domain.Heros;
+import apijeurole.heros.application.HerosVue;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -49,9 +49,9 @@ public class HerosResource {
         exiger(requete.species, "L'espèce est obligatoire.");
         exiger(requete.heroClass, "La classe est obligatoire.");
         exiger(requete.abilities, "Les six caractéristiques sont obligatoires.");
-        Heros heros = herosService.creerHeros(joueurId, requete.name, requete.species, requete.heroClass,
+        HerosVue heros = herosService.creerHeros(joueurId, requete.name, requete.species, requete.heroClass,
                 caracteristiques(requete.abilities));
-        return Response.created(URI.create("/heroes/" + heros.getId()))
+        return Response.created(URI.create("/heroes/" + heros.id()))
                 .entity(HeroSheetResponse.de(heros))
                 .build();
     }
@@ -74,7 +74,7 @@ public class HerosResource {
     public Response ajouterALInventaire(@PathParam("heroId") UUID heroId, EquipementRequest requete,
                                         @Context SecurityContext contexte) {
         UUID joueurId = Authentification.joueurId(contexte);
-        Heros heros = herosService.ajouterALInventaire(joueurId, heroId, equipementId(requete));
+        HerosVue heros = herosService.ajouterALInventaire(joueurId, heroId, equipementId(requete));
         return Response.status(201).entity(HeroSheetResponse.de(heros)).build();
     }
 

@@ -1,6 +1,7 @@
 package apijeurole.partie.application;
 
 import apijeurole.commun.domain.ActionInterditeException;
+import apijeurole.partie.domain.EtatPartie;
 import apijeurole.partie.domain.HerosGateway;
 import apijeurole.partie.domain.Partie;
 import apijeurole.partie.domain.PartieRepository;
@@ -24,7 +25,7 @@ public class ConsulterPartieUseCase {
         return new PartieOutput(
                 partie.getId(),
                 partie.getLobbyId(),
-                partie.getEtat(),
+                partie.getEtat() == EtatPartie.TERMINEE,
                 partie.getGagnantHerosId().orElse(null),
                 partie.getHerosIds().stream().map(this::apercu).toList());
     }

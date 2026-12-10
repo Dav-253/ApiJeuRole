@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 class CatalogueEquipementTest {
+    private final InMemoryCatalogueEquipement catalogueDomaine = new InMemoryCatalogueEquipement();
     private EquipementService service;
 
     @BeforeEach
@@ -26,11 +27,11 @@ class CatalogueEquipementTest {
 
     @Test
     void le_catalogue_contient_six_armes_deux_armures_et_la_potion() {
-        List<Equipement> catalogue = service.consulterCatalogue();
+        List<EquipementVue> catalogue = service.consulterCatalogue();
         assertEquals(9, catalogue.size());
-        assertEquals(6, catalogue.stream().filter(e -> e.type() == TypeEquipement.WEAPON).count());
-        assertEquals(2, catalogue.stream().filter(e -> e.type() == TypeEquipement.ARMOR).count());
-        assertEquals(1, catalogue.stream().filter(e -> e.type() == TypeEquipement.POTION).count());
+        assertEquals(6, catalogue.stream().filter(e -> e.type().equals(TypeEquipement.WEAPON.name())).count());
+        assertEquals(2, catalogue.stream().filter(e -> e.type().equals(TypeEquipement.ARMOR.name())).count());
+        assertEquals(1, catalogue.stream().filter(e -> e.type().equals(TypeEquipement.POTION.name())).count());
     }
 
     @Test
@@ -77,10 +78,10 @@ class CatalogueEquipementTest {
     void les_neuf_identifiants_du_catalogue() {
         assertEquals(List.of("longsword", "axe", "mace", "dagger", "bow", "staff",
                         "leather-armor", "chain-mail", "healing-potion"),
-                service.consulterCatalogue().stream().map(Equipement::id).toList());
+                service.consulterCatalogue().stream().map(EquipementVue::id).toList());
     }
 
     private Equipement trouver(String id) {
-        return service.consulterCatalogue().stream().filter(e -> e.id().equals(id)).findFirst().orElseThrow();
+        return catalogueDomaine.tous().stream().filter(e -> e.id().equals(id)).findFirst().orElseThrow();
     }
 }

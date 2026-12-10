@@ -6,6 +6,7 @@ import apijeurole.commun.domain.ErreurMetier;
 import apijeurole.commun.domain.LanceurDes;
 import apijeurole.commun.infrastructure.DesAleatoires;
 import apijeurole.heros.application.HerosService;
+import apijeurole.heros.application.HerosVue;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;
@@ -77,12 +78,16 @@ class AttaquerServiceTest {
     void preparer() {
         herosService = new HerosService(herosRepository, catalogue, new DesAleatoires());
         service = new AttaquerService(herosRepository, parties, catalogue, de);
-        thorin = herosService.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", scores(15, 12, 14));
+        thorin = entite(herosService.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", scores(15, 12, 14)));
 
-        eldrin = herosService.creerHeros(bram, "Eldrin", "ELF", "RANGER", scores(10, 14, 10));
+        eldrin = entite(herosService.creerHeros(bram, "Eldrin", "ELF", "RANGER", scores(10, 14, 10)));
         partie = new Partie(UUID.randomUUID(), UUID.randomUUID(),
                 List.of(new MembreGroupe(aria, thorin.getId()), new MembreGroupe(bram, eldrin.getId())));
         parties.save(partie);
+    }
+
+    private Heros entite(HerosVue vue) {
+        return herosRepository.trouverParId(vue.id()).orElseThrow();
     }
 
     private ErreurMetier erreur(Runnable action) {
@@ -194,9 +199,9 @@ class AttaquerServiceTest {
 
     @Test
     void les_degats_negatifs_ne_soignent_pas_la_cible() {
-        Heros faible = herosService.creerHeros(aria, "Faible", "HUMAN", "WARRIOR", scores(3, 10, 10));
+        Heros faible = entite(herosService.creerHeros(aria, "Faible", "HUMAN", "WARRIOR", scores(3, 10, 10)));
         herosService.retirerArme(aria, faible.getId());
-        Heros adverse = herosService.creerHeros(cora, "Cible", "HUMAN", "WARRIOR", scores(10, 10, 10));
+        Heros adverse = entite(herosService.creerHeros(cora, "Cible", "HUMAN", "WARRIOR", scores(10, 10, 10)));
         parties.save(new Partie(UUID.randomUUID(), UUID.randomUUID(),
                 List.of(new MembreGroupe(aria, faible.getId()), new MembreGroupe(cora, adverse.getId()))));
         adverse.subirDegats(3);
@@ -253,7 +258,7 @@ class AttaquerServiceTest {
 
     @Test
     void a_trois_la_partie_continue_apres_une_elimination() {
-        Heros gimli = herosService.creerHeros(cora, "Gimli", "DWARF", "WARRIOR", scores(10, 10, 10));
+        Heros gimli = entite(herosService.creerHeros(cora, "Gimli", "DWARF", "WARRIOR", scores(10, 10, 10)));
         Partie trois = new Partie(UUID.randomUUID(), UUID.randomUUID(), List.of(
                 new MembreGroupe(aria, thorin.getId()), new MembreGroupe(bram, eldrin.getId()),
                 new MembreGroupe(cora, gimli.getId())));
@@ -303,7 +308,7 @@ class AttaquerServiceTest {
 
     @Test
     void un_heros_hors_partie_ne_peut_ni_attaquer_ni_etre_attaque() {
-        Heros libre = herosService.creerHeros(cora, "Libre", "HUMAN", "WARRIOR", scores(10, 10, 10));
+        Heros libre = entite(herosService.creerHeros(cora, "Libre", "HUMAN", "WARRIOR", scores(10, 10, 10)));
         ErreurMetier sansPartie = erreur(() -> service.attaquer(cora, libre.getId(), thorin.getId()));
         assertEquals("HERO_NOT_IN_GAME", sansPartie.getCode());
         assertEquals(CategorieErreur.CONFLIT, sansPartie.getCategorie());
