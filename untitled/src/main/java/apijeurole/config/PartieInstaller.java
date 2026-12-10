@@ -1,4 +1,4 @@
-package apijeurole.partie;
+package apijeurole.config;
 
 import apijeurole.heros.domain.HerosRepository;
 import apijeurole.partie.api.PartieResponseMapper;

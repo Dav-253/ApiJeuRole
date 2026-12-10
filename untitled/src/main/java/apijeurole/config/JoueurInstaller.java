@@ -1,4 +1,4 @@
-package apijeurole.joueur;
+package apijeurole.config;
 
 import apijeurole.joueur.api.AuthentificationFilter;
 import apijeurole.joueur.api.JoueurResource;

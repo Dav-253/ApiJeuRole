@@ -1,6 +1,7 @@
 package apijeurole.heros.application;
 
 import apijeurole.commun.domain.ErreurMetier;
+import apijeurole.commun.infrastructure.DesAleatoires;
 import apijeurole.heros.api.HeroSheetResponse;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
@@ -26,7 +27,7 @@ class CreerHerosTest {
     @BeforeEach
     void preparer() {
         repository = new InMemoryHerosRepository();
-        service = new HerosService(repository, new InMemoryCatalogueEquipement());
+        service = new HerosService(repository, new InMemoryCatalogueEquipement(), new DesAleatoires());
     }
 
     private static Map<TypeCaracteristique, Integer> scores(int fo, int de, int co, int in, int sa, int ch) {
@@ -132,7 +133,7 @@ class CreerHerosTest {
                 service.creerHeros(joueur, "Aria", "HUMAN", "WARRIOR", scores(19, 10, 10, 10, 10, 10))));
         assertEquals("INVALID_ABILITY_SCORE", code(() ->
                 service.creerHeros(joueur, "Aria", "HUMAN", "WARRIOR", scores(10, 2, 10, 10, 10, 10))));
-        assertFalse(repository.nomExiste(new apijeurole.heros.domain.autre.Nom("Aria")));
+        assertFalse(repository.nomExiste(new apijeurole.heros.domain.valeur.Nom("Aria")));
     }
 
     @Test

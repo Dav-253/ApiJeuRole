@@ -1,4 +1,7 @@
-package apijeurole.commun.util;
+package apijeurole.commun.infrastructure;
+
+import apijeurole.commun.domain.Des;
+import apijeurole.commun.domain.LanceurDes;
 
 public class DesAleatoires implements LanceurDes {
     @Override

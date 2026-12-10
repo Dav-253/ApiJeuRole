@@ -1,8 +1,8 @@
-package apijeurole.combat;
+package apijeurole.config;
 
 import apijeurole.combat.api.CombatResource;
 import apijeurole.combat.application.AttaquerService;
-import apijeurole.commun.util.LanceurDes;
+import apijeurole.commun.domain.LanceurDes;
 import apijeurole.heros.domain.HerosRepository;
 import apijeurole.heros.domain.equipement.CatalogueEquipement;
 import apijeurole.partie.domain.PartieRepository;

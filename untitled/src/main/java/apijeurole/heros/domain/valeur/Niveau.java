@@ -1,4 +1,4 @@
-package apijeurole.heros.domain.autre;
+package apijeurole.heros.domain.valeur;
 
 public class Niveau {
     private static final int[] XP_NIVEAUX = {0, 300, 900, 2700, 6500};

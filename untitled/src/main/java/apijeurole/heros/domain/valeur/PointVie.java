@@ -1,4 +1,4 @@
-package apijeurole.heros.domain.autre;
+package apijeurole.heros.domain.valeur;
 
 import apijeurole.heros.domain.classe.ClasseHeros;
 import apijeurole.heros.domain.exception.PvInvalidException;

@@ -1,6 +1,7 @@
 package apijeurole.heros.application;
 
 import apijeurole.commun.domain.ErreurMetier;
+import apijeurole.commun.infrastructure.DesAleatoires;
 import apijeurole.heros.api.HeroSheetResponse;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
@@ -26,7 +27,7 @@ class RetirerEquipementTest {
 
     @BeforeEach
     void preparer() {
-        service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement());
+        service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement(), new DesAleatoires());
         Map<TypeCaracteristique, Integer> m = new EnumMap<>(TypeCaracteristique.class);
         for (TypeCaracteristique t : TypeCaracteristique.values()) {
             m.put(t, 14);

@@ -1,6 +1,6 @@
-package apijeurole.heros;
+package apijeurole.config;
 
-import apijeurole.commun.util.LanceurDes;
+import apijeurole.commun.domain.LanceurDes;
 import apijeurole.heros.api.EquipementResource;
 import apijeurole.heros.api.HerosResource;
 import apijeurole.heros.application.EquipementService;

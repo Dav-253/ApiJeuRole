@@ -3,7 +3,8 @@ package apijeurole.combat.application;
 import apijeurole.combat.api.AttackResponse;
 import apijeurole.commun.domain.CategorieErreur;
 import apijeurole.commun.domain.ErreurMetier;
-import apijeurole.commun.util.LanceurDes;
+import apijeurole.commun.domain.LanceurDes;
+import apijeurole.commun.infrastructure.DesAleatoires;
 import apijeurole.heros.application.HerosService;
 import apijeurole.heros.domain.Heros;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
@@ -74,7 +75,7 @@ class AttaquerServiceTest {
 
     @BeforeEach
     void preparer() {
-        herosService = new HerosService(herosRepository, catalogue);
+        herosService = new HerosService(herosRepository, catalogue, new DesAleatoires());
         service = new AttaquerService(herosRepository, parties, catalogue, de);
         thorin = herosService.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", scores(15, 12, 14));
 

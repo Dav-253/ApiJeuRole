@@ -1,9 +1,9 @@
 package apijeurole.heros.domain;
 
 import apijeurole.commun.domain.RequeteInvalideException;
-import apijeurole.heros.domain.autre.Niveau;
-import apijeurole.heros.domain.autre.Nom;
-import apijeurole.heros.domain.autre.PointVie;
+import apijeurole.heros.domain.valeur.Niveau;
+import apijeurole.heros.domain.valeur.Nom;
+import apijeurole.heros.domain.valeur.PointVie;
 import apijeurole.heros.domain.caracteristique.Caracteristiques;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.domain.caracteristique.ValeurCaracteristique;

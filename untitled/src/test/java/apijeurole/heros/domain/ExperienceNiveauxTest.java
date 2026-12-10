@@ -1,5 +1,6 @@
 package apijeurole.heros.domain;
 
+import apijeurole.commun.infrastructure.DesAleatoires;
 import apijeurole.heros.application.HerosService;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;
@@ -19,7 +20,7 @@ class ExperienceNiveauxTest {
 
     @BeforeEach
     void preparer() {
-        service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement());
+        service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement(), new DesAleatoires());
     }
 
     private Heros thorin() {

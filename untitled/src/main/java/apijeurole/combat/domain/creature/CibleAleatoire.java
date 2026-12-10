@@ -4,7 +4,7 @@ import apijeurole.heros.domain.Heros;
 import apijeurole.combat.domain.exception.AucunHerosCiblableException;
 import java.util.List;
 import java.util.Objects;
-import apijeurole.commun.util.LanceurDes;
+import apijeurole.commun.domain.LanceurDes;
 
 public class CibleAleatoire implements ComportementCiblage {
     private final LanceurDes des;
