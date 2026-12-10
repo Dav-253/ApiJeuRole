@@ -11,7 +11,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class PartieGroupeTest {
-
     private static List<MembreGroupe> membres(int n) {
         List<MembreGroupe> liste = new ArrayList<>();
         for (int i = 0; i < n; i++) {

@@ -5,7 +5,6 @@ import de.mkammerer.argon2.Argon2;
 import de.mkammerer.argon2.Argon2Factory;
 
 public class Argon2PasswordHasher implements PasswordHasher {
-
     private static final int ITERATIONS = 3;
     private static final int MEMOIRE_KIO = 65536;
     private static final int PARALLELISME = 1;

@@ -3,7 +3,6 @@ package apijeurole.combat.domain.creature;
 import apijeurole.commun.util.DesAleatoires;
 
 public final class CreatureFactory {
-
     private CreatureFactory() {}
 
     public static Creature creerGobelin() {

@@ -31,8 +31,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AttaquerServiceTest {
-
-    /** Dé truqué : renvoie les résultats donnés dans l'ordre et note les (nombre, faces) demandés. */
     static class DeTruque implements LanceurDes {
         final Deque<Integer> resultats = new ArrayDeque<>();
         final List<String> demandes = new ArrayList<>();
@@ -59,8 +57,8 @@ class AttaquerServiceTest {
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
     private final UUID cora = UUID.randomUUID();
-    private Heros thorin; // Nain Guerrier, Force 16 (+3), 15 PV, mailles (CA 16)
-    private Heros eldrin; // Elfe Rôdeur : 10 PV, cuir, Dextérité 16 (+3) -> CA 14
+    private Heros thorin;
+    private Heros eldrin;
     private Partie partie;
 
     private static Map<TypeCaracteristique, Integer> scores(int fo, int de, int co) {
@@ -79,7 +77,7 @@ class AttaquerServiceTest {
         herosService = new HerosService(herosRepository, catalogue);
         service = new AttaquerService(herosRepository, parties, catalogue, de);
         thorin = herosService.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", scores(15, 12, 14));
-        // Elfe : +2 Dextérité => 14 + 2 = 16 (+3) ; Constitution 10 (+0) => 10 PV de Rôdeur
+
         eldrin = herosService.creerHeros(bram, "Eldrin", "ELF", "RANGER", scores(10, 14, 10));
         partie = new Partie(UUID.randomUUID(), UUID.randomUUID(),
                 List.of(new MembreGroupe(aria, thorin.getId()), new MembreGroupe(bram, eldrin.getId())));
@@ -96,7 +94,7 @@ class AttaquerServiceTest {
 
     @Test
     void l_exemple_de_la_story_14_plus_3_plus_2_fait_19_contre_14_et_inflige_5_plus_3() {
-        eldrin.subirDegats(4); // il ne lui reste que 6 points de vie
+        eldrin.subirDegats(4);
         de.prevoir(14, 5);
         AttaqueVue vue = attaquer();
         assertEquals(14, vue.jet());
@@ -131,17 +129,17 @@ class AttaquerServiceTest {
 
     @Test
     void un_total_inferieur_a_la_classe_d_armure_rate_sans_degats_mais_n_est_pas_une_erreur() {
-        de.prevoir(8); // 8 + 3 + 2 = 13 < 14
+        de.prevoir(8);
         AttaqueVue vue = attaquer();
         assertEquals("MISS", vue.issue().name());
         assertEquals(0, vue.degats());
         assertEquals(10, eldrin.getPvActuel());
-        assertEquals(List.of("1d20"), de.demandes); // aucun dé de dégâts
+        assertEquals(List.of("1d20"), de.demandes);
     }
 
     @Test
     void un_total_egal_a_la_classe_d_armure_touche() {
-        de.prevoir(9, 1); // 9 + 3 + 2 = 14 = CA
+        de.prevoir(9, 1);
         assertEquals("HIT", attaquer().issue().name());
     }
 
@@ -158,17 +156,16 @@ class AttaquerServiceTest {
     @Test
     void un_20_au_de_touche_toujours_et_double_le_nombre_de_des_pas_le_bonus() {
         eldrin.recupererTousSesPv();
-        de.prevoir(20, 9); // 2d8 = 9 ; + 3 = 12 > 10 PV
+        de.prevoir(20, 9);
         AttaqueVue vue = attaquer();
         assertEquals("CRITICAL_HIT", vue.issue().name());
         assertEquals(12, vue.degats());
         assertEquals(List.of("1d20", "2d8"), de.demandes);
-        assertEquals(0, vue.pvActuelsCible()); // jamais sous 0
+        assertEquals(0, vue.pvActuelsCible());
     }
 
     @Test
     void un_20_touche_meme_si_le_total_est_sous_la_classe_d_armure() {
-        // Thorin attaque avec une dague : 20 touche sans condition
         herosService.ajouterALInventaire(aria, thorin.getId(), "dagger");
         herosService.equiperArme(aria, thorin.getId(), "dagger");
         de.prevoir(20, 2);
@@ -180,31 +177,30 @@ class AttaquerServiceTest {
         herosService.retirerArme(aria, thorin.getId());
         de.prevoir(14, 3);
         AttaqueVue vue = attaquer();
-        assertEquals(6, vue.degats()); // 3 + 3
+        assertEquals(6, vue.degats());
         assertEquals(List.of("1d20", "1d4"), de.demandes);
     }
 
     @Test
     void une_arme_de_dexterite_utilise_le_modificateur_de_dexterite() {
-        // Eldrin (arc, Dextérité 16 => +3) attaque Thorin (CA 16) : 13 + 3 + 2 = 18 >= 16
         de.prevoir(13, 4);
         AttaqueVue vue = service.attaquer(bram, eldrin.getId(), thorin.getId());
         assertEquals(18, vue.totalAttaque());
         assertEquals(16, vue.classeArmureCible());
-        assertEquals(7, vue.degats()); // 1d8 = 4 + 3
+        assertEquals(7, vue.degats());
         assertEquals(8, thorin.getPvActuel());
     }
 
     @Test
     void les_degats_negatifs_ne_soignent_pas_la_cible() {
-        Heros faible = herosService.creerHeros(aria, "Faible", "HUMAN", "WARRIOR", scores(3, 10, 10)); // Force 4 : -3
+        Heros faible = herosService.creerHeros(aria, "Faible", "HUMAN", "WARRIOR", scores(3, 10, 10));
         herosService.retirerArme(aria, faible.getId());
         Heros adverse = herosService.creerHeros(cora, "Cible", "HUMAN", "WARRIOR", scores(10, 10, 10));
         parties.save(new Partie(UUID.randomUUID(), UUID.randomUUID(),
                 List.of(new MembreGroupe(aria, faible.getId()), new MembreGroupe(cora, adverse.getId()))));
         adverse.subirDegats(3);
         int avant = adverse.getPvActuel();
-        de.prevoir(19, 1); // poings 1d4 = 1, moins 3 => 0
+        de.prevoir(19, 1);
         AttaqueVue vue = service.attaquer(aria, faible.getId(), adverse.getId());
         assertEquals(0, vue.degats());
         assertEquals(avant, adverse.getPvActuel());
@@ -244,7 +240,7 @@ class AttaquerServiceTest {
         de.prevoir(15, 8);
         AttaqueVue vue = attaquer();
         assertTrue(vue.partieTerminee());
-        assertEquals(0, vue.pvActuelsCible()); // la réponse montre l'état juste après le coup
+        assertEquals(0, vue.pvActuelsCible());
         Partie relue = parties.fetchById(partie.getId());
         assertTrue(relue.estTerminee());
         assertEquals(thorin.getId(), relue.getGagnantHerosId().orElseThrow());
@@ -260,7 +256,7 @@ class AttaquerServiceTest {
         Partie trois = new Partie(UUID.randomUUID(), UUID.randomUUID(), List.of(
                 new MembreGroupe(aria, thorin.getId()), new MembreGroupe(bram, eldrin.getId()),
                 new MembreGroupe(cora, gimli.getId())));
-        // Une partie par héros à la fois : on remplace la partie à deux par celle à trois.
+
         parties.save(new Partie(partie.getId(), partie.getLobbyId(), partie.getGroupe(),
                 apijeurole.partie.domain.EtatPartie.TERMINEE, thorin.getId()));
         parties.save(trois);
@@ -269,8 +265,8 @@ class AttaquerServiceTest {
         AttaqueVue vue = attaquer();
         assertTrue(vue.cibleEliminee());
         assertFalse(vue.partieTerminee());
-        assertEquals(0, eldrin.getPvActuel()); // reste éliminé jusqu'à la fin de la partie
-        // Eldrin éliminé ne peut plus attaquer
+        assertEquals(0, eldrin.getPvActuel());
+
         assertEquals("HERO_OUT_OF_COMBAT",
                 erreur(() -> service.attaquer(bram, eldrin.getId(), thorin.getId())).getCode());
     }
@@ -284,7 +280,7 @@ class AttaquerServiceTest {
 
     @Test
     void il_n_y_a_pas_de_tour_un_heros_peut_attaquer_plusieurs_fois_de_suite() {
-        de.prevoir(14, 1, 14, 1); // deux coups de 1 + 3 = 4 dégâts
+        de.prevoir(14, 1, 14, 1);
         attaquer();
         attaquer();
         assertEquals(2, eldrin.getPvActuel());
@@ -292,7 +288,6 @@ class AttaquerServiceTest {
 
     @Test
     void erreurs_de_validation() {
-        // attaquant inexistant, attaquant d'un autre joueur, cible inexistante
         assertEquals("HERO_NOT_FOUND", erreur(() -> service.attaquer(aria, UUID.randomUUID(), eldrin.getId())).getCode());
         ErreurMetier interdit = erreur(() -> service.attaquer(bram, thorin.getId(), eldrin.getId()));
         assertEquals("FORBIDDEN", interdit.getCode());
@@ -328,8 +323,8 @@ class AttaquerServiceTest {
 
     @Test
     void les_poings_et_le_bonus_de_maitrise_restent_a_2_aux_hauts_niveaux() {
-        thorin.gagnerExperience(6500); // niveau 5
-        de.prevoir(9, 1); // 9 + 3 + 2 = 14 : le niveau n'ajoute rien
+        thorin.gagnerExperience(6500);
+        de.prevoir(9, 1);
         AttaqueVue vue = attaquer();
         assertEquals(14, vue.totalAttaque());
     }

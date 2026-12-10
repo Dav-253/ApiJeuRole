@@ -5,7 +5,6 @@ import apijeurole.partie.application.PartieOutput;
 import apijeurole.partie.domain.EtatPartie;
 
 public class PartieResponseMapper {
-
     public PartieResponse toResponse(PartieOutput partie) {
         return new PartieResponse(
                 partie.id().toString(),

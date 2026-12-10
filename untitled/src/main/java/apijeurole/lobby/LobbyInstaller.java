@@ -11,9 +11,7 @@ import apijeurole.partie.application.ConsulterPartieUseCase;
 import apijeurole.partie.domain.PartieRepository;
 import org.glassfish.jersey.server.ResourceConfig;
 
-/** DÉMARRAGE — installer du module lobby. */
 public class LobbyInstaller {
-
     private final LobbyService lobbyService;
     private final ConsulterPartieUseCase consulterPartieUseCase;
     private final PartieResponseMapper partieResponseMapper;

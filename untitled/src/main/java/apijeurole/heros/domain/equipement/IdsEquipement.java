@@ -1,8 +1,6 @@
 package apijeurole.heros.domain.equipement;
 
-/** Identifiants des équipements du catalogue (utilisés par les règles du domaine). */
 public final class IdsEquipement {
-
     public static final String EPEE_LONGUE = "longsword";
     public static final String HACHE = "axe";
     public static final String MASSE = "mace";

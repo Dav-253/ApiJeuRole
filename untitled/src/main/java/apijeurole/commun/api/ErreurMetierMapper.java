@@ -9,10 +9,8 @@ import jakarta.ws.rs.ext.Provider;
 
 @Provider
 public class ErreurMetierMapper implements ExceptionMapper<ErreurMetier> {
-
     @Override
     public Response toResponse(ErreurMetier exception) {
-
         int status = HttpErrorMapping.statusPour(exception.getCategorie());
 
         return Response.status(status)
@@ -20,5 +18,4 @@ public class ErreurMetierMapper implements ExceptionMapper<ErreurMetier> {
                 .entity(new ErreurReponse(exception.getCode(), exception.getMessage()))
                 .build();
     }
-
 }

@@ -7,9 +7,7 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
-
 public class Joueur {
-
     public static final int LONGUEUR_MIN_MOT_DE_PASSE = 8;
 
     private static final Pattern PSEUDONYME = Pattern.compile("^[\\p{L}\\p{N}_]{3,20}$");

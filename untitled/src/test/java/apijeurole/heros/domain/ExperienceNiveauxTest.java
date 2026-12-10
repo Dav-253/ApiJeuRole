@@ -14,7 +14,6 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ExperienceNiveauxTest {
-
     private HerosService service;
     private final UUID joueur = UUID.randomUUID();
 
@@ -23,7 +22,7 @@ class ExperienceNiveauxTest {
         service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement());
     }
 
-    private Heros thorin() { // Nain Guerrier : Constitution 16 (+3), 15 PV
+    private Heros thorin() {
         Map<TypeCaracteristique, Integer> m = new EnumMap<>(TypeCaracteristique.class);
         m.put(TypeCaracteristique.FORCE, 15);
         m.put(TypeCaracteristique.DEXTERITE, 12);
@@ -84,7 +83,7 @@ class ExperienceNiveauxTest {
 
     @Test
     void plusieurs_niveaux_d_un_coup_donnent_les_pv_de_chaque_niveau() {
-        Heros h = thorin(); // +9 par niveau
+        Heros h = thorin();
         assertEquals(2, h.gagnerExperience(900));
         assertEquals(3, h.getNiveauActuel());
         assertEquals(15 + 9 * 2, h.getPvMax());
@@ -93,20 +92,19 @@ class ExperienceNiveauxTest {
     @Test
     void les_pv_actuels_augmentent_du_meme_montant_en_pleine_partie() {
         Heros h = thorin();
-        h.subirDegats(10); // 5 / 15
+        h.subirDegats(10);
         h.gagnerExperience(300);
         assertEquals(24, h.getPvMax());
-        assertEquals(14, h.getPvActuel()); // 5 + 9
+        assertEquals(14, h.getPvActuel());
     }
 
     @Test
     void le_gain_de_pv_a_un_minimum_de_1() {
-        // Rôdeur : 10 / 2 = 5, Constitution 3 -> -4 : max(1, 1) = 1
         Heros h = heros("Faible", "ELF", "RANGER", 3);
         int avant = h.getPvMax();
         h.gagnerExperience(300);
         assertEquals(avant + 1, h.getPvMax());
-        // Guerrier : 12 / 2 = 6 + 3 (Constitution 15 + 1 d'humain = 16) = 9
+
         Heros g = heros("Solide", "HUMAN", "WARRIOR", 15);
         int avantG = g.getPvMax();
         g.gagnerExperience(300);

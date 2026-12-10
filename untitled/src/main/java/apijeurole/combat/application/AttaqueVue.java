@@ -5,7 +5,6 @@ import apijeurole.heros.domain.equipement.Equipement;
 
 import java.util.UUID;
 
-/** Tout ce que le joueur apprend d'une attaque (H9). {@code objetGagne} est null sans potion gagnée. */
 public record AttaqueVue(
         UUID attaquantId,
         UUID cibleId,

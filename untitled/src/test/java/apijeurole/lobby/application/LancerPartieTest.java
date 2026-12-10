@@ -52,7 +52,7 @@ class LancerPartieTest extends LobbyServiceTestBase {
         ErreurMetier erreur = assertThrows(ErreurMetier.class, () -> service.lancerPartie(lobbyDax, dax.getId()));
         assertEquals("NOT_ENOUGH_PLAYERS", erreur.getCode());
         assertEquals("OPEN", service.consulterLobby(lobbyDax).etat().name());
-        // d'autres joueurs peuvent encore rejoindre, puis la partie se lance
+
         Joueur eve = nouveauJoueur("Eve");
         service.rejoindreLobby(lobbyDax, eve.getId());
         service.choisirHeros(lobbyDax, eve.getId(), nouveauHeros(eve, "Eowyn"));
@@ -121,7 +121,7 @@ class LancerPartieTest extends LobbyServiceTestBase {
     @Test
     void un_heros_deja_engage_dans_une_autre_partie_empeche_le_lancement() {
         tousChoisissent();
-        // Thorin a été engagé entre-temps dans une autre partie
+
         parties.save(new Partie(UUID.randomUUID(), UUID.randomUUID(),
                 List.of(new MembreGroupe(aria.getId(), thorin), new MembreGroupe(UUID.randomUUID(), UUID.randomUUID()))));
         ErreurMetier erreur = assertThrows(ErreurMetier.class, () -> service.lancerPartie(lobbyId, aria.getId()));

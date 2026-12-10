@@ -33,7 +33,7 @@ public class LobbyService {
         this.herosGateway = herosGateway;
         this.partieRepository = partieRepository;
     }
-    /** Le joueur devient l'hôte et le premier membre. Un joueur ne peut créer un lobby que s'il n'est dans aucun lobby ouvert. */
+
     public LobbyVue creerLobby(UUID joueurId) {
         if (lobbyOuvertDe(joueurId).isPresent()) {
             throw new DejaDansUnLobbyException();
@@ -42,7 +42,7 @@ public class LobbyService {
         lobbyRepository.save(lobby);
         return vue(lobby);
     }
-    /** Lobbys ouverts qui ont encore de la place. Un lobby plein, lancé ou fermé n'apparaît pas. */
+
     public List<LobbyResume> listerLobbysRejoignables() {
         return lobbyRepository.findAll().stream()
                 .filter(Lobby::estOuvertAvecPlace)
@@ -63,10 +63,7 @@ public class LobbyService {
         lobby.quitter(joueurId);
         lobbyRepository.save(lobby);
     }
-    /**
-     * Le joueur choisit un de ses héros. Un nouveau choix remplace le précédent. Un héros déjà engagé
-     * dans une partie en cours ne peut pas être choisi.
-     */
+
     public LobbyVue choisirHeros(UUID lobbyId, UUID joueurId, UUID herosId) {
         Lobby lobby = charger(lobbyId);
         HerosGateway.HerosResume heros = herosGateway.trouver(herosId)
@@ -82,10 +79,7 @@ public class LobbyService {
         lobbyRepository.save(lobby);
         return vue(lobby);
     }
-    /**
-     * L'hôte lance la partie : le groupe est formé exactement des héros sélectionnés. Le lobby passe
-     * à STARTED et ne peut plus changer.
-     */
+
     public PartieLancee lancerPartie(UUID lobbyId, UUID demandeurId) {
         Lobby lobby = charger(lobbyId);
         lobby.verifierPeutLancer(demandeurId);
@@ -110,7 +104,7 @@ public class LobbyService {
     public LobbyVue consulterLobby(UUID lobbyId) {
         return vue(charger(lobbyId));
     }
-    /** Un lobby fermé (dernier joueur parti) disparaît : il est introuvable. */
+
     Lobby charger(UUID lobbyId) {
         Lobby lobby = lobbyRepository.fetchById(lobbyId);
         if (lobby.getEtat() == EtatLobby.CLOSED) {

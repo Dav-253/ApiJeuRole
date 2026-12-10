@@ -10,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class InscriptionTest {
-
     private InMemoryJoueurRepository repository;
     private JoueurService service;
 

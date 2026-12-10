@@ -9,7 +9,6 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class InMemoryPartieRepository implements PartieRepository {
-
     private final Map<UUID, PartiePersistenceModel> parties = new ConcurrentHashMap<>();
     private final PartiePersistenceMapper persistenceMapper;
 

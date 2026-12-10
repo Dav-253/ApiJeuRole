@@ -9,7 +9,6 @@ public record PartiePersistenceModel(
         String etat,
         String gagnantHerosId
 ) {
-
     public record MembreModel(String joueurId, String herosId) {}
 
     public PartiePersistenceModel {

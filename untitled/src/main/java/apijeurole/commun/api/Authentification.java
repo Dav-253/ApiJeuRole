@@ -7,7 +7,6 @@ import jakarta.ws.rs.core.SecurityContext;
 import java.util.UUID;
 
 public final class Authentification {
-
     private Authentification() {}
 
     public static UUID joueurId(SecurityContext contexte) {
@@ -29,5 +28,4 @@ public final class Authentification {
         }
         return authentifie;
     }
-
 }

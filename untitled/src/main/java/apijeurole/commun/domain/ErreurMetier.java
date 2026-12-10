@@ -3,7 +3,6 @@ package apijeurole.commun.domain;
 import java.util.Objects;
 
 public abstract class ErreurMetier extends RuntimeException {
-
     private final String code;
     private final CategorieErreur categorie;
 

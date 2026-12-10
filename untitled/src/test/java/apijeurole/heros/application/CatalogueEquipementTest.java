@@ -17,7 +17,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 class CatalogueEquipementTest {
-
     private EquipementService service;
 
     @BeforeEach
@@ -70,8 +69,8 @@ class CatalogueEquipementTest {
     void la_potion_de_soin_rend_2d4_plus_2() {
         PotionSoin potion = (PotionSoin) trouver("healing-potion");
         assertEquals("2d4 + 2", potion.soin());
-        assertEquals(4, potion.lancerSoin((n, f) -> n));     // minimum : 2 + 2
-        assertEquals(10, potion.lancerSoin((n, f) -> n * f)); // maximum : 8 + 2
+        assertEquals(4, potion.lancerSoin((n, f) -> n));
+        assertEquals(10, potion.lancerSoin((n, f) -> n * f));
     }
 
     @Test

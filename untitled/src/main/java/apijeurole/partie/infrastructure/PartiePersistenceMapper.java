@@ -7,7 +7,6 @@ import apijeurole.partie.domain.Partie;
 import java.util.UUID;
 
 public class PartiePersistenceMapper {
-
     public PartiePersistenceModel toPersistence(Partie partie) {
         return new PartiePersistenceModel(
                 partie.getId().toString(),

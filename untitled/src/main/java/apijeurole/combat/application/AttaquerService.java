@@ -22,9 +22,7 @@ import apijeurole.partie.domain.PartieRepository;
 import java.util.List;
 import java.util.UUID;
 
-/** H9 (avec H4) : un héros attaque un autre héros de sa partie en cours. Il n'y a pas de tour. */
 public class AttaquerService {
-
     private final HerosRepository herosRepository;
     private final PartieRepository partieRepository;
     private final CatalogueEquipement catalogue;
@@ -38,11 +36,6 @@ public class AttaquerService {
         this.resolveur = new ResolveurAttaque(lanceur);
     }
 
-    /**
-     * Ordre des vérifications : attaquant inexistant (404), attaquant d'un autre joueur (403), cible inexistante
-     * (404), cible = attaquant (422), attaquant dans aucune partie en cours (409), cible dans une autre partie
-     * (409), attaquant éliminé (409), cible éliminée (409).
-     */
     public synchronized AttaqueVue attaquer(UUID joueurId, UUID attaquantId, UUID cibleId) {
         Heros attaquant = herosRepository.trouverParId(attaquantId)
                 .orElseThrow(() -> new HerosIntrouvableException(attaquantId));
@@ -90,10 +83,6 @@ public class AttaquerService {
                 eliminee, experience, objetGagne, terminee);
     }
 
-    /**
-     * S'il ne reste qu'un seul héros debout, la partie prend fin et ce héros la gagne. Tous les héros de la
-     * partie récupèrent alors tous leurs points de vie (éliminés ou non).
-     */
     private boolean terminerSiUnSeulDebout(Partie partie) {
         List<Heros> heros = partie.getHerosIds().stream()
                 .map(id -> herosRepository.trouverParId(id).orElseThrow(() -> new HerosIntrouvableException(id)))

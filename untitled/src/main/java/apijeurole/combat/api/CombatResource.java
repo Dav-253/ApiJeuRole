@@ -14,12 +14,10 @@ import jakarta.ws.rs.core.SecurityContext;
 
 import java.util.UUID;
 
-/** H9 : POST /heroes/{heroId}/attacks, où heroId est l'attaquant. 200 même quand l'attaque rate. */
 @Path("/heroes/{heroId}/attacks")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 public class CombatResource {
-
     private final AttaquerService attaquerService;
 
     public CombatResource(AttaquerService attaquerService) {

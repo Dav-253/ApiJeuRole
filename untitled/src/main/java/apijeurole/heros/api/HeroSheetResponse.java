@@ -7,7 +7,6 @@ import jakarta.json.bind.annotation.JsonbNillable;
 
 import java.util.List;
 
-/** La fiche d'un héros (H1, H3, H7, H8, H10). {@code weapon} et {@code armor} valent null sans équipement. */
 @JsonbNillable
 public record HeroSheetResponse(
         String id,
@@ -22,7 +21,6 @@ public record HeroSheetResponse(
         EquipmentRef weapon,
         EquipmentRef armor,
         List<EquipmentRef> inventory) {
-
     public record Ability(int score, int modifier) {}
 
     public record Abilities(Ability strength, Ability dexterity, Ability constitution,

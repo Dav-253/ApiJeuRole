@@ -10,12 +10,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Une partie « chacun pour soi » : de 2 à 4 héros, un par joueur, sans équipes ni tours. Elle se termine dès
- * qu'il ne reste qu'un héros debout, qui en est le gagnant.
- */
 public class Partie {
-
     public static final int TAILLE_GROUPE_MIN = 2;
     public static final int TAILLE_GROUPE_MAX = 4;
 
@@ -25,12 +20,10 @@ public class Partie {
     private EtatPartie etat;
     private UUID gagnantHerosId;
 
-    /** Nouvelle partie, en cours. */
     public Partie(UUID id, UUID lobbyId, List<MembreGroupe> groupe) {
         this(id, lobbyId, groupe, EtatPartie.EN_COURS, null);
     }
 
-    /** Reconstitution depuis la persistance. */
     public Partie(UUID id, UUID lobbyId, List<MembreGroupe> groupe, EtatPartie etat, UUID gagnantHerosId) {
         this.id = Objects.requireNonNull(id, "L'identifiant de la partie est obligatoire.");
         this.lobbyId = Objects.requireNonNull(lobbyId, "Le lobby est obligatoire.");
@@ -75,7 +68,6 @@ public class Partie {
         return groupe.stream().anyMatch(m -> m.herosId().equals(herosId));
     }
 
-    /** Vrai si le joueur a un héros dans cette partie. */
     public boolean contientJoueur(UUID joueurId) {
         return groupe.stream().anyMatch(m -> m.joueurId().equals(joueurId));
     }
@@ -84,7 +76,6 @@ public class Partie {
         return groupe.stream().map(MembreGroupe::herosId).toList();
     }
 
-    /** Termine la partie : le héros donné en est le gagnant. */
     public void terminer(UUID gagnantHerosId) {
         if (!contientHeros(Objects.requireNonNull(gagnantHerosId, "Le gagnant est obligatoire."))) {
             throw new IllegalArgumentException("Le gagnant doit faire partie de la partie.");

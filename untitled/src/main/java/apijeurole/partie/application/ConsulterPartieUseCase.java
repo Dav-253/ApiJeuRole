@@ -8,7 +8,6 @@ import apijeurole.partie.domain.PartieRepository;
 import java.util.UUID;
 
 public class ConsulterPartieUseCase {
-
     private final PartieRepository partieRepository;
     private final HerosGateway herosGateway;
 
@@ -17,10 +16,6 @@ public class ConsulterPartieUseCase {
         this.herosGateway = herosGateway;
     }
 
-    /**
-     * @throws apijeurole.partie.domain.exception.PartieIntrouvableException GAME_NOT_FOUND (404)
-     * @throws ActionInterditeException FORBIDDEN (403) si le joueur n'a aucun héros dans cette partie, même terminée
-     */
     public PartieOutput execute(ConsulterPartieQuery query) {
         Partie partie = partieRepository.fetchById(query.partieId());
         if (!partie.contientJoueur(query.joueurId())) {

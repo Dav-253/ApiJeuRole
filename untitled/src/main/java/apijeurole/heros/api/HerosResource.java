@@ -24,19 +24,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Routes des héros. L'identifiant du joueur vient du jeton, jamais du corps de la requête. */
 @Path("/heroes")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 public class HerosResource {
-
     private final HerosService herosService;
 
     public HerosResource(HerosService herosService) {
         this.herosService = herosService;
     }
 
-    /** H1 : 201 + Location: /heroes/{id} + la fiche. */
     @POST
     public Response creer(CreerHerosRequest requete, @Context SecurityContext contexte) {
         UUID joueurId = Authentification.joueurId(contexte);
@@ -54,7 +51,6 @@ public class HerosResource {
                 .build();
     }
 
-    /** H2 : les héros du joueur connecté, du plus ancien au plus récent. */
     @GET
     public List<HeroSummaryResponse> lister(@Context SecurityContext contexte) {
         return herosService.listerHeros(Authentification.joueurId(contexte)).stream()
@@ -62,14 +58,12 @@ public class HerosResource {
                 .toList();
     }
 
-    /** H3 : la fiche d'un de ses héros (403 FORBIDDEN pour celui d'un autre joueur, 404 HERO_NOT_FOUND). */
     @GET
     @Path("{heroId}")
     public HeroSheetResponse consulter(@PathParam("heroId") UUID heroId, @Context SecurityContext contexte) {
         return HeroSheetResponse.de(herosService.consulterHeros(Authentification.joueurId(contexte), heroId));
     }
 
-    /** H10 : 201 + la fiche avec l'objet dans l'inventaire (non équipé). */
     @POST
     @Path("{heroId}/inventory")
     public Response ajouterALInventaire(@PathParam("heroId") UUID heroId, EquipementRequest requete,
@@ -79,7 +73,6 @@ public class HerosResource {
         return Response.status(201).entity(HeroSheetResponse.de(heros)).build();
     }
 
-    /** H6 : 200 + { equipmentId, healed, hitPoints }. */
     @POST
     @Path("{heroId}/item-uses")
     public ItemUseResponse utiliserObjet(@PathParam("heroId") UUID heroId, EquipementRequest requete,
@@ -88,7 +81,6 @@ public class HerosResource {
                 Authentification.joueurId(contexte), heroId, equipementId(requete)));
     }
 
-    /** H7 : 200 + la fiche avec l'arme à jour. */
     @PUT
     @Path("{heroId}/weapon")
     public HeroSheetResponse equiperArme(@PathParam("heroId") UUID heroId, EquipementRequest requete,
@@ -97,7 +89,6 @@ public class HerosResource {
                 Authentification.joueurId(contexte), heroId, equipementId(requete)));
     }
 
-    /** H7 : 200 + la fiche avec l'armure à jour. */
     @PUT
     @Path("{heroId}/armor")
     public HeroSheetResponse equiperArmure(@PathParam("heroId") UUID heroId, EquipementRequest requete,
@@ -106,21 +97,18 @@ public class HerosResource {
                 Authentification.joueurId(contexte), heroId, equipementId(requete)));
     }
 
-    /** H8 : 200 + la fiche sans arme (weapon vaut null). */
     @DELETE
     @Path("{heroId}/weapon")
     public HeroSheetResponse retirerArme(@PathParam("heroId") UUID heroId, @Context SecurityContext contexte) {
         return HeroSheetResponse.de(herosService.retirerArme(Authentification.joueurId(contexte), heroId));
     }
 
-    /** H8 : 200 + la fiche sans armure (armor vaut null). */
     @DELETE
     @Path("{heroId}/armor")
     public HeroSheetResponse retirerArmure(@PathParam("heroId") UUID heroId, @Context SecurityContext contexte) {
         return HeroSheetResponse.de(herosService.retirerArmure(Authentification.joueurId(contexte), heroId));
     }
 
-    /** L'identifiant d'équipement est obligatoire : sinon 400 INVALID_REQUEST. */
     private static String equipementId(EquipementRequest requete) {
         if (requete == null || requete.equipmentId == null || requete.equipmentId.isBlank()) {
             throw new RequeteInvalideException("Le champ equipmentId est obligatoire.");

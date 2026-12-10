@@ -22,7 +22,6 @@ import java.util.UUID;
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 public class JoueurResource {
-
     private final JoueurService joueurService;
 
     public JoueurResource(JoueurService joueurService) {

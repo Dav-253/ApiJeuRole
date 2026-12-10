@@ -10,7 +10,6 @@ import apijeurole.joueur.domain.exception.JoueurIntrouvableException;
 import java.util.UUID;
 
 public class JoueurService {
-
     private final JoueurRepository joueurRepository;
     private final PasswordHasher passwordHasher;
     private final GestionJetons gestionJetons;

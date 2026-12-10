@@ -18,7 +18,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class AjouterInventaireTest {
-
     private HerosService service;
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
@@ -57,14 +56,14 @@ class AjouterInventaireTest {
     void un_heros_peut_posseder_plusieurs_exemplaires_et_un_equipement_interdit_a_sa_classe() {
         service.ajouterALInventaire(aria, thorin.getId(), "healing-potion");
         service.ajouterALInventaire(aria, thorin.getId(), "healing-potion");
-        service.ajouterALInventaire(aria, thorin.getId(), "bow"); // le Guerrier ne peut pas l'équiper
+        service.ajouterALInventaire(aria, thorin.getId(), "bow");
         assertEquals(2, thorin.getInventaire().stream().filter(e -> e.id().equals("healing-potion")).count());
         assertEquals(5, thorin.getInventaire().size());
     }
 
     @Test
     void un_inventaire_de_10_objets_est_plein_et_l_equipement_porte_compte() {
-        for (int i = 0; i < 8; i++) { // 2 objets de départ + 8 = 10
+        for (int i = 0; i < 8; i++) {
             service.ajouterALInventaire(aria, thorin.getId(), "healing-potion");
         }
         assertEquals(10, thorin.getInventaire().size());
@@ -84,4 +83,3 @@ class AjouterInventaireTest {
         assertEquals(2, thorin.getInventaire().size());
     }
 }
-
