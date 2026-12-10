@@ -1,7 +1,7 @@
 package apijeurole.joueur.api;
 
 import apijeurole.commun.domain.NonAuthentifieException;
-import apijeurole.joueur.application.GestionJetons;
+import apijeurole.joueur.domain.GestionJetons;
 import jakarta.annotation.Priority;
 import jakarta.ws.rs.Priorities;
 import jakarta.ws.rs.container.ContainerRequestContext;

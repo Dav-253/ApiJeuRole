@@ -1,6 +1,6 @@
 package apijeurole.joueur.infrastructure;
 
-import apijeurole.joueur.application.PasswordHasher;
+import apijeurole.joueur.domain.PasswordHasher;
 import de.mkammerer.argon2.Argon2;
 import de.mkammerer.argon2.Argon2Factory;
 

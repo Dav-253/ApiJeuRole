@@ -1,4 +1,4 @@
-package apijeurole.joueur.application;
+package apijeurole.joueur.domain;
 
 public interface PasswordHasher {
     String hacher(String motDePasse);

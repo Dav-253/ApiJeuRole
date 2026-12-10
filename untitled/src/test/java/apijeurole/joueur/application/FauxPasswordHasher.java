@@ -1,5 +1,6 @@
 package apijeurole.joueur.application;
 
+import apijeurole.joueur.domain.PasswordHasher;
 public class FauxPasswordHasher implements PasswordHasher {
     @Override
     public String hacher(String motDePasse) {

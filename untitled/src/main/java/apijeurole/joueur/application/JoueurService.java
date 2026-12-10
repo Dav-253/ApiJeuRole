@@ -2,8 +2,10 @@ package apijeurole.joueur.application;
 
 import apijeurole.commun.domain.ActionInterditeException;
 import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.joueur.domain.GestionJetons;
 import apijeurole.joueur.domain.Joueur;
 import apijeurole.joueur.domain.JoueurRepository;
+import apijeurole.joueur.domain.PasswordHasher;
 import apijeurole.joueur.domain.exception.IdentifiantsInvalidesException;
 import apijeurole.joueur.domain.exception.JoueurIntrouvableException;
 

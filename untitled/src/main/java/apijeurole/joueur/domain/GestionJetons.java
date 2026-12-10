@@ -1,4 +1,4 @@
-package apijeurole.joueur.application;
+package apijeurole.joueur.domain;
 
 import java.util.Optional;
 import java.util.UUID;
