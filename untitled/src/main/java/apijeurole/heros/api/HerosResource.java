@@ -1,15 +1,15 @@
 package apijeurole.heros.api;
 
 import apijeurole.commun.api.Authentification;
-import apijeurole.commun.domain.RequeteInvalideException;
+import apijeurole.commun.api.Requetes;
 import apijeurole.heros.api.dto.CreerHerosRequest;
 import apijeurole.heros.api.dto.EquipementRequest;
 import apijeurole.heros.api.dto.HeroSheetResponse;
 import apijeurole.heros.api.dto.HeroSummaryResponse;
 import apijeurole.heros.api.dto.ItemUseResponse;
+import apijeurole.heros.application.CreerHerosCommande;
 import apijeurole.heros.application.HerosService;
 import apijeurole.heros.application.HerosVue;
-import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
@@ -24,15 +24,14 @@ import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.SecurityContext;
 
 import java.net.URI;
-import java.util.EnumMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 @Path("/heroes")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 public class HerosResource {
+
     private final HerosService herosService;
 
     public HerosResource(HerosService herosService) {
@@ -42,15 +41,7 @@ public class HerosResource {
     @POST
     public Response creer(CreerHerosRequest requete, @Context SecurityContext contexte) {
         UUID joueurId = Authentification.joueurId(contexte);
-        if (requete == null) {
-            throw new RequeteInvalideException("Le corps de la requête est obligatoire.");
-        }
-        exiger(requete.name, "Le nom est obligatoire.");
-        exiger(requete.species, "L'espèce est obligatoire.");
-        exiger(requete.heroClass, "La classe est obligatoire.");
-        exiger(requete.abilities, "Les six caractéristiques sont obligatoires.");
-        HerosVue heros = herosService.creerHeros(joueurId, requete.name, requete.species, requete.heroClass,
-                caracteristiques(requete.abilities));
+        HerosVue heros = herosService.creerHeros(joueurId, versCommande(Requetes.corps(requete)));
         return Response.created(URI.create("/heroes/" + heros.id()))
                 .entity(HeroSheetResponse.de(heros))
                 .build();
@@ -75,7 +66,7 @@ public class HerosResource {
                                         @Context SecurityContext contexte) {
         UUID joueurId = Authentification.joueurId(contexte);
         HerosVue heros = herosService.ajouterALInventaire(joueurId, heroId, equipementId(requete));
-        return Response.status(201).entity(HeroSheetResponse.de(heros)).build();
+        return Response.status(Response.Status.CREATED).entity(HeroSheetResponse.de(heros)).build();
     }
 
     @POST
@@ -115,27 +106,25 @@ public class HerosResource {
     }
 
     private static String equipementId(EquipementRequest requete) {
-        if (requete == null || requete.equipmentId == null || requete.equipmentId.isBlank()) {
-            throw new RequeteInvalideException("Le champ equipmentId est obligatoire.");
-        }
-        return requete.equipmentId;
+        return Requetes.texteObligatoire(requete == null ? null : requete.equipmentId, "equipmentId");
     }
 
-    private static Map<TypeCaracteristique, Integer> caracteristiques(CreerHerosRequest.AbilitiesRequest a) {
-        Map<TypeCaracteristique, Integer> valeurs = new EnumMap<>(TypeCaracteristique.class);
-        valeurs.put(TypeCaracteristique.FORCE, exiger(a.strength, "strength"));
-        valeurs.put(TypeCaracteristique.DEXTERITE, exiger(a.dexterity, "dexterity"));
-        valeurs.put(TypeCaracteristique.CONSTITUTION, exiger(a.constitution, "constitution"));
-        valeurs.put(TypeCaracteristique.INTELLIGENCE, exiger(a.intelligence, "intelligence"));
-        valeurs.put(TypeCaracteristique.SAGESSE, exiger(a.wisdom, "wisdom"));
-        valeurs.put(TypeCaracteristique.CHARISME, exiger(a.charisma, "charisma"));
-        return valeurs;
+    private static CreerHerosCommande versCommande(CreerHerosRequest requete) {
+        Requetes.exiger(requete.name, "Le nom est obligatoire.");
+        Requetes.exiger(requete.species, "L'espèce est obligatoire.");
+        Requetes.exiger(requete.heroClass, "La classe est obligatoire.");
+        CreerHerosRequest.AbilitiesRequest scores =
+                Requetes.exiger(requete.abilities, "Les six caractéristiques sont obligatoires.");
+        return new CreerHerosCommande(requete.name, requete.species, requete.heroClass,
+                score(scores.strength, "strength"),
+                score(scores.dexterity, "dexterity"),
+                score(scores.constitution, "constitution"),
+                score(scores.intelligence, "intelligence"),
+                score(scores.wisdom, "wisdom"),
+                score(scores.charisma, "charisma"));
     }
 
-    private static <T> T exiger(T valeur, String champ) {
-        if (valeur == null) {
-            throw new RequeteInvalideException(champ.contains(" ") ? champ : "Champ obligatoire : " + champ);
-        }
-        return valeur;
+    private static int score(Integer valeur, String champ) {
+        return Requetes.exiger(valeur, "Champ obligatoire : " + champ);
     }
 }

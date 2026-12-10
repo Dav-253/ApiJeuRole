@@ -7,10 +7,8 @@ import jakarta.ws.rs.Priorities;
 import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
 import jakarta.ws.rs.core.HttpHeaders;
-import jakarta.ws.rs.core.SecurityContext;
 import jakarta.ws.rs.ext.Provider;
 
-import java.security.Principal;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -33,28 +31,7 @@ public class AuthentificationFilter implements ContainerRequestFilter {
         UUID joueurId = extraireJeton(requete.getHeaderString(HttpHeaders.AUTHORIZATION))
                 .flatMap(gestionJetons::trouverJoueur)
                 .orElseThrow(NonAuthentifieException::new);
-
-        requete.setSecurityContext(new SecurityContext() {
-            @Override
-            public Principal getUserPrincipal() {
-                return joueurId::toString;
-            }
-
-            @Override
-            public boolean isUserInRole(String role) {
-                return false;
-            }
-
-            @Override
-            public boolean isSecure() {
-                return false;
-            }
-
-            @Override
-            public String getAuthenticationScheme() {
-                return "Bearer";
-            }
-        });
+        requete.setSecurityContext(new ContexteJoueur(joueurId));
     }
 
     static boolean estRoutePublique(String methode, String chemin) {
