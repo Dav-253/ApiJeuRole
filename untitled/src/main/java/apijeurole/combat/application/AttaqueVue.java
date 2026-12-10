@@ -1,7 +1,6 @@
 package apijeurole.combat.application;
 
 import apijeurole.combat.domain.IssueAttaque;
-import apijeurole.heros.domain.equipement.Equipement;
 
 import java.util.UUID;
 
@@ -17,5 +16,8 @@ public record AttaqueVue(
         int pvMaxCible,
         boolean cibleEliminee,
         int experienceGagnee,
-        Equipement objetGagne,
-        boolean partieTerminee) {}
+        ObjetGagne objetGagne,
+        boolean partieTerminee) {
+
+    public record ObjetGagne(String id, String nom) {}
+}

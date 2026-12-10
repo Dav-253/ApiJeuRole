@@ -41,8 +41,16 @@ class CreerHerosTest {
         return m;
     }
 
-    private Heros thorin() {
+    private HerosVue creerThorin() {
         return service.creerHeros(joueur, "Thorin", "DWARF", "WARRIOR", scores(15, 12, 14, 8, 10, 10));
+    }
+
+    private Heros thorin() {
+        return entite(creerThorin());
+    }
+
+    private Heros entite(HerosVue vue) {
+        return repository.trouverParId(vue.id()).orElseThrow();
     }
 
     private static String code(Runnable action) {
@@ -51,7 +59,7 @@ class CreerHerosTest {
 
     @Test
     void thorin_le_nain_guerrier_correspond_a_l_exemple_de_la_story() {
-        HeroSheetResponse fiche = HeroSheetResponse.de(thorin());
+        HeroSheetResponse fiche = HeroSheetResponse.de(creerThorin());
         assertEquals("Thorin", fiche.name());
         assertEquals("DWARF", fiche.species());
         assertEquals("WARRIOR", fiche.heroClass());
@@ -71,7 +79,7 @@ class CreerHerosTest {
 
     @Test
     void l_equipement_de_depart_du_guerrier_est_equipe_et_range_dans_l_inventaire() {
-        HeroSheetResponse fiche = HeroSheetResponse.de(thorin());
+        HeroSheetResponse fiche = HeroSheetResponse.de(creerThorin());
         assertEquals("longsword", fiche.weapon().id());
         assertEquals("Épée longue", fiche.weapon().name());
         assertEquals("chain-mail", fiche.armor().id());
@@ -80,7 +88,7 @@ class CreerHerosTest {
 
     @Test
     void l_equipement_de_depart_du_rodeur_est_un_arc_et_une_armure_de_cuir() {
-        Heros rodeur = service.creerHeros(joueur, "Jean Pierre", "HUMAN", "RANGER", scores(10, 14, 12, 10, 10, 10));
+        Heros rodeur = entite(service.creerHeros(joueur, "Jean Pierre", "HUMAN", "RANGER", scores(10, 14, 12, 10, 10, 10)));
         assertEquals("bow", rodeur.getArmeEquipee().orElseThrow().id());
         assertEquals("leather-armor", rodeur.getArmureEquipee().orElseThrow().id());
         assertEquals(2, rodeur.getInventaire().size());
@@ -98,7 +106,7 @@ class CreerHerosTest {
     @Test
     void les_noms_valides_sont_acceptes_y_compris_accentues_et_avec_espace() {
         for (String nom : List.of("Jean Pierre", "Éowyn", "Al", "Ab")) {
-            assertEquals(nom, service.creerHeros(joueur, nom, "HUMAN", "WARRIOR", scores(10, 10, 10, 10, 10, 10)).getNom());
+            assertEquals(nom, entite(service.creerHeros(joueur, nom, "HUMAN", "WARRIOR", scores(10, 10, 10, 10, 10, 10))).getNom());
         }
     }
 
@@ -138,41 +146,41 @@ class CreerHerosTest {
 
     @Test
     void les_bornes_3_et_18_sont_acceptees_et_le_total_n_est_pas_limite() {
-        Heros h = service.creerHeros(joueur, "Gimli", "HUMAN", "WARRIOR", scores(18, 18, 18, 18, 18, 18));
+        Heros h = entite(service.creerHeros(joueur, "Gimli", "HUMAN", "WARRIOR", scores(18, 18, 18, 18, 18, 18)));
         assertEquals(19, h.getCaracteristiques(TypeCaracteristique.FORCE));
         service.creerHeros(joueur, "Frodon", "HUMAN", "WARRIOR", scores(3, 3, 3, 3, 3, 3));
     }
 
     @Test
     void une_caracteristique_ne_depasse_jamais_20() {
-        Heros h = service.creerHeros(joueur, "Gror", "ORC", "WARRIOR", scores(18, 10, 18, 10, 10, 10));
+        Heros h = entite(service.creerHeros(joueur, "Gror", "ORC", "WARRIOR", scores(18, 10, 18, 10, 10, 10)));
         assertEquals(20, h.getCaracteristiques(TypeCaracteristique.FORCE));
-        Heros h2 = service.creerHeros(joueur, "Hamm", "DWARF", "WARRIOR", scores(18, 10, 18, 10, 10, 10));
+        Heros h2 = entite(service.creerHeros(joueur, "Hamm", "DWARF", "WARRIOR", scores(18, 10, 18, 10, 10, 10)));
         assertEquals(20, h2.getCaracteristiques(TypeCaracteristique.CONSTITUTION));
     }
 
     @Test
     void la_penalite_de_l_orc_peut_descendre_l_intelligence_a_2() {
-        Heros orc = service.creerHeros(joueur, "Urk", "ORC", "WARRIOR", scores(10, 10, 10, 3, 10, 10));
+        Heros orc = entite(service.creerHeros(joueur, "Urk", "ORC", "WARRIOR", scores(10, 10, 10, 3, 10, 10)));
         assertEquals(2, orc.getCaracteristiques(TypeCaracteristique.INTELLIGENCE));
         assertEquals(-4, orc.getModificateur(TypeCaracteristique.INTELLIGENCE));
     }
 
     @Test
     void les_modificateurs_arrondissent_vers_le_bas() {
-        Heros h = service.creerHeros(joueur, "Nora", "HUMAN", "WARRIOR", scores(15, 8, 3, 10, 10, 10));
+        Heros h = entite(service.creerHeros(joueur, "Nora", "HUMAN", "WARRIOR", scores(15, 8, 3, 10, 10, 10)));
 
         assertEquals(3, h.getModificateur(TypeCaracteristique.FORCE));
         assertEquals(-1, h.getModificateur(TypeCaracteristique.DEXTERITE));
         assertEquals(-3, h.getModificateur(TypeCaracteristique.CONSTITUTION));
         assertEquals(0, h.getModificateur(TypeCaracteristique.INTELLIGENCE));
-        Heros orc = service.creerHeros(joueur, "Urka", "ORC", "WARRIOR", scores(10, 10, 10, 3, 10, 10));
+        Heros orc = entite(service.creerHeros(joueur, "Urka", "ORC", "WARRIOR", scores(10, 10, 10, 3, 10, 10)));
         assertEquals(-4, orc.getModificateur(TypeCaracteristique.INTELLIGENCE));
     }
 
     @Test
     void les_pv_maximum_ne_descendent_jamais_sous_1() {
-        Heros elfe = service.creerHeros(joueur, "Faible", "ELF", "RANGER", scores(10, 10, 3, 10, 10, 10));
+        Heros elfe = entite(service.creerHeros(joueur, "Faible", "ELF", "RANGER", scores(10, 10, 3, 10, 10, 10)));
         assertEquals(6, elfe.getPvMax());
         assertEquals(elfe.getPvMax(), elfe.getPvActuel());
     }

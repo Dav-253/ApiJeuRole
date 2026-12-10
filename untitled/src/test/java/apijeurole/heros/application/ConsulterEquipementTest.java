@@ -26,9 +26,9 @@ class ConsulterEquipementTest {
 
     @Test
     void le_detail_montre_les_memes_informations_que_le_catalogue() {
-        Equipement mailles = service.consulter("chain-mail");
+        EquipementVue mailles = service.consulter("chain-mail");
         assertEquals("Armure de mailles", mailles.nom());
-        assertEquals("ARMOR", mailles.type().name());
+        assertEquals("ARMOR", mailles.type());
 
         EquipementResponse.ArmureResponse reponse = (EquipementResponse.ArmureResponse) ressource.consulter("chain-mail");
         assertEquals("chain-mail", reponse.id());

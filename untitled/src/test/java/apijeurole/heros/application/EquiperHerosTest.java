@@ -18,21 +18,27 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class EquiperHerosTest {
+    private InMemoryHerosRepository repository;
     private HerosService service;
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
     private Heros thorin;
     private Heros eldrin;
 
+    private Heros entite(HerosVue vue) {
+        return repository.trouverParId(vue.id()).orElseThrow();
+    }
+
     @BeforeEach
     void preparer() {
-        service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement(), new DesAleatoires());
+        repository = new InMemoryHerosRepository();
+        service = new HerosService(repository, new InMemoryCatalogueEquipement(), new DesAleatoires());
         Map<TypeCaracteristique, Integer> m = new EnumMap<>(TypeCaracteristique.class);
         for (TypeCaracteristique t : TypeCaracteristique.values()) {
             m.put(t, 12);
         }
-        thorin = service.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", m);
-        eldrin = service.creerHeros(aria, "Eldrin", "ELF", "RANGER", m);
+        thorin = entite(service.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", m));
+        eldrin = entite(service.creerHeros(aria, "Eldrin", "ELF", "RANGER", m));
     }
 
     private ErreurMetier erreur(Runnable action) {
@@ -42,7 +48,7 @@ class EquiperHerosTest {
     @Test
     void equiper_une_arme_possedee_remplace_l_arme_portee_qui_reste_dans_l_inventaire() {
         service.ajouterALInventaire(aria, thorin.getId(), "dagger");
-        Heros heros = service.equiperArme(aria, thorin.getId(), "dagger");
+        Heros heros = entite(service.equiperArme(aria, thorin.getId(), "dagger"));
         assertEquals("dagger", heros.getArmeEquipee().orElseThrow().id());
         assertEquals(3, heros.getInventaire().size());
         assertEquals(1, heros.getInventaire().stream().filter(e -> e.id().equals("longsword")).count());
@@ -59,7 +65,7 @@ class EquiperHerosTest {
 
     @Test
     void equiper_l_objet_deja_porte_ne_change_rien_et_n_est_pas_une_erreur() {
-        Heros heros = service.equiperArme(aria, thorin.getId(), "longsword");
+        Heros heros = entite(service.equiperArme(aria, thorin.getId(), "longsword"));
         assertEquals("longsword", heros.getArmeEquipee().orElseThrow().id());
         assertEquals(2, heros.getInventaire().size());
     }
@@ -90,18 +96,18 @@ class EquiperHerosTest {
     void le_rodeur_peut_utiliser_arc_dague_epee_longue_et_cuir() {
         for (String id : new String[]{"dagger", "longsword"}) {
             service.ajouterALInventaire(aria, eldrin.getId(), id);
-            assertEquals(id, service.equiperArme(aria, eldrin.getId(), id).getArmeEquipee().orElseThrow().id());
+            assertEquals(id, entite(service.equiperArme(aria, eldrin.getId(), id)).getArmeEquipee().orElseThrow().id());
         }
-        assertEquals("bow", service.equiperArme(aria, eldrin.getId(), "bow").getArmeEquipee().orElseThrow().id());
+        assertEquals("bow", entite(service.equiperArme(aria, eldrin.getId(), "bow")).getArmeEquipee().orElseThrow().id());
         assertEquals("leather-armor",
-                service.equiperArmure(aria, eldrin.getId(), "leather-armor").getArmureEquipee().orElseThrow().id());
+                entite(service.equiperArmure(aria, eldrin.getId(), "leather-armor")).getArmureEquipee().orElseThrow().id());
     }
 
     @Test
     void le_guerrier_peut_utiliser_toutes_les_armes_sauf_l_arc() {
         for (String id : new String[]{"axe", "mace", "dagger", "staff"}) {
             service.ajouterALInventaire(aria, thorin.getId(), id);
-            assertEquals(id, service.equiperArme(aria, thorin.getId(), id).getArmeEquipee().orElseThrow().id());
+            assertEquals(id, entite(service.equiperArme(aria, thorin.getId(), id)).getArmeEquipee().orElseThrow().id());
         }
     }
 

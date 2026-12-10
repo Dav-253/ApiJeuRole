@@ -19,19 +19,25 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class AjouterInventaireTest {
+    private InMemoryHerosRepository repository;
     private HerosService service;
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
     private Heros thorin;
 
+    private Heros entite(HerosVue vue) {
+        return repository.trouverParId(vue.id()).orElseThrow();
+    }
+
     @BeforeEach
     void preparer() {
-        service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement(), new DesAleatoires());
+        repository = new InMemoryHerosRepository();
+        service = new HerosService(repository, new InMemoryCatalogueEquipement(), new DesAleatoires());
         Map<TypeCaracteristique, Integer> m = new EnumMap<>(TypeCaracteristique.class);
         for (TypeCaracteristique t : TypeCaracteristique.values()) {
             m.put(t, 12);
         }
-        thorin = service.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", m);
+        thorin = entite(service.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", m));
     }
 
     private static String code(Runnable action) {
@@ -40,7 +46,7 @@ class AjouterInventaireTest {
 
     @Test
     void l_objet_est_ajoute_sans_etre_equipe() {
-        Heros heros = service.ajouterALInventaire(aria, thorin.getId(), "axe");
+        Heros heros = entite(service.ajouterALInventaire(aria, thorin.getId(), "axe"));
         assertEquals(List.of("longsword", "chain-mail", "axe"), heros.getInventaire().stream().map(Equipement::id).toList());
         assertEquals("longsword", heros.getArmeEquipee().orElseThrow().id());
     }

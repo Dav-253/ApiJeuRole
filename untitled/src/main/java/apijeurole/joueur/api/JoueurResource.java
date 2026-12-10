@@ -5,7 +5,7 @@ import apijeurole.commun.domain.RequeteInvalideException;
 import apijeurole.joueur.api.dto.InscriptionRequest;
 import apijeurole.joueur.api.dto.JoueurResponse;
 import apijeurole.joueur.application.JoueurService;
-import apijeurole.joueur.domain.Joueur;
+import apijeurole.joueur.application.JoueurVue;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
@@ -35,8 +35,8 @@ public class JoueurResource {
         if (requete == null) {
             throw new RequeteInvalideException("Le corps de la requête est obligatoire.");
         }
-        Joueur joueur = joueurService.inscrire(requete.pseudonym, requete.email, requete.password);
-        return Response.created(URI.create("/players/" + joueur.getId()))
+        JoueurVue joueur = joueurService.inscrire(requete.pseudonym, requete.email, requete.password);
+        return Response.created(URI.create("/players/" + joueur.id()))
                 .entity(JoueurResponse.de(joueur))
                 .build();
     }
@@ -44,7 +44,7 @@ public class JoueurResource {
     @GET
     @Path("{playerId}")
     public Response consulterProfil(@PathParam("playerId") UUID playerId, @Context SecurityContext contexte) {
-        Joueur joueur = joueurService.consulterProfil(Authentification.joueurId(contexte), playerId);
+        JoueurVue joueur = joueurService.consulterProfil(Authentification.joueurId(contexte), playerId);
         return Response.ok(JoueurResponse.de(joueur)).build();
     }
 }

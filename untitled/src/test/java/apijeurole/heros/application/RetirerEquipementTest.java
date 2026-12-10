@@ -20,47 +20,53 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RetirerEquipementTest {
+    private InMemoryHerosRepository repository;
     private HerosService service;
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
     private Heros thorin;
 
+    private Heros entite(HerosVue vue) {
+        return repository.trouverParId(vue.id()).orElseThrow();
+    }
+
     @BeforeEach
     void preparer() {
-        service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement(), new DesAleatoires());
+        repository = new InMemoryHerosRepository();
+        service = new HerosService(repository, new InMemoryCatalogueEquipement(), new DesAleatoires());
         Map<TypeCaracteristique, Integer> m = new EnumMap<>(TypeCaracteristique.class);
         for (TypeCaracteristique t : TypeCaracteristique.values()) {
             m.put(t, 14);
         }
-        thorin = service.creerHeros(aria, "Thorin", "HUMAN", "WARRIOR", m);
+        thorin = entite(service.creerHeros(aria, "Thorin", "HUMAN", "WARRIOR", m));
     }
 
     @Test
     void l_arme_retiree_reste_dans_l_inventaire() {
-        Heros heros = service.retirerArme(aria, thorin.getId());
+        Heros heros = entite(service.retirerArme(aria, thorin.getId()));
         assertTrue(heros.getArmeEquipee().isEmpty());
         assertEquals(2, heros.getInventaire().size());
-        assertNull(HeroSheetResponse.de(heros).weapon());
+        assertNull(heros.getArmeEquipee().orElse(null));
     }
 
     @Test
     void l_armure_retiree_reste_dans_l_inventaire_et_la_classe_d_armure_devient_10_plus_dexterite() {
         assertEquals(16, thorin.getClasseArmure());
-        Heros heros = service.retirerArmure(aria, thorin.getId());
+        Heros heros = entite(service.retirerArmure(aria, thorin.getId()));
         assertTrue(heros.getArmureEquipee().isEmpty());
         assertEquals(2, heros.getInventaire().size());
 
         assertEquals(12, heros.getClasseArmure());
-        assertNull(HeroSheetResponse.de(heros).armor());
+        assertNull(heros.getArmureEquipee().orElse(null));
     }
 
     @Test
     void retirer_ce_qui_n_est_pas_porte_ne_change_rien_et_n_est_pas_une_erreur() {
         service.retirerArme(aria, thorin.getId());
-        Heros heros = service.retirerArme(aria, thorin.getId());
+        Heros heros = entite(service.retirerArme(aria, thorin.getId()));
         assertTrue(heros.getArmeEquipee().isEmpty());
         service.retirerArmure(aria, thorin.getId());
-        assertTrue(service.retirerArmure(aria, thorin.getId()).getArmureEquipee().isEmpty());
+        assertTrue(entite(service.retirerArmure(aria, thorin.getId())).getArmureEquipee().isEmpty());
         assertEquals(2, heros.getInventaire().size());
     }
 
@@ -68,7 +74,7 @@ class RetirerEquipementTest {
     void on_peut_reequiper_l_objet_retire() {
         service.retirerArme(aria, thorin.getId());
         assertEquals("longsword",
-                service.equiperArme(aria, thorin.getId(), "longsword").getArmeEquipee().orElseThrow().id());
+                entite(service.equiperArme(aria, thorin.getId(), "longsword")).getArmeEquipee().orElseThrow().id());
     }
 
     @Test

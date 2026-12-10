@@ -2,6 +2,7 @@ package apijeurole.heros.domain;
 
 import apijeurole.commun.infrastructure.DesAleatoires;
 import apijeurole.heros.application.HerosService;
+import apijeurole.heros.application.HerosVue;
 import apijeurole.heros.domain.caracteristique.TypeCaracteristique;
 import apijeurole.heros.infrastructure.InMemoryCatalogueEquipement;
 import apijeurole.heros.infrastructure.InMemoryHerosRepository;
@@ -15,12 +16,18 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ExperienceNiveauxTest {
+    private InMemoryHerosRepository repository;
     private HerosService service;
     private final UUID joueur = UUID.randomUUID();
 
+    private Heros entite(HerosVue vue) {
+        return repository.trouverParId(vue.id()).orElseThrow();
+    }
+
     @BeforeEach
     void preparer() {
-        service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement(), new DesAleatoires());
+        repository = new InMemoryHerosRepository();
+        service = new HerosService(repository, new InMemoryCatalogueEquipement(), new DesAleatoires());
     }
 
     private Heros thorin() {
@@ -31,7 +38,7 @@ class ExperienceNiveauxTest {
         m.put(TypeCaracteristique.INTELLIGENCE, 8);
         m.put(TypeCaracteristique.SAGESSE, 10);
         m.put(TypeCaracteristique.CHARISME, 10);
-        return service.creerHeros(joueur, "Thorin", "DWARF", "WARRIOR", m);
+        return entite(service.creerHeros(joueur, "Thorin", "DWARF", "WARRIOR", m));
     }
 
     private Heros heros(String nom, String espece, String classe, int constitution) {
@@ -40,7 +47,7 @@ class ExperienceNiveauxTest {
             m.put(t, 10);
         }
         m.put(TypeCaracteristique.CONSTITUTION, constitution);
-        return service.creerHeros(joueur, nom, espece, classe, m);
+        return entite(service.creerHeros(joueur, nom, espece, classe, m));
     }
 
     @Test

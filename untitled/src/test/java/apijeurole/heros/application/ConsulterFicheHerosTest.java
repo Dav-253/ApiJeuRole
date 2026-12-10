@@ -19,14 +19,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ConsulterFicheHerosTest {
+    private InMemoryHerosRepository repository;
     private HerosService service;
     private final UUID aria = UUID.randomUUID();
     private final UUID bram = UUID.randomUUID();
     private Heros thorin;
 
+    private Heros entite(HerosVue vue) {
+        return repository.trouverParId(vue.id()).orElseThrow();
+    }
+
     @BeforeEach
     void preparer() {
-        service = new HerosService(new InMemoryHerosRepository(), new InMemoryCatalogueEquipement(), new DesAleatoires());
+        repository = new InMemoryHerosRepository();
+        service = new HerosService(repository, new InMemoryCatalogueEquipement(), new DesAleatoires());
         Map<TypeCaracteristique, Integer> m = new EnumMap<>(TypeCaracteristique.class);
         m.put(TypeCaracteristique.FORCE, 15);
         m.put(TypeCaracteristique.DEXTERITE, 12);
@@ -34,7 +40,7 @@ class ConsulterFicheHerosTest {
         m.put(TypeCaracteristique.INTELLIGENCE, 8);
         m.put(TypeCaracteristique.SAGESSE, 10);
         m.put(TypeCaracteristique.CHARISME, 10);
-        thorin = service.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", m);
+        thorin = entite(service.creerHeros(aria, "Thorin", "DWARF", "WARRIOR", m));
     }
 
     @Test
@@ -53,7 +59,7 @@ class ConsulterFicheHerosTest {
 
     @Test
     void la_fiche_reflete_l_etat_reel_du_heros() {
-        assertEquals(15, service.consulterHeros(aria, thorin.getId()).getPvActuel());
+        assertEquals(15, service.consulterHeros(aria, thorin.getId()).pointsVie().actuels());
     }
 
     @Test

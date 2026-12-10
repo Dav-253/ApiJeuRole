@@ -21,7 +21,7 @@ public class JoueurService {
         this.gestionJetons = gestionJetons;
     }
 
-    public Joueur inscrire(String pseudonyme, String courriel, String motDePasse) {
+    public JoueurVue inscrire(String pseudonyme, String courriel, String motDePasse) {
         exiger(pseudonyme, "Le pseudonyme est obligatoire.");
         exiger(courriel, "Le courriel est obligatoire.");
         exiger(motDePasse, "Le mot de passe est obligatoire.");
@@ -31,7 +31,7 @@ public class JoueurService {
 
         Joueur joueur = new Joueur(UUID.randomUUID(), pseudonyme, courriel, passwordHasher.hacher(motDePasse));
         joueurRepository.save(joueur);
-        return joueur;
+        return versVue(joueur);
     }
 
     public SessionOuverte connecter(String courriel, String motDePasse) {
@@ -45,13 +45,17 @@ public class JoueurService {
         return new SessionOuverte(joueur.getId(), gestionJetons.creerJeton(joueur.getId()));
     }
 
-    public Joueur consulterProfil(UUID joueurAuthentifieId, UUID joueurDemandeId) {
+    public JoueurVue consulterProfil(UUID joueurAuthentifieId, UUID joueurDemandeId) {
         Joueur joueur = joueurRepository.findById(joueurDemandeId)
                 .orElseThrow(() -> new JoueurIntrouvableException(joueurDemandeId));
         if (!joueur.getId().equals(joueurAuthentifieId)) {
             throw new ActionInterditeException("Vous ne pouvez consulter que votre propre profil.");
         }
-        return joueur;
+        return versVue(joueur);
+    }
+
+    private static JoueurVue versVue(Joueur joueur) {
+        return new JoueurVue(joueur.getId(), joueur.getPseudonyme(), joueur.getCourriel());
     }
 
     static void exiger(String valeur, String message) {
