@@ -37,7 +37,7 @@ public class Main {
         System.out.println("Ctrl+C pour arrêter.");
     }
 
-    
+
     public static HttpServer demarrer(int port) {
         ResourceConfig config = new ResourceConfig();
         JoueurRepository joueurRepository = new InMemoryJoueurRepository();

@@ -1,5 +1,6 @@
 package apijeurole.heros.domain;
 
+import apijeurole.commun.util.LanceurDes;
 import apijeurole.heros.domain.autre.Niveau;
 import apijeurole.heros.domain.autre.Nom;
 import apijeurole.heros.domain.autre.PointVie;
@@ -10,9 +11,12 @@ import apijeurole.heros.domain.equipement.Arme;
 import apijeurole.heros.domain.equipement.Armure;
 import apijeurole.heros.domain.equipement.Equipement;
 import apijeurole.heros.domain.equipement.Inventaire;
+import apijeurole.heros.domain.equipement.PotionSoin;
 import apijeurole.heros.domain.espece.Espece;
 import apijeurole.heros.domain.exception.EquipementNonPermisException;
+import apijeurole.heros.domain.exception.HerosHorsCombatException;
 import apijeurole.heros.domain.exception.ObjetNonPossedeException;
+import apijeurole.heros.domain.exception.ObjetNonUtilisableException;
 
 import java.util.List;
 import java.util.Objects;
@@ -144,6 +148,37 @@ public class Heros {
     public Optional<Arme> getArmeEquipee() { return Optional.ofNullable(armeEquipee); }
 
     public Optional<Armure> getArmureEquipee() { return Optional.ofNullable(armureEquipee); }
+
+    /**
+     * H6 : utilise un équipement. Seule la potion de soin s'utilise ; une arme ou une armure ne s'utilise pas.
+     * Un héros éliminé (0 point de vie, donc dans une partie en cours) ne peut rien utiliser.
+     *
+     * @return les points de vie réellement récupérés
+     */
+    public int utiliser(Equipement equipement, LanceurDes lanceur) {
+        if (estHorsCombat()) {
+            throw new HerosHorsCombatException();
+        }
+        verifierPossede(equipement);
+        if (!(equipement instanceof PotionSoin potion)) {
+            throw new ObjetNonUtilisableException("Une arme ou une armure ne s'utilise pas : " + equipement.id());
+        }
+        return boire(potion, lanceur);
+    }
+
+    /**
+     * H6 : boit une potion de soin de l'inventaire. Le soin ne dépasse jamais les points de vie maximum (le surplus
+     * est perdu) et la potion disparaît de l'inventaire dans tous les cas.
+     *
+     * @return les points de vie réellement récupérés
+     * @throws ObjetNonPossedeException ITEM_NOT_IN_INVENTORY si le héros ne possède pas la potion
+     */
+    public int boire(PotionSoin potion, LanceurDes lanceur) {
+        verifierPossede(potion);
+        int soin = potion.lancerSoin(lanceur);
+        inventaire.retirerUnExemplaire(potion.id());
+        return pvHeros.guerrir(soin);
+    }
 
     /** L'arme portée, ou les poings sans arme (H8, H9). */
     public Arme getArmeDeCombat() {
