@@ -256,3 +256,19 @@ Technologies : Jersey 3.1.5, Grizzly, JSON-B, Argon2 (`argon2-jvm`), JUnit 5, Tr
    Ne pas committer les fichiers de configuration d'IntelliJ (`.idea/`, `*.iml`).
 4. Committer avec un message du genre `feat(lobby): rejoindre un lobby (L3)`, puis pousser.
 5. Ouvrir une pull request **vers `develop`** (pas `main`), avec `Closes #<numéro de l'issue>` dans la description.
+
+## Équipe
+
+Ce projet a été réalisé en équipe de cinq personnes dans le cadre du cours 420-310-MV au Cégep Marie-Victorin.
+
+| Membre | Profil GitHub |
+|---|---|
+| Davide Cipolla | [@dav-cip](https://github.com/dav-cip) |
+| Cyberb101 | [@cyberb101](https://github.com/cyberb101) |
+| Anes Mohamed Mahgoun | [@dzlakaza](https://github.com/dzlakaza) |
+| Mohammad Nasr Hasmi | [@mohammadnasrhasmi-beep](https://github.com/mohammadnasrhasmi-beep) |
+| Danley Philippe | [@danley2332](https://github.com/danley2332) |
+
+## Outils d'intelligence artificielle
+
+- **Claude (Anthropic)** — Assistant IA ayant contribué au développement, à la refactorisation, à la rédaction et à l'amélioration du code. [Profil GitHub](https://github.com/claude).
