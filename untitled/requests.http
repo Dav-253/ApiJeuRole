@@ -1,0 +1,130 @@
+### J1 — créer un compte
+POST http://localhost:8080/players
+Content-Type: application/json
+
+{ "pseudonym": "Aria", "email": "aria@mail.com", "password": "dragon-2026" }
+
+### J2 — se connecter (copier le token et le playerId dans les variables ci-dessous)
+POST http://localhost:8080/sessions
+Content-Type: application/json
+
+{ "email": "aria@mail.com", "password": "dragon-2026" }
+
+### Variables à remplacer
+@token = COLLER_LE_TOKEN
+@playerId = COLLER_LE_PLAYER_ID
+
+### J3 — consulter son profil
+GET http://localhost:8080/players/{{playerId}}
+Authorization: Bearer {{token}}
+
+### L1 — créer un lobby
+POST http://localhost:8080/lobbies
+Authorization: Bearer {{token}}
+
+### L2 — lister les lobbys
+GET http://localhost:8080/lobbies
+Authorization: Bearer {{token}}
+
+### Variable
+@lobbyId = COLLER_LE_LOBBY_ID
+
+### L2 — détail d'un lobby
+GET http://localhost:8080/lobbies/{{lobbyId}}
+Authorization: Bearer {{token}}
+
+### Variable
+@heroId = COLLER_LE_HERO_ID
+
+### L5 — sélectionner un héros
+PUT http://localhost:8080/lobbies/{{lobbyId}}/players/{{playerId}}/hero
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "heroId": "{{heroId}}" }
+
+### L6 — lancer la partie
+POST http://localhost:8080/lobbies/{{lobbyId}}/game
+Authorization: Bearer {{token}}
+
+### L4 — quitter le lobby
+DELETE http://localhost:8080/lobbies/{{lobbyId}}/players/{{playerId}}
+Authorization: Bearer {{token}}
+
+### E1 — consulter le catalogue d'équipement
+GET http://localhost:8080/equipment
+Authorization: Bearer {{token}}
+
+### E2 — consulter un équipement
+GET http://localhost:8080/equipment/chain-mail
+Authorization: Bearer {{token}}
+
+### H1 — créer un héros
+POST http://localhost:8080/heroes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Thorin", "species": "DWARF", "heroClass": "WARRIOR",
+  "abilities": { "strength": 15, "dexterity": 12, "constitution": 14,
+    "intelligence": 8, "wisdom": 10, "charisma": 10 } }
+
+### H2 — consulter ses héros
+GET http://localhost:8080/heroes
+Authorization: Bearer {{token}}
+
+### H3 — consulter la fiche d'un héros
+GET http://localhost:8080/heroes/{{heroId}}
+Authorization: Bearer {{token}}
+
+### H10 — ajouter un objet à l'inventaire
+POST http://localhost:8080/heroes/{{heroId}}/inventory
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "equipmentId": "axe" }
+
+### H7 — équiper une arme
+PUT http://localhost:8080/heroes/{{heroId}}/weapon
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "equipmentId": "dagger" }
+
+### H7 — équiper une armure
+PUT http://localhost:8080/heroes/{{heroId}}/armor
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "equipmentId": "leather-armor" }
+
+### H8 — retirer l'arme
+DELETE http://localhost:8080/heroes/{{heroId}}/weapon
+Authorization: Bearer {{token}}
+
+### H8 — retirer l'armure
+DELETE http://localhost:8080/heroes/{{heroId}}/armor
+Authorization: Bearer {{token}}
+
+### P3 — lancer la partie avec un seul joueur => 409 NOT_ENOUGH_PLAYERS (voir la requête L6)
+
+### P2 — consulter une partie
+@gameId = COLLER_LE_GAME_ID
+GET http://localhost:8080/games/{{gameId}}
+Authorization: Bearer {{token}}
+
+### P1 — la réponse du lancement (L6) a la même forme que GET /games/{id} (P2)
+
+### H9 (+ H4) — attaquer un autre héros de sa partie
+@targetHeroId = COLLER_LE_HERO_ID_DE_LA_CIBLE
+POST http://localhost:8080/heroes/{{heroId}}/attacks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "targetHeroId": "{{targetHeroId}}" }
+
+### H6 — boire une potion de soin
+POST http://localhost:8080/heroes/{{heroId}}/item-uses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "equipmentId": "healing-potion" }
