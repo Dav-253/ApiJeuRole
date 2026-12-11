@@ -200,7 +200,8 @@ Le projet est découpé en **modules métier**, chacun organisé en couches :
 
 ```
 untitled/src/main/java/apijeurole/
-├── Main.java        démarre Grizzly et assemble les modules
+├── Main.java        démarre le serveur Grizzly
+├── config/          assemblage de l'application : installers des modules et injection des dépendances
 ├── commun/          erreurs métier, mapping HTTP, authentification, dés
 ├── joueur/          comptes, sessions et jetons
 ├── heros/           héros, équipement, inventaire, expérience
@@ -213,18 +214,23 @@ Chaque module suit la même structure :
 
 | Couche | Rôle |
 |---|---|
-| `api` | Ressources REST (Jersey), requêtes et réponses JSON |
-| `application` | Services et cas d'utilisation |
-| `domain` | Règles métier, entités et exceptions, sans dépendance technique |
-| `infrastructure` | Dépôts en mémoire et adaptateurs |
+| `api` | Ressources REST (Jersey) : reçoivent la requête HTTP, valident sa forme, appellent l'application et renvoient la réponse |
+| `api/dto` | Requêtes et réponses JSON (la structure exacte échangée avec l'extérieur) |
+| `application` | Services et cas d'utilisation : orchestrent le dépôt et le domaine, et renvoient des vues (jamais les entités) |
+| `domain` | Entités, objets de valeur, règles métier et ports (interfaces des dépôts), sans aucune dépendance technique |
+| `domain/exception` | Erreurs métier du module |
+| `infrastructure` | Implémentations techniques : dépôts en mémoire, hachage Argon2, générateur de dés |
+
+Règles de dépendance : `api` → `application` → `domain`, et `infrastructure` → `domain`. Le domaine n'importe ni Jersey, ni l'API, ni l'infrastructure. Seul `config` connaît toutes les couches pour les relier.
 
 Choix de conception :
 
-- **Un `Installer` par module** (`JoueurInstaller`, `HerosInstaller`…) enregistre ses ressources dans Jersey ; `Main` ne fait que les assembler.
+- **Un `Installer` par module** (dans `config/`) enregistre ses ressources dans Jersey ; `ConfigurationApplication` les assemble.
 - **Erreurs métier** : toute règle refusée lève une `ErreurMetier` avec une `CategorieErreur`, convertie en statut HTTP par `ErreurMetierMapper`.
-- **Dés injectables** : le port `LanceurDes` (`DesAleatoires` en production) permet de tester les jets avec un dé truqué.
+- **Dés injectables** : le port `LanceurDes` (domaine) est implémenté par `DesAleatoires` (infrastructure) ; les tests y branchent un dé truqué.
 - **Ports et adaptateurs** : les modules `lobby` et `partie` accèdent aux héros par une interface `HerosGateway`, implémentée dans leur couche `infrastructure`.
 - **Stockage en mémoire** (`InMemory…Repository`) : aucune base de données.
+- **Code sans commentaires** : les noms de classes et de méthodes doivent suffire à comprendre le code ; les méthodes restent courtes.
 
 Technologies : Jersey 3.1.5, Grizzly, JSON-B, Argon2 (`argon2-jvm`), JUnit 5, Truth, Mockito, ArchUnit.
 
@@ -246,6 +252,7 @@ Technologies : Jersey 3.1.5, Grizzly, JSON-B, Argon2 (`argon2-jvm`), JUnit 5, Tr
    git switch -c feat/<code-story>-<description>   # ex. feat/l3-rejoindre-lobby
    ```
 2. Coder, puis vérifier que `mvn test` passe.
-3. Ne pas committer les fichiers de configuration d'IntelliJ (`.idea/`, `*.iml`).
+3. Respecter les couches (voir Architecture), ne pas écrire de commentaires et garder les méthodes courtes.
+   Ne pas committer les fichiers de configuration d'IntelliJ (`.idea/`, `*.iml`).
 4. Committer avec un message du genre `feat(lobby): rejoindre un lobby (L3)`, puis pousser.
 5. Ouvrir une pull request **vers `develop`** (pas `main`), avec `Closes #<numéro de l'issue>` dans la description.
