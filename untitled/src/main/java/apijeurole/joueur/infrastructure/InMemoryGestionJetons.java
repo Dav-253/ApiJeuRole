@@ -1,6 +1,6 @@
 package apijeurole.joueur.infrastructure;
 
-import apijeurole.joueur.application.GestionJetons;
+import apijeurole.joueur.domain.GestionJetons;
 
 import java.security.SecureRandom;
 import java.util.Base64;
