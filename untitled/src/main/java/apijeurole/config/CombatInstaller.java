@@ -3,6 +3,7 @@ package apijeurole.config;
 import apijeurole.combat.api.CombatResource;
 import apijeurole.combat.api.FuiteResource;
 import apijeurole.combat.api.GardeResource;
+import apijeurole.combat.api.TirPrecisResource;
 import apijeurole.combat.application.AttaquerService;
 import apijeurole.combat.application.FuirService;
 import apijeurole.combat.application.GardeService;
@@ -28,5 +29,6 @@ public class CombatInstaller {
         resourceConfig.register(new CombatResource(attaquerService));
         resourceConfig.register(new FuiteResource(fuirService));
         resourceConfig.register(new GardeResource(gardeService));
+        resourceConfig.register(new TirPrecisResource(attaquerService));
     }
 }

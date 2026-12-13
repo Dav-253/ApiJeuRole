@@ -136,3 +136,10 @@ Authorization: Bearer {{token}}
 ### O2 — se mettre en garde
 POST http://localhost:8080/heroes/{{heroId}}/guards
 Authorization: Bearer {{token}}
+
+### O3 — tir précis du Rôdeur
+POST http://localhost:8080/heroes/{{heroId}}/precise-shots
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "targetHeroId": "{{targetHeroId}}" }
