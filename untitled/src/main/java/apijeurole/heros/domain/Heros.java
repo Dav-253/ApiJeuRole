@@ -10,6 +10,7 @@ import apijeurole.heros.domain.equipement.Equipement;
 import apijeurole.heros.domain.equipement.Inventaire;
 import apijeurole.heros.domain.equipement.PotionSoin;
 import apijeurole.heros.domain.espece.Espece;
+import apijeurole.heros.domain.exception.DejaEnGardeException;
 import apijeurole.heros.domain.exception.EquipementNonPermisException;
 import apijeurole.heros.domain.exception.HerosHorsCombatException;
 import apijeurole.heros.domain.exception.ObjetNonPossedeException;
@@ -28,6 +29,8 @@ public class Heros {
     public static final int CLASSE_ARMURE_SANS_ARMURE = 10;
 
     public static final int EXPERIENCE_PAR_ELIMINATION = 300;
+
+    public static final int BONUS_CLASSE_ARMURE_EN_GARDE = 2;
 
     private final UUID id;
     private final UUID proprietaireId;
@@ -141,6 +144,19 @@ public class Heros {
         etatDeCombat.fuir();
     }
 
+    public boolean estEnGarde() { return etatDeCombat.enGarde(); }
+
+    public void seMettreEnGarde() {
+        if (estEnGarde()) {
+            throw new DejaEnGardeException();
+        }
+        etatDeCombat.leverLaGarde();
+    }
+
+    public void baisserLaGarde() {
+        etatDeCombat.baisserLaGarde();
+    }
+
     public List<Equipement> getInventaire() { return inventaire.objets(); }
 
     public Optional<Arme> getArmeEquipee() { return Optional.ofNullable(armeEquipee); }
@@ -200,6 +216,10 @@ public class Heros {
     }
 
     public int getClasseArmure() {
+        return classeArmureDeBase() + (estEnGarde() ? BONUS_CLASSE_ARMURE_EN_GARDE : 0);
+    }
+
+    private int classeArmureDeBase() {
         if (armureEquipee == null) {
             return CLASSE_ARMURE_SANS_ARMURE + getModificateur(TypeCaracteristique.DEXTERITE);
         }
