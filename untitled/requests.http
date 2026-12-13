@@ -128,3 +128,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 { "equipmentId": "healing-potion" }
+
+### O1 — fuir le combat
+POST http://localhost:8080/heroes/{{heroId}}/retreats
+Authorization: Bearer {{token}}
