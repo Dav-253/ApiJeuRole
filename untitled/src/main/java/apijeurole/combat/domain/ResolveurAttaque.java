@@ -18,10 +18,14 @@ public class ResolveurAttaque {
     }
 
     public ResultatAttaque resoudre(Heros attaquant, Heros cible) {
+        return resoudre(attaquant, cible, 0);
+    }
+
+    public ResultatAttaque resoudre(Heros attaquant, Heros cible, int bonusAttaque) {
         Arme arme = attaquant.getArmeDeCombat();
         int modificateur = attaquant.getModificateur(arme.caracteristique());
         int jet = lanceur.lancer(1, FACES_DU_DE_D_ATTAQUE);
-        int total = jet + modificateur + BONUS_MAITRISE;
+        int total = jet + modificateur + BONUS_MAITRISE + bonusAttaque;
         int classeArmure = cible.getClasseArmure();
 
         IssueAttaque issue = determinerIssue(jet, total, classeArmure);

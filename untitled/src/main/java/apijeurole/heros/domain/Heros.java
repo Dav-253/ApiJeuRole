@@ -10,6 +10,8 @@ import apijeurole.heros.domain.equipement.Equipement;
 import apijeurole.heros.domain.equipement.Inventaire;
 import apijeurole.heros.domain.equipement.PotionSoin;
 import apijeurole.heros.domain.espece.Espece;
+import apijeurole.heros.domain.exception.CapaciteDejaUtiliseeException;
+import apijeurole.heros.domain.exception.ClasseNonAutoriseeException;
 import apijeurole.heros.domain.exception.DejaEnGardeException;
 import apijeurole.heros.domain.exception.EquipementNonPermisException;
 import apijeurole.heros.domain.exception.HerosHorsCombatException;
@@ -155,6 +157,18 @@ public class Heros {
 
     public void baisserLaGarde() {
         etatDeCombat.baisserLaGarde();
+    }
+
+    public boolean tirPrecisUtilise() { return etatDeCombat.tirPrecisUtilise(); }
+
+    public void preparerTirPrecis() {
+        if (classeHeros != ClasseHeros.RODEUR) {
+            throw new ClasseNonAutoriseeException();
+        }
+        if (tirPrecisUtilise()) {
+            throw new CapaciteDejaUtiliseeException();
+        }
+        etatDeCombat.utiliserTirPrecis();
     }
 
     public List<Equipement> getInventaire() { return inventaire.objets(); }

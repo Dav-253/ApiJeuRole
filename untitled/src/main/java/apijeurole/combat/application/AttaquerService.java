@@ -22,6 +22,8 @@ import java.util.UUID;
 
 public class AttaquerService {
 
+    static final int BONUS_TIR_PRECIS = 5;
+
     private final HerosRepository herosRepository;
     private final PartieRepository partieRepository;
     private final CatalogueEquipement catalogue;
@@ -40,12 +42,21 @@ public class AttaquerService {
     }
 
     public synchronized AttaqueVue attaquer(UUID joueurId, UUID attaquantId, UUID cibleId) {
+        return executer(joueurId, attaquantId, cibleId, false);
+    }
+
+    public synchronized AttaqueVue tirerPrecis(UUID joueurId, UUID attaquantId, UUID cibleId) {
+        return executer(joueurId, attaquantId, cibleId, true);
+    }
+
+    private AttaqueVue executer(UUID joueurId, UUID attaquantId, UUID cibleId, boolean tirPrecis) {
         Heros attaquant = chargeur.duJoueur(joueurId, attaquantId);
         Heros cible = cibleDistincte(attaquantId, cibleId);
         Partie partie = partieCommune(attaquantId, cibleId);
         verifierEnCombat(attaquant, cible);
+        int bonus = tirPrecis ? preparerTirPrecis(attaquant) : 0;
 
-        ResultatAttaque resultat = resolveur.resoudre(attaquant, cible);
+        ResultatAttaque resultat = resolveur.resoudre(attaquant, cible, bonus);
         attaquant.baisserLaGarde();
         cible.baisserLaGarde();
         int pvActuelsCible = cible.getPvActuel();
@@ -58,6 +69,11 @@ public class AttaquerService {
         return new AttaqueVue(attaquantId, cibleId, resultat.jet(), resultat.totalAttaque(),
                 resultat.classeArmureCible(), resultat.issue(), resultat.degats(), pvActuelsCible, pvMaxCible,
                 eliminee, recompense.experience(), recompense.objetGagne(), recompense.partieTerminee());
+    }
+
+    private int preparerTirPrecis(Heros attaquant) {
+        attaquant.preparerTirPrecis();
+        return BONUS_TIR_PRECIS;
     }
 
     private Heros cibleDistincte(UUID attaquantId, UUID cibleId) {
