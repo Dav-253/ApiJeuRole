@@ -46,6 +46,8 @@ public class AttaquerService {
         verifierEnCombat(attaquant, cible);
 
         ResultatAttaque resultat = resolveur.resoudre(attaquant, cible);
+        attaquant.baisserLaGarde();
+        cible.baisserLaGarde();
         int pvActuelsCible = cible.getPvActuel();
         int pvMaxCible = cible.getPvMax();
         boolean eliminee = cible.estHorsCombat();

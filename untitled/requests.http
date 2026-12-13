@@ -132,3 +132,7 @@ Content-Type: application/json
 ### O1 — fuir le combat
 POST http://localhost:8080/heroes/{{heroId}}/retreats
 Authorization: Bearer {{token}}
+
+### O2 — se mettre en garde
+POST http://localhost:8080/heroes/{{heroId}}/guards
+Authorization: Bearer {{token}}
