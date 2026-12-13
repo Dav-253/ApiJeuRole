@@ -69,7 +69,7 @@ Scénario de base :
 3. `POST /heroes` : créer un héros.
 4. `POST /lobbies`, puis `PUT /lobbies/{id}/players/{playerId}/hero` : créer un lobby et y choisir son héros.
 5. Quand au moins 2 joueurs ont chacun choisi un héros : `POST /lobbies/{id}/game` (l'hôte lance la partie).
-6. `POST /heroes/{heroId}/attacks` : attaquer un héros adverse jusqu'à la fin de la partie.
+6. `POST /heroes/{heroId}/attacks` : attaquer un héros adverse jusqu'à la fin de la partie (ou `retreats`, `guards`, `precise-shots` pour fuir, se mettre en garde ou tirer avec précision).
 
 Toutes les routes, sauf `POST /players` et `POST /sessions`, exigent l'en-tête :
 
@@ -110,6 +110,9 @@ Sans jeton valide, la réponse est `401 NOT_AUTHENTICATED`. Le corps et les rép
 | DELETE | `/heroes/{heroId}/armor` | Retirer l'armure | 200 |
 | POST | `/heroes/{heroId}/item-uses` | Boire une potion de soin | 200 |
 | POST | `/heroes/{heroId}/attacks` | Attaquer un autre héros de sa partie | 200 |
+| POST | `/heroes/{heroId}/retreats` | Fuir le combat | 200 |
+| POST | `/heroes/{heroId}/guards` | Se mettre en garde | 200 |
+| POST | `/heroes/{heroId}/precise-shots` | Tir précis du Rôdeur | 200 |
 
 ### Lobbies et parties
 
@@ -177,6 +180,22 @@ Le catalogue est fixe : `longsword`, `axe`, `mace`, `dagger`, `bow`, `staff`, `l
 - **Niveaux** 1 à 5 aux seuils 300, 900, 2700 et 6500 XP. À chaque niveau : PV max et PV actuels augmentent de (PV de base / 2 + modificateur de Constitution), minimum 1.
 - **Fin de partie** dès qu'un seul héros reste debout : la partie passe à `FINISHED` et tous les héros regagnent leurs PV.
 
+#### Fuir le combat (`POST /heroes/{heroId}/retreats`)
+
+- Un héros qui fuit garde ses PV et son XP, mais ne peut plus attaquer (`HERO_OUT_OF_COMBAT`) ni être attaqué (`TARGET_OUT_OF_COMBAT`).
+- S'il ne reste qu'un héros actif, la partie passe à `FINISHED` et ce héros gagne. La réponse contient `heroId`, `gameId`, `gameState` et `winnerHeroId`.
+
+#### Se mettre en garde (`POST /heroes/{heroId}/guards`)
+
+- La garde donne **+2 de classe d'armure** contre la prochaine attaque reçue, touchée ou ratée ; elle est ensuite consommée. Un 20 touche toujours.
+- Un héros qui attaque ou qui fuit perd sa garde. Se mettre en garde quand on l'est déjà renvoie `ALREADY_GUARDING`.
+
+#### Tir précis du Rôdeur (`POST /heroes/{heroId}/precise-shots`)
+
+- Corps : `{ "targetHeroId": "…" }`. Réservé au Rôdeur (`CLASS_NOT_ALLOWED`) ; utilisable **une fois par partie** (`ABILITY_ALREADY_USED`).
+- **+5** au jet d'attaque. Un 1 rate toujours, un 20 touche toujours. Dégâts, XP, potion et fin de partie sont les mêmes que pour une attaque normale ; la réponse a le même format.
+- La garde et la capacité sont réinitialisées à la fin de la partie.
+
 ## Format des erreurs
 
 Toute erreur métier renvoie un JSON `{ "error": "CODE", "description": "message" }` :
@@ -191,8 +210,8 @@ Toute erreur métier renvoie un JSON `{ "error": "CODE", "description": "message
 | 401 | Non authentifié | `NOT_AUTHENTICATED`, `INVALID_CREDENTIALS` |
 | 403 | Interdit | `FORBIDDEN`, `NOT_HOST` |
 | 404 | Introuvable | `HERO_NOT_FOUND`, `LOBBY_NOT_FOUND`, `GAME_NOT_FOUND`, `EQUIPMENT_NOT_FOUND`, `TARGET_NOT_FOUND`, `PLAYER_NOT_FOUND` |
-| 409 | Conflit avec l'état actuel | `HERO_NAME_TAKEN`, `INVENTORY_FULL`, `ITEM_NOT_IN_INVENTORY`, `LOBBY_FULL`, `NOT_ENOUGH_PLAYERS`, `PLAYERS_NOT_READY`, `GAME_ALREADY_STARTED`, `HERO_OUT_OF_COMBAT`, `TARGET_OUT_OF_COMBAT`, `HERO_NOT_IN_GAME`, `TARGET_NOT_IN_SAME_GAME`, `EMAIL_TAKEN`, `PSEUDONYM_TAKEN` |
-| 422 | Règle de jeu refusée | `INVALID_HERO_NAME`, `INVALID_ABILITY_SCORE`, `EQUIPMENT_NOT_ALLOWED`, `ITEM_NOT_USABLE`, `INVALID_TARGET`, `PASSWORD_TOO_SHORT` |
+| 409 | Conflit avec l'état actuel | `HERO_NAME_TAKEN`, `INVENTORY_FULL`, `ITEM_NOT_IN_INVENTORY`, `LOBBY_FULL`, `NOT_ENOUGH_PLAYERS`, `PLAYERS_NOT_READY`, `GAME_ALREADY_STARTED`, `ALREADY_GUARDING`, `ABILITY_ALREADY_USED`, `HERO_OUT_OF_COMBAT`, `TARGET_OUT_OF_COMBAT`, `HERO_NOT_IN_GAME`, `TARGET_NOT_IN_SAME_GAME`, `EMAIL_TAKEN`, `PSEUDONYM_TAKEN` |
+| 422 | Règle de jeu refusée | `INVALID_HERO_NAME`, `INVALID_ABILITY_SCORE`, `EQUIPMENT_NOT_ALLOWED`, `ITEM_NOT_USABLE`, `INVALID_TARGET`, `CLASS_NOT_ALLOWED`, `PASSWORD_TOO_SHORT` |
 
 ## Architecture
 
@@ -207,7 +226,7 @@ untitled/src/main/java/apijeurole/
 ├── heros/           héros, équipement, inventaire, expérience
 ├── lobby/           salles d'attente et lancement de la partie
 ├── partie/          état d'une partie « chacun pour soi »
-└── combat/          résolution des attaques
+└── combat/          attaques, fuite, garde et tir précis
 ```
 
 Chaque module suit la même structure :

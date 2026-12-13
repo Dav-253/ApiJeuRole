@@ -10,10 +10,14 @@ import apijeurole.heros.domain.equipement.Equipement;
 import apijeurole.heros.domain.equipement.Inventaire;
 import apijeurole.heros.domain.equipement.PotionSoin;
 import apijeurole.heros.domain.espece.Espece;
+import apijeurole.heros.domain.exception.CapaciteDejaUtiliseeException;
+import apijeurole.heros.domain.exception.ClasseNonAutoriseeException;
+import apijeurole.heros.domain.exception.DejaEnGardeException;
 import apijeurole.heros.domain.exception.EquipementNonPermisException;
 import apijeurole.heros.domain.exception.HerosHorsCombatException;
 import apijeurole.heros.domain.exception.ObjetNonPossedeException;
 import apijeurole.heros.domain.exception.ObjetNonUtilisableException;
+import apijeurole.heros.domain.valeur.EtatDeCombat;
 import apijeurole.heros.domain.valeur.Niveau;
 import apijeurole.heros.domain.valeur.Nom;
 import apijeurole.heros.domain.valeur.PointVie;
@@ -28,6 +32,8 @@ public class Heros {
 
     public static final int EXPERIENCE_PAR_ELIMINATION = 300;
 
+    public static final int BONUS_CLASSE_ARMURE_EN_GARDE = 2;
+
     private final UUID id;
     private final UUID proprietaireId;
     private final Nom nom;
@@ -37,6 +43,7 @@ public class Heros {
     private final Niveau niveau;
     private final PointVie pvHeros;
     private final Inventaire inventaire = new Inventaire();
+    private final EtatDeCombat etatDeCombat = new EtatDeCombat();
     private Arme armeEquipee;
     private Armure armureEquipee;
 
@@ -131,6 +138,39 @@ public class Heros {
 
     public boolean estHorsCombat() { return pvHeros.estHorsCombat(); }
 
+    public boolean aFui() { return etatDeCombat.aFui(); }
+
+    public boolean peutCombattre() { return !estHorsCombat() && !aFui(); }
+
+    public void fuir() {
+        etatDeCombat.fuir();
+    }
+
+    public boolean estEnGarde() { return etatDeCombat.enGarde(); }
+
+    public void seMettreEnGarde() {
+        if (estEnGarde()) {
+            throw new DejaEnGardeException();
+        }
+        etatDeCombat.leverLaGarde();
+    }
+
+    public void baisserLaGarde() {
+        etatDeCombat.baisserLaGarde();
+    }
+
+    public boolean tirPrecisUtilise() { return etatDeCombat.tirPrecisUtilise(); }
+
+    public void preparerTirPrecis() {
+        if (classeHeros != ClasseHeros.RODEUR) {
+            throw new ClasseNonAutoriseeException();
+        }
+        if (tirPrecisUtilise()) {
+            throw new CapaciteDejaUtiliseeException();
+        }
+        etatDeCombat.utiliserTirPrecis();
+    }
+
     public List<Equipement> getInventaire() { return inventaire.objets(); }
 
     public Optional<Arme> getArmeEquipee() { return Optional.ofNullable(armeEquipee); }
@@ -184,7 +224,16 @@ public class Heros {
         pvHeros.restaurerTout();
     }
 
+    public void terminerPartie() {
+        recupererTousSesPv();
+        etatDeCombat.reinitialiser();
+    }
+
     public int getClasseArmure() {
+        return classeArmureDeBase() + (estEnGarde() ? BONUS_CLASSE_ARMURE_EN_GARDE : 0);
+    }
+
+    private int classeArmureDeBase() {
         if (armureEquipee == null) {
             return CLASSE_ARMURE_SANS_ARMURE + getModificateur(TypeCaracteristique.DEXTERITE);
         }
