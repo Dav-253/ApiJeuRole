@@ -10,7 +10,7 @@ public final class FinDePartie {
     private FinDePartie() {}
 
     public static Optional<Heros> vainqueurUnique(List<Heros> heros) {
-        List<Heros> debout = heros.stream().filter(h -> !h.estHorsCombat()).toList();
+        List<Heros> debout = heros.stream().filter(Heros::peutCombattre).toList();
         return debout.size() == 1 ? Optional.of(debout.get(0)) : Optional.empty();
     }
 }
